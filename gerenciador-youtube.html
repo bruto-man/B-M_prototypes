@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HB Upload Manager</title>
+<style>
+:root{--bg:#0b0b0b;--card:#151515;--line:#2a2a2a;--gold:#d4a017;--gold2:#f2c94c;--red:#c8102e;--txt:#f1ece0;--mut:#8f8a7d;--ok:#3ddc84}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;padding:16px}
+.wrap{max-width:860px;margin:0 auto}
+h1{margin:0 0 4px;font-size:22px;letter-spacing:1px;color:var(--gold2)}
+h1 span{color:var(--red)}
+.sub{color:var(--mut);margin-bottom:16px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold)}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 4px}
+input[type=text],select,textarea{width:100%;background:#0f0f0f;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:54px;resize:vertical}
+button{cursor:pointer;border:0;border-radius:9px;padding:9px 14px;font:inherit;font-weight:700;background:var(--gold);color:#111}
+button:hover{background:var(--gold2)}
+button.red{background:var(--red);color:#fff}
+button.red:hover{background:#e3153a}
+button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1;min-width:150px}
+.row>button{flex:0 0 auto}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tab{flex:1;text-align:center;padding:9px;border-radius:9px;border:1px solid var(--line);background:#0f0f0f;color:var(--mut)}
+.tab.on{border-color:var(--gold);color:var(--gold2)}
+.drop{border:2px dashed var(--gold);border-radius:12px;padding:26px;text-align:center;color:var(--mut)}
+.drop.over{background:#1d1706;color:var(--gold2)}
+.drop b{color:var(--gold2)}
+.hide{display:none}
+.dl{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:10px}
+.di{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.di:last-child{border:0}
+.di:hover{background:#1b1b1b}
+.di small{color:var(--mut);margin-left:auto;white-space:nowrap}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:#101010}
+.item .top{display:flex;gap:8px;align-items:center}
+.item .top input{flex:1}
+.item .x{background:transparent;color:var(--red);padding:4px 8px;font-size:18px}
+.bar{height:8px;background:#222;border-radius:5px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold))}
+.st{font-size:12px;color:var(--mut)}
+.st.ok{color:var(--ok)}.st.err{color:#ff6b6b}
+.links{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.lk{display:flex;gap:8px;align-items:center}
+.lk input{flex:1;font-size:12px}
+.lk button{padding:6px 10px;font-size:12px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;background:#222;color:var(--gold2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HB <span>UPLOAD</span> MANAGER</h1>
+  <div class="sub">Do computador ou do Drive direto para uma playlist do YouTube, com o link pronto para copiar.</div>
+
+  <div class="card" id="cConn">
+    <h2>1 · Conectar</h2>
+    <label>Client ID do Google (OAuth, tipo "Aplicativo da Web")</label>
+    <div class="row">
+      <input type="text" id="cid" placeholder="123456-abcdef.apps.googleusercontent.com">
+      <button id="bConn">Conectar com Google</button>
+    </div>
+    <div class="st" id="connSt" style="margin-top:8px">Desconectado</div>
+    <div class="note">O Client ID fica salvo só neste navegador.</div>
+  </div>
+
+  <div class="card" id="cSrc">
+    <h2>2 · Escolher vídeos</h2>
+    <div class="tabs">
+      <div class="tab on" data-t="local">💻 Do computador</div>
+      <div class="tab" data-t="drive">☁️ Do Drive</div>
+    </div>
+    <div id="pLocal">
+      <div class="drop" id="drop">Arraste os vídeos aqui ou <b>clique para escolher</b>
+        <input type="file" id="file" accept="video/*" multiple class="hide">
+      </div>
+    </div>
+    <div id="pDrive" class="hide">
+      <div class="row">
+        <input type="text" id="dq" placeholder="Buscar pelo nome (opcional)">
+        <button id="bDrive" class="ghost">Listar vídeos do Drive</button>
+      </div>
+      <div class="dl hide" id="dlist"></div>
+      <div class="note">Vídeos do Drive são baixados para o navegador e enviados em seguida. Prefira arquivos de até uns 2 GB.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Destino e opções</h2>
+    <div class="row">
+      <div>
+        <label>Playlist</label>
+        <select id="pl"><option value="">(sem playlist)</option><option value="__new">＋ Criar nova playlist…</option></select>
+      </div>
+      <div id="newPlBox" class="hide">
+        <label>Nome da nova playlist</label>
+        <input type="text" id="newPl" placeholder="Minha coleção">
+      </div>
+      <div>
+        <label>Privacidade dos vídeos</label>
+        <select id="priv">
+          <option value="unlisted">Não listado (só quem tem o link)</option>
+          <option value="private">Privado</option>
+          <option value="public">Público</option>
+        </select>
+      </div>
+    </div>
+    <label>Descrição padrão (opcional)</label>
+    <textarea id="desc" placeholder="Texto que vai em todos os vídeos"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>4 · Fila de envio <span class="pill" id="cnt">0</span></h2>
+    <div id="queue"><div class="st">Nenhum vídeo na fila.</div></div>
+    <div class="row" style="margin-top:8px">
+      <button id="bGo" class="red" disabled>🚀 Enviar tudo para o YouTube</button>
+      <button id="bClear" class="ghost">Limpar fila</button>
+    </div>
+    <div id="plLink" class="links"></div>
+  </div>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const $=s=>document.querySelector(s);
+const SCOPES='https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/drive.readonly';
+let token=null,tokenExp=0,tc=null,queue=[],uid=0,running=false;
+
+try{const s=localStorage.getItem('hb_cid');if(s)$('#cid').value=s}catch(e){}
+
+const fmt=b=>{b=+b||0;return b>1e9?(b/1e9).toFixed(2)+' GB':b>1e6?(b/1e6).toFixed(1)+' MB':Math.ceil(b/1e3)+' KB'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Auth ---------- */
+function getToken(){
+  return new Promise((res,rej)=>{
+    if(token&&Date.now()<tokenExp-60000)return res(token);
+    if(!tc)return rej(new Error('Conecte primeiro'));
+    tc.callback=r=>{
+      if(r.error)return rej(new Error(r.error));
+      token=r.access_token;tokenExp=Date.now()+(+r.expires_in||3600)*1000;res(token);
+    };
+    tc.requestAccessToken({prompt:''});
+  });
+}
+$('#bConn').onclick=async()=>{
+  const cid=$('#cid').value.trim();
+  if(!cid){$('#connSt').textContent='Cole o Client ID primeiro.';return}
+  try{localStorage.setItem('hb_cid',cid)}catch(e){}
+  if(!window.google||!google.accounts){$('#connSt').textContent='Biblioteca do Google ainda carregando, tente de novo.';return}
+  tc=google.accounts.oauth2.initTokenClient({client_id:cid,scope:SCOPES,callback:()=>{}});
+  try{
+    await getToken();
+    $('#connSt').textContent='✅ Conectado';$('#connSt').className='st ok';
+    loadPlaylists();updateGo();
+  }catch(e){$('#connSt').textContent='Erro: '+e.message;$('#connSt').className='st err'}
+};
+async function api(url,opt={}){
+  const t=await getToken();
+  opt.headers=Object.assign({Authorization:'Bearer '+t},opt.headers||{});
+  const r=await fetch(url,opt);
+  if(!r.ok){let m=r.status;try{const j=await r.json();m=j.error.message||m}catch(e){}throw new Error(m)}
+  return r;
+}
+
+/* ---------- Playlists ---------- */
+async function loadPlaylists(){
+  const sel=$('#pl');
+  try{
+    let all=[],pt='';
+    do{
+      const r=await api('https://www.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50'+(pt?'&pageToken='+pt:''));
+      const j=await r.json();all=all.concat(j.items||[]);pt=j.nextPageToken||'';
+    }while(pt);
+    sel.innerHTML='<option value="">(sem playlist)</option><option value="__new">＋ Criar nova playlist…</option>'+
+      all.map(p=>`<option value="${esc(p.id)}">${esc(p.snippet.title)}</option>`).join('');
+  }catch(e){$('#connSt').textContent='Conectado, mas não consegui listar playlists: '+e.message}
+}
+$('#pl').onchange=()=>$('#newPlBox').classList.toggle('hide',$('#pl').value!=='__new');
+
+/* ---------- Fontes ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $('#pLocal').classList.toggle('hide',t.dataset.t!=='local');
+  $('#pDrive').classList.toggle('hide',t.dataset.t!=='drive');
+});
+const drop=$('#drop'),fi=$('#file');
+drop.onclick=()=>fi.click();
+fi.onchange=()=>{addLocal(fi.files);fi.value=''};
+['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',ev=>addLocal(ev.dataTransfer.files));
+
+function addLocal(files){
+  [...files].forEach(f=>{
+    if(!f.type.startsWith('video/')&&!/\.(mp4|mov|mkv|webm|avi|m4v)$/i.test(f.name))return;
+    push({name:f.name,size:f.size,file:f,mime:f.type||'video/*'});
+  });
+}
+$('#bDrive').onclick=async()=>{
+  const box=$('#dlist');box.classList.remove('hide');box.innerHTML='<div class="di">Carregando…</div>';
+  try{
+    let q="mimeType contains 'video/' and trashed=false";
+    const s=$('#dq').value.trim().replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    if(s)q+=` and name contains '${s}'`;
+    const r=await api('https://www.googleapis.com/drive/v3/files?pageSize=60&orderBy=modifiedTime%20desc&fields=files(id,name,size,mimeType)&q='+encodeURIComponent(q));
+    const j=await r.json();
+    if(!j.files.length){box.innerHTML='<div class="di">Nenhum vídeo encontrado.</div>';return}
+    box.innerHTML='';
+    j.files.forEach(f=>{
+      const d=document.createElement('div');d.className='di';
+      d.innerHTML=`<span>🎬</span><span>${esc(f.name)}</span><small>${fmt(f.size)}</small>`;
+      d.onclick=()=>{push({name:f.name,size:+f.size,driveId:f.id,mime:f.mimeType});d.style.opacity=.4};
+      box.appendChild(d);
+    });
+  }catch(e){box.innerHTML='<div class="di">Erro: '+esc(e.message)+' (conecte primeiro)</div>'}
+};
+
+/* ---------- Fila ---------- */
+function push(o){
+  o.id=++uid;o.title=o.name.replace(/\.[^.]+$/,'');o.status='Aguardando';o.pct=0;o.cls='';
+  queue.push(o);render();
+}
+function render(){
+  $('#cnt').textContent=queue.length;
+  const q=$('#queue');
+  if(!queue.length){q.innerHTML='<div class="st">Nenhum vídeo na fila.</div>';updateGo();return}
+  q.innerHTML='';
+  queue.forEach(it=>{
+    const d=document.createElement('div');d.className='item';d.id='it'+it.id;
+    d.innerHTML=`<div class="top"><span>${it.driveId?'☁️':'💻'}</span>
+      <input type="text" value="${esc(it.title)}" ${it.done||it.busy?'disabled':''}>
+      <small class="st">${fmt(it.size)}</small>
+      <button class="x" title="Remover" ${it.busy?'disabled':''}>×</button></div>
+      <div class="bar"><i style="width:${it.pct}%"></i></div>
+      <div class="st ${it.cls}">${esc(it.status)}</div>`;
+    d.querySelector('input').oninput=e=>it.title=e.target.value;
+    d.querySelector('.x').onclick=()=>{queue=queue.filter(x=>x!==it);render()};
+    if(it.videoId){
+      const u='https://youtu.be/'+it.videoId;
+      const emb=`<iframe width="560" height="315" src="https://www.youtube.com/embed/${it.videoId}" frameborder="0" allowfullscreen></iframe>`;
+      const l=document.createElement('div');l.className='links';
+      l.innerHTML=linkRow('Link',u)+linkRow('Embed',emb);
+      bindCopy(l);d.appendChild(l);
+    }
+    q.appendChild(d);
+  });
+  updateGo();
+}
+function linkRow(lbl,val){return `<div class="lk"><span class="pill">${lbl}</span><input type="text" readonly value="${esc(val)}"><button class="ghost" data-c>Copiar</button></div>`}
+function bindCopy(root){
+  root.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{
+    const v=b.previousElementSibling.value;
+    try{await navigator.clipboard.writeText(v)}catch(e){b.previousElementSibling.select();document.execCommand('copy')}
+    b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar',1500);
+  });
+}
+function upd(it,status,pct,cls){
+  it.status=status;if(pct!=null)it.pct=pct;it.cls=cls||'';
+  const d=$('#it'+it.id);if(!d)return;
+  d.querySelector('.bar i').style.width=it.pct+'%';
+  const s=d.querySelector('.st:last-of-type');
+  if(s){s.textContent=status;s.className='st '+(cls||'')}
+}
+function updateGo(){$('#bGo').disabled=running||!token||!queue.some(i=>!i.done)}
+$('#bClear').onclick=()=>{if(running)return;queue=[];$('#plLink').innerHTML='';render()};
+
+/* ---------- Envio ---------- */
+async function downloadDrive(it){
+  const t=await getToken();
+  const r=await fetch(`https://www.googleapis.com/drive/v3/files/${it.driveId}?alt=media`,{headers:{Authorization:'Bearer '+t}});
+  if(!r.ok)throw new Error('Drive: erro '+r.status);
+  const total=+r.headers.get('content-length')||it.size||0;
+  const rd=r.body.getReader();const parts=[];let got=0;
+  for(;;){
+    const {done,value}=await rd.read();if(done)break;
+    parts.push(value);got+=value.length;
+    if(total)upd(it,`Baixando do Drive… ${Math.round(got/total*100)}%`,Math.round(got/total*30));
+  }
+  return new Blob(parts,{type:it.mime});
+}
+async function startSession(it,blob){
+  const t=await getToken();
+  const body={snippet:{title:(it.title||'Sem título').slice(0,100),description:$('#desc').value,categoryId:'22'},
+    status:{privacyStatus:$('#priv').value,selfDeclaredMadeForKids:false}};
+  const r=await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{
+    method:'POST',
+    headers:{Authorization:'Bearer '+t,'Content-Type':'application/json; charset=UTF-8',
+      'X-Upload-Content-Length':blob.size,'X-Upload-Content-Type':blob.type||'video/*'},
+    body:JSON.stringify(body)});
+  if(!r.ok){let m=r.status;try{m=(await r.json()).error.message}catch(e){}throw new Error(m)}
+  const loc=r.headers.get('Location');
+  if(!loc)throw new Error('YouTube não devolveu o endereço de envio (CORS).');
+  return loc;
+}
+function putBlob(it,url,blob,base){
+  return new Promise((res,rej)=>{
+    const x=new XMLHttpRequest();
+    x.open('PUT',url);x.setRequestHeader('Content-Type',blob.type||'video/*');
+    x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);upd(it,`Enviando ao YouTube… ${p}%`,base+Math.round(p*(100-base)/100))}};
+    x.onload=()=>{
+      if(x.status>=200&&x.status<300){try{res(JSON.parse(x.responseText))}catch(e){rej(new Error('Resposta inválida'))}}
+      else{let m=x.status;try{m=JSON.parse(x.responseText).error.message}catch(e){}rej(new Error(m))}
+    };
+    x.onerror=()=>rej(new Error('Falha de rede no envio'));
+    x.send(blob);
+  });
+}
+async function ensurePlaylist(){
+  const v=$('#pl').value;
+  if(v!=='__new')return v;
+  const name=$('#newPl').value.trim()||'HB Coleção';
+  const r=await api('https://www.googleapis.com/youtube/v3/playlists?part=snippet,status',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({snippet:{title:name},status:{privacyStatus:$('#priv').value==='public'?'public':'unlisted'}})});
+  const j=await r.json();
+  const o=document.createElement('option');o.value=j.id;o.textContent=name;$('#pl').appendChild(o);
+  $('#pl').value=j.id;$('#newPlBox').classList.add('hide');
+  return j.id;
+}
+$('#bGo').onclick=async()=>{
+  running=true;updateGo();
+  try{await getToken()}catch(e){running=false;updateGo();return}
+  let plId='';
+  try{plId=await ensurePlaylist()}catch(e){alert('Não consegui criar/usar a playlist: '+e.message);running=false;updateGo();return}
+  for(const it of queue){
+    if(it.done)continue;
+    it.busy=true;render();
+    try{
+      let blob;
+      if(it.file){blob=it.file}else{upd(it,'Baixando do Drive…',0);blob=await downloadDrive(it)}
+      upd(it,'Iniciando envio…',it.file?0:30);
+      const url=await startSession(it,blob);
+      const vid=await putBlob(it,url,blob,it.file?0:30);
+      it.videoId=vid.id;
+      if(plId){
+        upd(it,'Adicionando à playlist…',99);
+        await api('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({snippet:{playlistId:plId,resourceId:{kind:'youtube#video',videoId:vid.id}}})});
+      }
+      it.done=true;it.busy=false;it.pct=100;it.status='✅ Pronto! (o YouTube ainda pode estar processando o vídeo)';it.cls='ok';
+    }catch(e){it.busy=false;it.status='❌ '+e.message;it.cls='err';it.pct=0}
+    render();
+  }
+  if(plId){
+    const u='https://www.youtube.com/playlist?list='+plId;
+    $('#plLink').innerHTML='<div class="st">Link da playlist:</div>'+linkRow('Playlist',u);
+    bindCopy($('#plLink'));
+  }
+  running=false;updateGo();
+};
+</script>
+</body>
+</html>
