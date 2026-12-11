@@ -1,0 +1,58 @@
+{
+  "schema": "hb_conta_status_v1",
+  "slot": 1,
+  "uid": "usr_bruto_master",
+  "handle": "@Brute_Man",
+  "email": "dhigoos@gmail.com",
+  "bio": "Comandante BRUTE_MAN TV · Arsenal IA, Flow & Cinema Cyberpunk.",
+  "avatarUrl": "",
+  "driveFolder": "",
+  "publicKeyHash": "d5152439c7dd75455cb84a4aabc4a21a58368e9b9546ce79b6a7c8512128c3bd",
+  "updatedAt": "2026-12-07T01:45:01.650Z",
+  "publicPosts": [
+    {
+      "postId": "pf_1796600679459",
+      "title": "BRUTE_MAN tv",
+      "category": "Vídeos",
+      "model": "Nano Banana / Veo",
+      "primaryUrl": "https://drive.google.com/file/d/16GBiUOPNGm07wsudJOMI2tW4FgwK_h0c/view?usp=sharing",
+      "onlineLinks": [
+        "https://drive.google.com/file/d/16GBiUOPNGm07wsudJOMI2tW4FgwK_h0c/view?usp=sharing",
+        "https://drive.google.com/file/d/1Wtlag3rbySCukFG0WYWDhH4dF3ZhNBOe/view?usp=drive_link"
+      ],
+      "flowUrl": "",
+      "prompt": "AINDA VOLTAREI NESTE POST",
+      "date": "06 de dez. de 2026",
+      "visibility": "public"
+    },
+    {
+      "postId": "flow_tavola_01",
+      "title": "TÁVOLA_set. 26 - 02:46",
+      "category": "Imagens",
+      "model": "Veo / Omni",
+      "primaryUrl": "https://drive.google.com/file/d/12w9KWeEhwABWCrTgK3l_fAKoF3pZgdOg/view?usp=drivesdk",
+      "onlineLinks": [
+        "https://drive.google.com/file/d/12w9KWeEhwABWCrTgK3l_fAKoF3pZgdOg/view?usp=drivesdk",
+        "https://drive.google.com/file/d/1_N7rDu-52LL8vdAGFdjUa2hBIEckohJx/view?usp=drive_link"
+      ],
+      "flowUrl": "https://flow.google.com/project/19fa9ed8-e07c-46f7-9286-1d081ac01261",
+      "prompt": "Sala de comando holográfica escura com monitores curvos e figura holográfica central em neon azul e laranja, estética cyberpunk tática BRUTE_MAN.",
+      "date": "06 de dez. de 2026",
+      "visibility": "public"
+    },
+    {
+      "postId": "flow_nov21_03",
+      "title": "PROJETO_nov. 21 - 16:42",
+      "category": "Vídeos",
+      "model": "Google Flow",
+      "primaryUrl": "https://docs.google.com/videos/d/1lexG2paxl4mAOKwT-Vu-rLuzhlboFF1oQJ6ChxCXZeA/edit?usp=drive_link",
+      "onlineLinks": [
+        "https://docs.google.com/videos/d/1lexG2paxl4mAOKwT-Vu-rLuzhlboFF1oQJ6ChxCXZeA/edit?usp=drive_link"
+      ],
+      "flowUrl": "https://flow.google.com/project/d27550b9-70e0-4bdd-acac-908b3c5df76c",
+      "prompt": "Cena gerada no Google Flow — vincule o link do Google Drive para reprodução instantânea.",
+      "date": "06 de dez. de 2026",
+      "visibility": "public"
+    }
+  ]
+}

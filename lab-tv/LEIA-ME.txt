@@ -1,0 +1,8 @@
+LAB-TV (admin online de teste) - TV v3.20 - 10/12/2026
+Suba esta pasta inteira dentro de B-M_prototypes (a pasta lab-tv/ com tudo dentro).
+Endereco: https://bruto-man.github.io/B-M_prototypes/lab-tv/
+- index.html = admin (nao e o gravador da raiz, que nao deve ser mexido).
+- dados/tv.json e dados/anuncios.json = copia da TV publicada. youtube.json: se tiver o seu, coloque em dados/youtube.json.
+- Online nao ha servidor: os botoes que gravam baixam o arquivo (tv.json, tv_tudo.json...). Quem sobe no GitHub e voce.
+- Para ver a versao: abra com ?versao no fim. Para apagar: apague a pasta lab-tv no GitHub.
+- A chave do YouTube so funciona nos enderecos liberados; aqui a busca fica local por enquanto.
