@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BRUTE_MAN TV 3.0 · SMARTBOX CYBER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tv3_cyber.css?v=3.0">
+</head>
+<body>
+  <!-- ABERTURA RÁPIDA (CLIQUE PARA PULAR) -->
+  <div id="tv3Intro" class="tv3-intro" onclick="TV3.skipIntro()">
+    <div class="tv3-intro-box">HB</div>
+    <div class="tv3-intro-title">BRUTE_MAN TV 3.0</div>
+    <div class="tv3-intro-sub">SINTONIZANDO ECOSSISTEMA EM PARALELO...</div>
+  </div>
+
+  <div id="tv3App" class="tv3-app">
+    <!-- CABEÇALHO HUD -->
+    <header class="tv3-header">
+      <div class="tv3-brand">
+        <div class="tv3-logo">HB</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="tv3-title">BRUTE_MAN TV™ 3.0</span>
+            <span id="tv3ChannelBadge" class="font-mono" style="font-size:9px;padding:2px 6px;border-radius:5px;background:#082f49;color:#67e8f9;border:1px solid rgba(0,242,254,0.4)">CANAL 1</span>
+          </div>
+          <div class="tv3-sub">TRANSMISSÃO 24/7 · NÚCLEO MODULAR</div>
+        </div>
+      </div>
+
+      <form class="tv3-search-form" onsubmit="event.preventDefault();TV3.searchYouTube(this.q.value);">
+        <input name="q" placeholder="Pesquisar no YouTube ou abrir Minha Grade..." autocomplete="off">
+        <button type="submit" class="tv3-ib cy" title="Buscar no YouTube">🔍</button>
+      </form>
+
+      <div class="tv3-actions">
+        <button type="button" id="btnCineMode" class="tv3-ib off" onclick="TV3.toggleCinema2D()" title="Alternar Cockpit 3D / Cinema 2D">🎬 Cinema 2D</button>
+        <button type="button" id="btnAutoPlay" class="tv3-ib gr" onclick="TV3.toggleAutoPlay()" title="Autoplay">🔁 Auto</button>
+        <button type="button" id="btnMute" class="tv3-ib or" onclick="TV3.toggleMute()" title="Som / Mudo">🔊 Som</button>
+        <button type="button" class="tv3-ib or" onclick="TV3.openSalaModal()" title="Nossa Sala">💬 Sala</button>
+        <button type="button" class="tv3-ib vi" onclick="TV3.openClaudinhaModal()" title="Espaço Claudinha">✨ Claudinha</button>
+        <button type="button" class="tv3-ib cy" onclick="TV3.openModuleModal('redeSocial')" title="BruteMan_Tv SOCIAL">👥 Social</button>
+        <button type="button" class="tv3-ib or" onclick="TV3.openModuleModal('novoPalco')" title="Novo Palco">📺 Palco</button>
+        <button type="button" class="tv3-ib gr" onclick="TV3.openModuleModal('novoEstudio')" title="Novo Estúdio">⚡ Estúdio</button>
+        <button type="button" id="btnSidebar" class="tv3-ib or" onclick="TV3.toggleSidebar()" title="Mostrar / Ocultar Canais">☰ Canais</button>
+        <button type="button" id="btnPip" class="tv3-ib cy" onclick="TV3.togglePip()" title="Mostrar / Ocultar Vitrine Comercial">🛍️ Ofertas</button>
+      </div>
+    </header>
+
+    <!-- PALCO + VITRINE + PAINEL DE CANAIS -->
+    <main class="tv3-main">
+      <section class="tv3-stage">
+        <div class="tv3-screen">
+          <div class="tv3-screen-top">
+            <div id="tv3ItemTabs" class="tv3-item-tabs"></div>
+            <div style="display:flex;align-items:center;gap:4px;flex:none">
+              <button type="button" id="btnSize" class="tv3-tab-pill" onclick="TV3.cycleScreenSize()">TELA M</button>
+              <button type="button" class="tv3-tab-pill" onclick="TV3.prevItem()" title="Anterior">◀</button>
+              <button type="button" class="tv3-tab-pill" onclick="TV3.nextItem()" title="Próximo">▶</button>
+            </div>
+          </div>
+
+          <div id="tv3ScreenBody" class="tv3-screen-body"></div>
+
+          <div class="tv3-screen-foot">
+            <span id="tv3FootLeft">CANAL: #BRUTE_MAN</span>
+            <span id="tv3FootRight" style="color:#fb923c">BRUTE_MAN TV 3.0</span>
+          </div>
+        </div>
+
+        <!-- MONITOR COMERCIAL / ANÚNCIOS (16:9 ESTILO YOUTUBE) -->
+        <aside id="tv3Pip" class="tv3-pip" aria-label="Vitrine Comercial">
+          <div class="tv3-pip-head">
+            <span id="tv3PipCounter">ANÚNCIOS</span>
+            <div style="display:flex;gap:4px">
+              <button type="button" class="tv3-tab-pill" onclick="TV3.stepAd(-1)">◀</button>
+              <button type="button" class="tv3-tab-pill" onclick="TV3.stepAd(1)">▶</button>
+              <button type="button" id="btnAdHold" class="tv3-tab-pill" onclick="TV3.toggleAdHold()" title="Travar giro">🔓</button>
+              <button type="button" class="tv3-tab-pill" onclick="TV3.togglePip()" title="Fechar">✕</button>
+            </div>
+          </div>
+          <div id="tv3PipBody" class="tv3-pip-body"></div>
+        </aside>
+      </section>
+
+      <!-- PAINEL LATERAL DE CANAIS E ITENS -->
+      <aside id="tv3Sidebar" class="tv3-sidebar" aria-label="Canais da Smartbox">
+        <div class="tv3-side-head">
+          <strong class="font-hud" style="font-size:11px;color:#fb923c">CANAIS DA SMARTBOX</strong>
+          <button type="button" class="tv3-tab-pill" onclick="TV3.toggleSidebar()">✕</button>
+        </div>
+        <select id="tv3ChannelSelect" class="tv3-ch-select" onchange="TV3.selectChannel(this.value)"></select>
+        <div id="tv3SidebarList" class="tv3-list-scroll"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL FLUTUANTE UNIVERSAL (ESTÚDIO, REDE SOCIAL, PALCO, SALA, BUSCA) -->
+  <div id="tv3ModalBg" class="tv3-modal-bg" onclick="if(event.target===this)TV3.closeModal()">
+    <div class="tv3-modal">
+      <div class="tv3-modal-head">
+        <span id="tv3ModalTitle">HB STUDIO</span>
+        <div style="display:flex;gap:6px">
+          <a id="tv3ModalPopout" href="#" target="_blank" rel="noopener" class="tv3-pill-btn">↗ Nova Aba</a>
+          <button type="button" class="tv3-pill-btn amber" onclick="TV3.closeModal()">✕ Fechar</button>
+        </div>
+      </div>
+      <div id="tv3ModalBody" class="tv3-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 1. ÚNICO ARQUIVO DE INTEGRAÇÃO DO ECOSSISTEMA -->
+  <script src="./hb_hub.js?v=3.0"></script>
+  <!-- 2. ROTEADOR SMARTBOX UNIVERSAL -->
+  <script src="./js/tv3_smartbox.js?v=3.0"></script>
+  <!-- 3. MOTOR PRINCIPAL DA TV 3.0 -->
+  <script src="./js/tv3_engine.js?v=3.0"></script>
+</body>
+</html>
