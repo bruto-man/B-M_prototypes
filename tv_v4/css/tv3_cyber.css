@@ -1,0 +1,302 @@
+/* ============================================================================
+ * BRUTE_MAN TV 3.0 · VISUAL CYBER HUD (tv3_cyber.css)
+ * Leve, acelerado por GPU, sem React/Babel, com pausa automática quando ocioso
+ * ============================================================================ */
+:root {
+  --bg: #03060c;
+  --panel: rgba(6, 15, 28, 0.92);
+  --cyan: #00f2fe;
+  --amber: #f97316;
+  --amber-soft: #fdba74;
+  --violet: #a78bfa;
+  --green: #34d399;
+  --red: #f87171;
+  --tx: #f1f5f9;
+  --mt: #94a3b8;
+  --line: rgba(0, 242, 254, 0.32);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: var(--bg); color: var(--tx);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+.font-hud { font-family: 'Orbitron', 'JetBrains Mono', sans-serif; }
+
+.tv3-app {
+  width: 100vw; height: 100vh; display: flex; flex-direction: column;
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(0, 242, 254, 0.09) 0%, transparent 62%),
+    linear-gradient(to right, rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* ===== ABERTURA CINEMATOGRÁFICA ===== */
+.tv3-intro {
+  position: fixed; inset: 0; z-index: 9999;
+  background: radial-gradient(ellipse at 50% 40%, #0b1a2e 0%, #050a14 68%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  transition: opacity 0.5s ease;
+}
+.tv3-intro.hide { opacity: 0; pointer-events: none; }
+.tv3-intro-box {
+  width: 220px; height: 124px; border-radius: 16px;
+  border: 2px solid var(--cyan); background: #02050a;
+  box-shadow: 0 0 32px rgba(0, 242, 254, 0.45), inset 0 0 20px rgba(0, 242, 254, 0.16);
+  display: flex; align-items: center; justify-content: center;
+  font: 900 44px 'Orbitron', sans-serif; color: var(--amber);
+  text-shadow: 0 0 18px rgba(249, 115, 22, 0.85);
+}
+.tv3-intro-title {
+  font: 900 24px 'Orbitron', sans-serif; letter-spacing: 0.12em; color: var(--amber);
+}
+.tv3-intro-sub {
+  font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.16em; color: #67e8f9;
+}
+
+/* ===== CABEÇALHO SUPERIOR HUD ===== */
+.tv3-header {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 14px; background: rgba(3, 8, 16, 0.94);
+  border-bottom: 1px solid rgba(0, 242, 254, 0.25); z-index: 30;
+}
+.tv3-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.tv3-logo {
+  width: 34px; height: 34px; border-radius: 9px; flex: none;
+  background: rgba(249, 115, 22, 0.22); border: 1.5px solid var(--amber);
+  color: var(--amber-soft); font: 800 12px 'Orbitron', sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.35);
+}
+.tv3-title {
+  font: 800 13px 'Orbitron', sans-serif; letter-spacing: 0.05em;
+  background: linear-gradient(90deg, #fb923c, #fde047, #67e8f9);
+  -webkit-background-clip: text; color: transparent; white-space: nowrap;
+}
+.tv3-sub { font: 600 9.5px 'JetBrains Mono', monospace; color: rgba(103, 232, 249, 0.78); }
+
+.tv3-search-form {
+  display: flex; align-items: center; gap: 6px; width: clamp(190px, 24vw, 340px);
+}
+.tv3-search-form input {
+  flex: 1; min-width: 0; height: 30px; border-radius: 999px;
+  border: 1px solid rgba(0, 242, 254, 0.42); background: #0b1626;
+  color: #e2f6ff; padding: 0 12px; font-size: 11px; outline: none;
+}
+.tv3-search-form input:focus { border-color: var(--cyan); box-shadow: 0 0 10px rgba(0, 242, 254, 0.35); }
+
+.tv3-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tv3-ib {
+  height: 32px; padding: 0 9px; border-radius: 9px;
+  background: #0b1626; border: 1px solid rgba(0, 242, 254, 0.36); color: #67e8f9;
+  font: 800 10px 'JetBrains Mono', monospace; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  white-space: nowrap; text-decoration: none; transition: transform .12s, box-shadow .15s;
+}
+.tv3-ib:hover { transform: translateY(-1px); box-shadow: 0 0 12px currentColor; }
+.tv3-ib.or { border-color: var(--amber); background: rgba(249, 115, 22, 0.16); color: var(--amber-soft); }
+.tv3-ib.cy { border-color: var(--cyan); background: rgba(0, 242, 254, 0.15); color: #a5f3fc; }
+.tv3-ib.gr { border-color: var(--green); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+.tv3-ib.vi { border-color: var(--violet); background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+.tv3-ib.off { border-color: rgba(148, 163, 184, 0.4); color: #94a3b8; }
+
+/* ===== ÁREA PRINCIPAL (PALCO + PAINEL LATERAL) ===== */
+.tv3-main {
+  flex: 1; min-height: 0; display: flex; align-items: stretch;
+  padding: 10px 12px; gap: 12px; position: relative; overflow: hidden;
+}
+
+.tv3-stage {
+  flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center;
+  position: relative; perspective: 1300px;
+}
+
+/* Tela Principal (Cockpit 3D vs Cinema 2D) */
+.tv3-screen {
+  width: 96%; max-width: 1180px; aspect-ratio: 16 / 9; max-height: 100%;
+  border-radius: 16px; background: rgba(2, 6, 12, 0.94);
+  border: 1.5px solid rgba(0, 242, 254, 0.55);
+  box-shadow: 0 0 36px rgba(0, 242, 254, 0.24);
+  display: flex; flex-direction: column; overflow: hidden;
+  transform: perspective(1300px) rotateY(4deg) rotateX(1deg);
+  transition: transform 0.35s ease, width 0.25s ease;
+}
+.tv3-app.cinema-2d .tv3-stage { perspective: none; }
+.tv3-app.cinema-2d .tv3-screen {
+  transform: none; width: 100%; max-width: 1320px;
+  border-color: rgba(249, 115, 22, 0.72);
+  box-shadow: 0 0 0 3px rgba(3, 10, 18, 0.95), 0 0 26px rgba(0, 242, 254, 0.22);
+}
+.tv3-app.size-p .tv3-screen { width: 82%; }
+.tv3-app.size-g .tv3-screen { width: 100%; max-width: none; }
+
+.tv3-screen-top {
+  flex: none; height: 32px; padding: 0 10px;
+  background: rgba(0, 0, 0, 0.75); border-bottom: 1px solid rgba(0, 242, 254, 0.28);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.tv3-item-tabs {
+  display: flex; align-items: center; gap: 5px; overflow-x: auto; flex: 1; min-width: 0;
+}
+.tv3-tab-pill {
+  padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(8, 16, 30, 0.85); color: #94a3b8;
+  font: 700 9px 'JetBrains Mono', monospace; cursor: pointer; white-space: nowrap;
+}
+.tv3-tab-pill.act {
+  border-color: var(--cyan); background: rgba(0, 242, 254, 0.2); color: #cffafe;
+}
+
+.tv3-screen-body {
+  flex: 1; min-height: 0; position: relative; background: #000;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.tv3-wide-frame, .tv3-iframe, .tv3-html-video, .tv3-html-img {
+  width: 100%; height: 100%; border: 0; object-fit: contain; display: block;
+}
+.tv3-shorts-frame {
+  height: 100%; aspect-ratio: 9 / 16; max-width: 100%;
+  border-radius: 12px; overflow: hidden; box-shadow: 0 0 28px rgba(249, 115, 22, 0.4);
+}
+.tv3-shorts-frame > div, .tv3-wide-frame > div { width: 100%; height: 100%; }
+
+.tv3-screen-foot {
+  flex: none; height: 24px; padding: 0 12px;
+  background: rgba(0, 0, 0, 0.88); border-top: 1px solid rgba(0, 242, 254, 0.24);
+  display: flex; align-items: center; justify-content: space-between;
+  font: 700 9px 'JetBrains Mono', monospace; color: rgba(103, 232, 249, 0.85);
+}
+
+/* ===== MONITOR COMERCIAL / ANÚNCIOS (16:9 YOUTUBE, 1:1 E 9:16) ===== */
+.tv3-pip {
+  position: absolute; bottom: 14px; right: 14px; z-index: 25;
+  width: 360px; height: 248px; border-radius: 14px;
+  background: rgba(3, 8, 16, 0.96); border: 2px solid var(--amber);
+  box-shadow: 0 0 30px rgba(249, 115, 22, 0.42);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.tv3-pip.hidden { display: none; }
+.tv3-pip-head {
+  flex: none; height: 28px; padding: 0 8px;
+  background: linear-gradient(90deg, #431407, #050a14);
+  border-bottom: 1px solid rgba(249, 115, 22, 0.4);
+  display: flex; align-items: center; justify-content: space-between;
+  font: 800 9px 'Orbitron', sans-serif; color: var(--amber-soft);
+}
+.tv3-pip-body {
+  flex: 1; min-height: 0; padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.tv3-ad-card {
+  display: flex; gap: 10px; align-items: center; height: 100%;
+}
+.tv3-ad-thumb {
+  width: 148px; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden;
+  border: 1px solid rgba(249, 115, 22, 0.5); background: #000; flex: none; position: relative;
+}
+.tv3-ad-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tv3-ad-badge {
+  position: absolute; top: 4px; left: 4px; padding: 2px 6px; border-radius: 4px;
+  background: var(--amber); color: #1a0a00; font: 800 8px 'JetBrains Mono', monospace;
+}
+
+/* ===== PAINEL LATERAL DE CANAIS & ITENS ===== */
+.tv3-sidebar {
+  width: 380px; flex: none; border-radius: 14px;
+  background: rgba(4, 10, 20, 0.88); border: 1px solid rgba(249, 115, 22, 0.35);
+  padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+}
+.tv3-sidebar.closed { display: none; }
+.tv3-side-head {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(249, 115, 22, 0.25); padding-bottom: 6px;
+}
+.tv3-ch-select {
+  width: 100%; height: 34px; border-radius: 9px; border: 1px solid var(--cyan);
+  background: #0b1626; color: #fff; padding: 0 10px;
+  font: 700 10.5px 'JetBrains Mono', monospace;
+}
+.tv3-list-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 3px;
+}
+.tv3-item-card {
+  display: flex; gap: 9px; align-items: center; padding: 7px; border-radius: 11px;
+  background: linear-gradient(145deg, rgba(6, 22, 44, 0.9), rgba(4, 14, 28, 0.9));
+  border: 1px solid rgba(0, 242, 254, 0.32); color: #fff; text-align: left; cursor: pointer;
+}
+.tv3-item-card.act {
+  border-color: var(--amber);
+  background: linear-gradient(145deg, rgba(45, 18, 6, 0.9), rgba(20, 10, 5, 0.9));
+}
+.tv3-item-thumb {
+  width: 116px; aspect-ratio: 16 / 9; border-radius: 7px; overflow: hidden;
+  background: #000; flex: none; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.tv3-item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== MODAIS FLUTUANTES (ESTÚDIO, BUSCA YT, SALA, CLAUDINHA) ===== */
+.tv3-modal-bg {
+  display: none; position: fixed; inset: 0; z-index: 9500;
+  background: rgba(2, 6, 14, 0.84); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; padding: 14px;
+}
+.tv3-modal-bg.open { display: flex; }
+.tv3-modal {
+  width: 100%; max-width: 1080px; height: 86vh; border-radius: 16px;
+  background: #050a14; border: 1.5px solid var(--cyan);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.tv3-modal-head {
+  flex: none; height: 40px; padding: 0 12px;
+  background: linear-gradient(90deg, #061322, #091c30);
+  border-bottom: 1px solid rgba(0, 242, 254, 0.32);
+  display: flex; align-items: center; justify-content: space-between;
+  font: 800 11px 'Orbitron', sans-serif; color: var(--cyan);
+}
+.tv3-modal-body { flex: 1; min-height: 0; overflow-y: auto; position: relative; }
+
+.tv3-pill-btn {
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--cyan);
+  background: rgba(0, 242, 254, 0.14); color: #cffafe;
+  font: 800 10px 'JetBrains Mono', monospace; cursor: pointer; text-decoration: none;
+}
+.tv3-pill-btn.amber { border-color: var(--amber); background: rgba(249, 115, 22, 0.2); color: var(--amber-soft); }
+
+/* ===== LEITOR MARKDOWN & CLAUDINHA ===== */
+.tv3-md-viewer {
+  position: absolute; inset: 8px; overflow-y: auto; background: #040811;
+  border-radius: 10px; padding: 16px; color: #e2e8f0;
+}
+.tv3-md-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid rgba(0, 242, 254, 0.28); margin-bottom: 12px;
+  font: 800 11px 'JetBrains Mono', monospace; color: var(--cyan);
+}
+.tv3-md-cover { max-height: 220px; width: 100%; object-fit: contain; margin-bottom: 12px; border-radius: 8px; }
+.tv3-md-h1 { font: 800 15px 'JetBrains Mono', monospace; color: #67e8f9; margin: 10px 0 6px; }
+.tv3-md-h2 { font: 800 13px 'JetBrains Mono', monospace; color: var(--amber-soft); margin: 10px 0 4px; }
+.tv3-md-p, .tv3-md-li { font-size: 12.5px; line-height: 1.55; margin: 4px 0; }
+
+.tv3-claudinha-card {
+  position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: #050a14; padding: 24px; overflow-y: auto;
+}
+.tv3-cla-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25; }
+.tv3-cla-inner { position: relative; max-width: 640px; }
+.tv3-cla-tag { font: 800 10px 'JetBrains Mono', monospace; color: #c4b5fd; letter-spacing: 0.14em; margin-bottom: 8px; }
+
+/* ===== RESPONSIVO MOBILE ===== */
+@media (max-width: 860px) {
+  html, body { overflow-y: auto; height: auto; }
+  .tv3-app { height: auto; min-height: 100vh; }
+  .tv3-header { flex-wrap: wrap; }
+  .tv3-search-form { width: 100%; order: 3; }
+  .tv3-main { flex-direction: column; overflow: visible; }
+  .tv3-screen { transform: none !important; width: 100% !important; }
+  .tv3-pip { position: static; width: 100%; height: auto; min-height: 180px; }
+  .tv3-sidebar { width: 100%; max-height: 460px; }
+}
