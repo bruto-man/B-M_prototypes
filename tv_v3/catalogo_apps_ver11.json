@@ -1,7 +1,14 @@
 {
   "schema": "hb_ver11_apps_catalog_v1",
-  "exportedAt": "2026-12-13T10:14:17.445Z",
+  "exportedAt": "2026-12-13T10:24:13.838Z",
   "items": [
+    {
+      "id": "app_mxlp4zp1",
+      "title": "GRAVADOR DE TELA",
+      "url": "https://bruto-man.github.io/B-M_prototypes/BM_screcord.html",
+      "kind": "link",
+      "savedAt": "2026-12-13T10:24:00.181Z"
+    },
     {
       "id": "app_mxlorztp",
       "title": "BRUTE_MAN shop",
