@@ -1,0 +1,12 @@
+BRUTE_MAN x Orion — Pacote Pronto para Deploy Estatico
+======================================================
+
+Conteudo deste pacote:
+- index.html               (Portal publico leve, Zero-Base64, Mini-Navegador + Motor Cloud)
+- homem-bruto-portal.json  (Catalogo sincronizavel sem mexer no HTML)
+- assets/                  (3 arquivo(s) de midia local ja mapeados automaticamente)
+
+Como publicar no GitHub Pages / Netlify / Cloudflare Pages:
+1. Extraia todos os arquivos mantendo a pasta assets/ junto do index.html.
+2. Suba todos os arquivos para a pasta do repositorio (ex.: /BROWSER/).
+3. Pronto! O portal carrega instantaneamente em Desktop e Celular.
