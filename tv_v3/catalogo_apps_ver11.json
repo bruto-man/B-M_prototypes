@@ -1,0 +1,20 @@
+{
+  "schema": "hb_ver11_apps_catalog_v1",
+  "exportedAt": "2026-12-13T10:14:17.445Z",
+  "items": [
+    {
+      "id": "app_mxlorztp",
+      "title": "BRUTE_MAN shop",
+      "url": "https://bruto-man.github.io/brute-man-shop/",
+      "kind": "html",
+      "savedAt": "2026-12-13T10:13:53.821Z"
+    },
+    {
+      "id": "app_mxlojyee",
+      "title": "bruto-man.github.io/B-M_prototypes/BROWSER/ind",
+      "url": "https://bruto-man.github.io/B-M_prototypes/BROWSER/index.html",
+      "kind": "html",
+      "savedAt": "2026-12-13T10:07:38.726Z"
+    }
+  ]
+}
