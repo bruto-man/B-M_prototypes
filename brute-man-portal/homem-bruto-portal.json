@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "brand": "BRUTE_MAN × Órion",
   "mode": "public-only",
-  "updatedAt": "2026-12-13T08:42:41.132Z",
+  "updatedAt": "2026-12-13T09:06:55.951Z",
   "accentTheme": "amber",
   "remoteJsonUrl": "",
   "heroBanner": {
@@ -76,6 +76,7 @@
         "Vitrine BRUTE_MAN Shop integrada e abertura instantânea dentro do Motor BRUTE_MAN"
       ],
       "cons": [],
+      "refClicks": 0,
       "featuredReview": {
         "author": "Órion · Direção Digital",
         "text": "Nossa vitrine oficial de entretenimento raiz — roda lisa no Motor interno, sem cadastro, com 11 canais e identidade 100% Homem Bruto."
@@ -86,6 +87,46 @@
         "Player 3D",
         "Estúdio HB"
       ]
+    },
+    {
+      "id": "tool-1797152414527",
+      "nome": "BRUTE_MAN radar",
+      "url": "https://bruto-man.github.io/B-M_prototypes/brute-man-portal/index.html?ref=bruteman&utm_source=bruteman_radar&utm_medium=referral",
+      "midias": [
+        "https://lh3.googleusercontent.com/d/1F8lI0z_pbrer6NEGc3X_0IULP7og8fB8=w2000"
+      ],
+      "desc": "Curadoria leve de IA, 3D e entretenimento raiz — direto no Motor Web BRUTE_MAN.",
+      "cat": "Meus Projetos",
+      "tipo": "Créditos Grátis",
+      "fonte": "bruto-man.github.io",
+      "nota": 5,
+      "ver": "Web",
+      "acessos": 0,
+      "likes": 0,
+      "dislikes": 0,
+      "destaque": false,
+      "data": "2026-12-13T09:00:14.527Z",
+      "openMode": "motor",
+      "refClicks": 0
+    },
+    {
+      "id": "tool-1797151782741",
+      "nome": "bruto-man.github.io",
+      "url": "https://bruto-man.github.io/B-M_prototypes/BROWSER/index.html",
+      "midias": [],
+      "desc": "Curadoria leve de IA, 3D e entretenimento raiz — direto no seu motor web.",
+      "cat": "IA & Agentes",
+      "tipo": "Créditos Grátis",
+      "fonte": "bruto-man.github.io",
+      "nota": 5,
+      "ver": "Web",
+      "acessos": 0,
+      "likes": 0,
+      "dislikes": 0,
+      "destaque": false,
+      "data": "2026-12-13T08:49:42.742Z",
+      "openMode": "motor",
+      "refClicks": 0
     },
     {
       "id": "tool-hb-studio-social",
@@ -114,6 +155,7 @@
         "Editor de posts com player YouTube HD embutido, múltiplas mídias por publicação e exportação de perfil em JSON"
       ],
       "cons": [],
+      "refClicks": 0,
       "featuredReview": {
         "author": "Órion · Direção Digital",
         "text": "O centro de comando social do universo Homem Bruto — reúne galeria de criações em IA, player HD e transmissão instantânea para a SmartBox TV em uma única janela flutuante."
@@ -128,7 +170,7 @@
     {
       "id": "tool-google-ai-studio",
       "nome": "Google AI Studio",
-      "url": "https://aistudio.google.com",
+      "url": "https://aistudio.google.com/",
       "midias": [
         "https://lh3.googleusercontent.com/d/1RwIP_YtnPMzZJOPvSKw6T5gDhvgWA2Hm=w2000"
       ],
@@ -152,6 +194,7 @@
       "cons": [
         "Alguns modelos avançados de mídia exigem chave com faturamento"
       ],
+      "refClicks": 0,
       "featuredReview": {
         "author": "Órion · Curadoria HB",
         "text": "Base oficial do nosso laboratório para prototipar sistemas e testar prompts estruturados."
@@ -165,7 +208,7 @@
     {
       "id": "tool-seaart-ai",
       "nome": "SeaArt AI",
-      "url": "https://www.seaart.ai",
+      "url": "https://www.seaart.ai/",
       "midias": [
         "https://lh3.googleusercontent.com/d/185dK6D2W1D-Z5gxAY6DfztQ7miq5pcka=w2000"
       ],
@@ -190,6 +233,7 @@
       "cons": [
         "Fila gratuita pode variar em horários de pico"
       ],
+      "refClicks": 0,
       "featuredReview": {
         "author": "Akira · Arte & Vídeo",
         "text": "Perfeita para gerar variações de personagens e aplicar upscale rápido sem gastar GPU local."
@@ -203,7 +247,7 @@
     {
       "id": "tool-meshy-3d",
       "nome": "Meshy 3D",
-      "url": "https://www.meshy.ai",
+      "url": "https://www.meshy.ai/",
       "midias": [
         "https://lh3.googleusercontent.com/d/1HRsMMNh6WvrEhALH45Iv6J677vkSVwNh=w2000"
       ],
@@ -227,6 +271,7 @@
       "cons": [
         "Malhas complexas pedem revisão leve de UV no Blender"
       ],
+      "refClicks": 0,
       "featuredReview": {
         "author": "Kael · 3D & Engenharia",
         "text": "Corta horas de blocagem inicial para cenas espaciais e objetos interativos."
@@ -241,7 +286,7 @@
     {
       "id": "tool-claude-ai",
       "nome": "Claude AI",
-      "url": "https://claude.ai",
+      "url": "https://claude.ai/",
       "midias": [
         "https://lh3.googleusercontent.com/d/1RwIP_YtnPMzZJOPvSKw6T5gDhvgWA2Hm=w2000"
       ],
@@ -264,6 +309,7 @@
       "cons": [
         "Limite de mensagens no plano gratuito esgota rápido em arquivos longos"
       ],
+      "refClicks": 0,
       "tags": [
         "Código",
         "Arquitetura",
@@ -273,7 +319,7 @@
     {
       "id": "tool-elevenlabs",
       "nome": "ElevenLabs",
-      "url": "https://elevenlabs.io",
+      "url": "https://elevenlabs.io/",
       "midias": [
         "https://lh3.googleusercontent.com/d/185dK6D2W1D-Z5gxAY6DfztQ7miq5pcka=w2000"
       ],
@@ -297,6 +343,7 @@
       "cons": [
         "Clonagem profissional exige plano pago"
       ],
+      "refClicks": 0,
       "tags": [
         "Voz",
         "Dublagem",
@@ -330,6 +377,7 @@
       "cons": [
         "Curva de aprendizado técnica e demanda placa de vídeo dedicada"
       ],
+      "refClicks": 0,
       "tags": [
         "Open Source",
         "Fluxos",
@@ -339,7 +387,7 @@
     {
       "id": "tool-spline-3d",
       "nome": "Spline 3D",
-      "url": "https://spline.design",
+      "url": "https://spline.design/",
       "midias": [
         "https://lh3.googleusercontent.com/d/1HRsMMNh6WvrEhALH45Iv6J677vkSVwNh=w2000"
       ],
@@ -363,6 +411,7 @@
       "cons": [
         "Remoção de marca d’água exige plano Pro"
       ],
+      "refClicks": 0,
       "tags": [
         "3D",
         "WebGL",
@@ -372,7 +421,7 @@
     {
       "id": "tool-kling-ai",
       "nome": "Kling AI",
-      "url": "https://klingai.com",
+      "url": "https://klingai.com/",
       "midias": [
         "https://lh3.googleusercontent.com/d/185dK6D2W1D-Z5gxAY6DfztQ7miq5pcka=w2000"
       ],
@@ -396,6 +445,7 @@
       "cons": [
         "Renderização no modo gratuito entra em fila nos horários cheios"
       ],
+      "refClicks": 0,
       "tags": [
         "Vídeo",
         "Image-to-Video",
@@ -426,6 +476,7 @@
         "Integrado ao fluxo de curadoria do Radar"
       ],
       "cons": [],
+      "refClicks": 0,
       "tags": [
         "Estúdio HB",
         "Palco",
@@ -438,29 +489,29 @@
       "id": "pr-obsidian-stage",
       "titulo": "Estúdio Arquitetônico Obsidiana e Âmbar 16:9",
       "cat": "Imagem",
-      "ferramentaSugerida": "Nano Banana Lite",
-      "texto": "Fotografia arquitetônica editorial de um estúdio criativo minimalista em pedra ardósia escura e titânio escovado, iluminação lateral quente em âmbar tungstênio desenhando sombras geométricas precisas, lente 35mm, altíssima nitidez, sem textos ou marcas."
+      "texto": "Fotografia arquitetônica editorial de um estúdio criativo minimalista em pedra ardósia escura e titânio escovado, iluminação lateral quente em âmbar tungstênio desenhando sombras geométricas precisas, lente 35mm, altíssima nitidez, sem textos ou marcas.",
+      "ferramentaSugerida": "Nano Banana Lite"
     },
     {
       "id": "pr-3d-product",
       "titulo": "Objeto 3D Isométrico Industrial PBR",
       "cat": "3D & Espacial",
-      "ferramentaSugerida": "Meshy 3D / Nano Banana Lite",
-      "texto": "Render isométrico de precisão industrial de um módulo de áudio futurista em alumínio anodizado preto fosco, vidro fumê e detalhes em cobre escovado sobre base de pedra grafite, luz de recorte suave, textura PBR realista, fundo neutro escuro."
+      "texto": "Render isométrico de precisão industrial de um módulo de áudio futurista em alumínio anodizado preto fosco, vidro fumê e detalhes em cobre escovado sobre base de pedra grafite, luz de recorte suave, textura PBR realista, fundo neutro escuro.",
+      "ferramentaSugerida": "Meshy 3D / Nano Banana Lite"
     },
     {
       "id": "pr-single-file",
       "titulo": "Arquitetura Web Leve Zero-Base64",
       "cat": "Código",
-      "ferramentaSugerida": "Google AI Studio / Claude AI",
-      "texto": "Crie uma aplicação web modular e rápida em TypeScript + React com persistência em localStorage, exportação em JSON compacto sem Base64 e validação rigorosa de URLs externas."
+      "texto": "Crie uma aplicação web modular e rápida em TypeScript + React com persistência em localStorage, exportação em JSON compacto sem Base64 e validação rigorosa de URLs externas.",
+      "ferramentaSugerida": "Google AI Studio / Claude AI"
     },
     {
       "id": "pr-roteiro-10s",
       "titulo": "Roteiro Curto de Impacto (10 segundos)",
       "cat": "Vídeo",
-      "ferramentaSugerida": "ElevenLabs + Kling AI",
-      "texto": "Gancho visual nos primeiros 2 segundos com corte seco mostrando o antes e depois da ferramenta, narração direta em português do Brasil sem enrolação, trilha grave controlada e chamada final clara para testar no BRUTE_MAN Radar."
+      "texto": "Gancho visual nos primeiros 2 segundos com corte seco mostrando o antes e depois da ferramenta, narração direta em português do Brasil sem enrolação, trilha grave controlada e chamada final clara para testar no BRUTE_MAN Radar.",
+      "ferramentaSugerida": "ElevenLabs + Kling AI"
     }
   ],
   "videos": [
