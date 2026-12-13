@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HOMEM BRUTO — Portal Público &amp; Buscador de IA</title>
+  <meta name="description" content="Curadoria leve de IA, 3D e entretenimento raiz — direto no seu motor web." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06070a;
+      --surface: #0b0e16;
+      --surface-2: #101522;
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.16);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --btn-ink: #06070a;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245,158,11,0.14);
+      --accent-text: #fcd34d;
+      --accent-btn: linear-gradient(180deg,#fcd34d,#f59e0b,#ea580c);
+      --hero-filter: none;
+      --scrim-edge: 0.846;
+      --scrim-mid: 0.626;
+      --scrim-win: 0.110;
+      --scrim-right: 0.478;
+    }
+    body.theme-cyan {
+      --bg: #06070a;
+      --surface: #0b0e16;
+      --surface-2: #101522;
+      --btn-ink: #06070a;
+      --accent: #22d3ee;
+      --accent-soft: rgba(34,211,238,0.14);
+      --accent-text: #67e8f9;
+      --accent-btn: linear-gradient(180deg,#67e8f9,#22d3ee,#06b6d4);
+    }
+    body.theme-amber {
+      --bg: #06070a;
+      --surface: #0b0e16;
+      --surface-2: #101522;
+      --btn-ink: #06070a;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245,158,11,0.14);
+      --accent-text: #fcd34d;
+      --accent-btn: linear-gradient(180deg,#fcd34d,#f59e0b,#ea580c);
+    }
+    body.theme-bw {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #121212;
+      --btn-ink: #000000;
+      --accent: #ffffff;
+      --accent-soft: rgba(255,255,255,0.14);
+      --accent-text: #ffffff;
+      --accent-btn: #ffffff;
+    }
+    body.theme-bw .brand-mark, body.theme-bw .hero-badge {
+      background: #ffffff; color: #000000; box-shadow: none;
+    }
+    body.theme-bw .hero { background: #000000; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      height: 52px; background: rgba(6,7,10,0.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.04em; font-size: 14px; white-space: nowrap; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: linear-gradient(180deg, #fde68a, #f59e0b, #d97706);
+      color: #06070a; font-weight: 900; font-size: 11px; display: grid; place-items: center;
+    }
+    .nav { display: flex; align-items: center; gap: 20px; overflow-x: auto; }
+    .nav button {
+      background: none; border: 0; border-bottom: 2px solid transparent;
+      color: var(--muted); font-size: 13px; font-weight: 600;
+      padding: 15px 0; cursor: pointer; white-space: nowrap; transition: color .15s;
+    }
+    .nav button:hover { color: #fff; }
+    .nav button.active { color: #fff; border-bottom-color: var(--accent); }
+    .top-tools { display: flex; align-items: center; gap: 8px; }
+    .top-btn {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      color: #d1d5db; font-size: 12px; font-weight: 600;
+      padding: 6px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+    .top-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
+    /* Hero Banner */
+    .hero {
+      position: relative; width: 100%; overflow: hidden;
+      border-bottom: 1px solid var(--border); background: #06070a;
+    }
+    .hero.neon-frame { box-shadow: inset 0 0 0 var(--hb-bw, 2px) var(--hb-bc, #f59e0b); }
+    .hero-media {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; pointer-events: none; user-select: none;
+      filter: var(--hero-filter);
+    }
+    @keyframes hbZoom { 0%,100% { transform: scale(var(--hb-zoom,1)); } 50% { transform: scale(calc(var(--hb-zoom,1) * 1.07)); } }
+    @keyframes hbDrift { 0%,100% { object-position: 45% 20%; } 50% { object-position: 75% 20%; } }
+    @keyframes hbBreath { 0%,100% { filter: var(--hero-filter) brightness(1); } 50% { filter: var(--hero-filter) brightness(1.12); } }
+    .anim-slowZoom { animation: hbZoom 18s ease-in-out infinite; }
+    .anim-panoramicDrift { animation: hbDrift 20s ease-in-out infinite; }
+    .anim-breathing { animation: hbBreath 6s ease-in-out infinite; }
+    .hero-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg,
+        rgba(6,7,10,var(--scrim-edge)) 0%,
+        rgba(6,7,10,var(--scrim-mid)) 34%,
+        rgba(6,7,10,var(--scrim-win)) 58%,
+        rgba(6,7,10,var(--scrim-right)) 78%,
+        rgba(6,7,10,var(--scrim-edge)) 100%);
+    }
+    .hero-fade-b {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 64px; pointer-events: none;
+      background: linear-gradient(to top, #06070a, rgba(6,7,10,0.5), transparent);
+    }
+    .hero-inner {
+      position: relative; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 20px; padding: 22px 0; min-height: 204px;
+    }
+    .hero-left { display: flex; align-items: center; gap: 16px; max-width: 520px; }
+    .hero-badge {
+      width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, #fde68a, #f59e0b, #d97706);
+      color: #06070a; font-weight: 900; font-size: 18px;
+      display: grid; place-items: center; box-shadow: 0 10px 28px rgba(245,158,11,0.28);
+    }
+    .hero-title-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .hero-title { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: #fff; line-height: 1.1; }
+    .hero-title.fx-glow { text-shadow: 0 0 22px rgba(245,158,11,0.55); }
+    .hero-accent { font-size: 13px; font-weight: 600; color: var(--accent-text); }
+    .hero-sub { margin: 6px 0 0; font-size: 13px; color: rgba(229,231,235,0.92); line-height: 1.5; text-shadow: 0 1px 6px rgba(0,0,0,0.75); }
+    .hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .duo { display: flex; align-items: center; gap: 12px; }
+    .person { display: flex; align-items: center; gap: 8px; }
+    .avatar { width: 36px; height: 36px; border-radius: 999px; object-fit: cover; object-position: top; border: 1px solid rgba(251,191,36,0.65); background: #141824; }
+    .person-name { font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; }
+    .person-role { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+    /* Main Content */
+    .main { padding: 24px 0 52px; display: flex; flex-direction: column; gap: 22px; }
+    .search-panel { display: flex; flex-direction: column; gap: 10px; }
+    .search-wrap {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 14px; transition: border-color .15s;
+    }
+    .search-wrap:focus-within { border-color: var(--accent); }
+    .search-wrap input {
+      flex: 1; background: transparent; border: 0; outline: none;
+      color: #fff; font-size: 14px;
+    }
+    .filter-toggle {
+      display: none; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+      color: var(--muted); cursor: pointer; flex-shrink: 0;
+    }
+    .filter-toggle.has-active { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip-group.cats-scroll { overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .chip-group.cats-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      color: var(--muted); font-size: 12px; font-weight: 600;
+      padding: 6px 11px; border-radius: 8px; cursor: pointer; transition: all .15s; white-space: nowrap;
+    }
+    .chip:hover { color: #fff; border-color: var(--border-strong); }
+    .chip.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
+    .select-ctl {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      color: #d1d5db; font-size: 12px; font-weight: 600;
+      padding: 6px 10px; border-radius: 8px; outline: none;
+    }
+    .select-ctl option { background: #0b0e16; }
+
+    /* Spotlight */
+    .spotlight {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: center;
+      padding-bottom: 28px; border-bottom: 1px solid var(--border);
+    }
+    .stage {
+      position: relative; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden;
+      background: #0d111a; border: 1px solid var(--border);
+    }
+    .stage img, .stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stage-fallback {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 20px;
+      background: radial-gradient(circle at 25% 20%, rgba(245,158,11,0.16), transparent 55%), linear-gradient(135deg, #111622, #090c14);
+    }
+    .stage-host {
+      position: absolute; bottom: 8px; left: 10px; padding: 2px 8px; border-radius: 6px;
+      background: rgba(0,0,0,0.72); color: #e5e7eb; font-size: 11px;
+    }
+    .stage-count {
+      position: absolute; bottom: 8px; right: 10px; padding: 2px 8px; border-radius: 6px;
+      background: rgba(0,0,0,0.72); color: #d1d5db; font-size: 11px;
+    }
+    .stage-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0,0,0,0.68); color: #fff; cursor: pointer; font-weight: 700;
+    }
+    .stage-prev { left: 10px; }
+    .stage-next { right: 10px; }
+    .pros-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #d1d5db; }
+    .pros-list li::before { content: "✓ "; color: var(--accent-text); font-weight: 800; }
+    .review-quote {
+      font-size: 12px; color: var(--muted); padding-top: 10px;
+      border-top: 1px solid var(--border); line-height: 1.5; margin: 0;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 15px; border-radius: 8px; border: 0; cursor: pointer;
+      background: var(--accent-btn); color: var(--btn-ink); font-weight: 800; font-size: 12px;
+      transition: filter .15s; white-space: nowrap;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); color: #e5e7eb; font-weight: 600; font-size: 12px;
+      cursor: pointer; white-space: nowrap; transition: background .15s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.09); }
+    .icon-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 8px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 12px; cursor: pointer;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .icon-btn.liked { color: #6ee7b7; background: rgba(16,185,129,0.12); }
+    .icon-btn.saved { color: var(--accent-text); background: var(--accent-soft); }
+
+    /* Cards & Grids */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid.compact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .list-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .list-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 8px; border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .list-row:last-child { border-bottom: 0; }
+    .list-row:hover { background: rgba(255,255,255,0.025); }
+    .card {
+      display: flex; flex-direction: column; border-radius: 13px; overflow: hidden;
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      transition: border-color .2s, background .2s;
+    }
+    .card:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.04); }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
+    .card-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+    .card-title { margin: 0; font-size: 17px; font-weight: 700; color: #fff; cursor: pointer; }
+    .card-title:hover { color: var(--accent-text); }
+    .card-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .card-bonus { font-size: 12px; color: var(--accent-text); font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; }
+    .prompt-box {
+      padding: 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px; justify-content: space-between;
+    }
+    .prompt-code {
+      font-size: 12px; color: #d1d5db; background: #05060a; border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px; white-space: pre-wrap; margin: 0; line-height: 1.55;
+    }
+    .empty-state {
+      padding: 52px 20px; text-align: center; border-top: 1px solid var(--border);
+      color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+
+    /* Modal (Ficha & Vídeo) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.82);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto;
+      background: #0a0d15; border: 1px solid var(--border-strong); border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; gap: 16px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.75);
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+      background: #141a27; color: #d1d5db; font-size: 16px; cursor: pointer; flex-shrink: 0;
+    }
+    .modal-close:hover { background: #1f293d; color: #fff; }
+    .video-embed { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 12px; background: #000; }
+
+    .footer {
+      border-top: 1px solid var(--border); padding: 20px 0 36px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 80;
+      padding: 10px 16px; border-radius: 10px; background: #101522;
+      border: 1px solid var(--accent); color: #fef3c7; font-size: 12px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.show { opacity: 1; }
+    .mobile-dock { display: none; }
+    @media (max-width: 960px) {
+      .spotlight { grid-template-columns: 1fr; }
+      .grid, .grid.compact, .grid.cols3 { grid-template-columns: 1fr; }
+      .hero-right { align-items: flex-start; }
+    }
+    @media (max-width: 767px) {
+      .wrap { padding: 0 16px; }
+      .topbar { height: 48px; background: var(--bg); backdrop-filter: none; }
+      .topbar-inner { height: 48px; }
+      .nav { display: none; }
+      .hero-media {
+        object-position: 78% 18% !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .hero-scrim {
+        background: linear-gradient(90deg, rgba(6,7,10,0.95) 0%, rgba(6,7,10,0.82) 52%, rgba(6,7,10,0.18) 84%, rgba(6,7,10,0.58) 100%);
+      }
+      .hero-inner { min-height: 118px !important; padding: 14px 0; gap: 12px; }
+      .hero-left { gap: 12px; max-width: 78%; }
+      .hero-badge { width: 36px; height: 36px; font-size: 14px; border-radius: 9px; }
+      .hero-title { font-size: 20px; }
+      .hero-sub {
+        font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .hero-right, .duo { display: none; }
+      .main { padding: 16px 0 76px; gap: 16px; }
+      .search-wrap { padding: 9px 12px; }
+      .filter-toggle { display: inline-flex; }
+      .quick-row { display: none !important; }
+      .quick-row.open { display: flex !important; }
+      .chip-group.cats-scroll { flex-wrap: nowrap; width: 100%; }
+      .card, .prompt-box { content-visibility: auto; contain-intrinsic-size: 280px; }
+      .modal-backdrop { align-items: flex-end; padding: 0; backdrop-filter: none; }
+      .modal-box { border-radius: 16px 16px 0 0; padding: 18px 16px 24px; max-height: 88vh; }
+      .toast { bottom: 72px; right: 14px; left: 14px; text-align: center; }
+      .mobile-dock {
+        display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        height: 56px; background: var(--bg); border-top: 1px solid var(--border);
+      }
+      .mobile-dock button {
+        background: none; border: 0; color: var(--muted);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        font-size: 10px; font-weight: 600; cursor: pointer;
+      }
+      .mobile-dock button.active { color: var(--accent-text); }
+    }
+  </style>
+</head>
+<body class="theme-amber">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#topo" id="topBrand">
+        <span class="brand-mark" id="topMonogram">HB</span>
+        <span id="topTitle">HOMEM BRUTO</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <button type="button" data-sec="catalogo" class="active">Catálogo</button>
+        <button type="button" data-sec="ofertas">Ofertas &amp; Créditos</button>
+        <button type="button" data-sec="videos">Vídeos</button>
+        <button type="button" data-sec="prompts">Prompts</button>
+        <button type="button" data-sec="esquadrao">Esquadrão</button>
+      </nav>
+      <div class="top-tools">
+        <button type="button" class="top-btn" id="themeBtn" title="Alternar tema (Âmbar / Ciano / P&amp;B)">Âmbar</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
+    <div id="heroMediaMount"></div>
+    <div class="hero-scrim" id="heroScrim"></div>
+    <div class="hero-fade-b"></div>
+    <div class="wrap hero-inner" id="heroInner">
+      <div class="hero-left">
+        <div class="hero-badge" id="heroBadge">HB</div>
+        <div>
+          <div class="hero-title-row">
+            <h1 class="hero-title" id="heroTitle">HOMEM BRUTO</h1>
+            <span class="hero-accent" id="heroAccent">Radar &amp; Motor</span>
+          </div>
+          <p class="hero-sub" id="heroSub">Curadoria leve de IA, 3D e entretenimento raiz — direto no seu motor web.</p>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="duo" id="heroDuo"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap main">
+    <div class="search-panel" id="searchPanel">
+      <div class="search-wrap">
+        <span style="color:var(--accent-text);font-size:14px;">⌕</span>
+        <input id="searchInput" type="search" placeholder="Buscar no banco (IAs, prompts e vídeos)..." />
+        <span class="mono" style="font-size:11px;color:#9ca3af;" id="resultCount">0</span>
+        <button type="button" class="filter-toggle" id="filterToggle" aria-label="Filtros rápidos" title="Filtros">⚙</button>
+      </div>
+      <div class="quick-row" id="quickRow">
+        <button type="button" class="chip" id="freeToggle">Só Grátis</button>
+        <button type="button" class="chip" id="bonusToggle">Créditos &amp; Bônus</button>
+        <button type="button" class="chip" id="studioToggle">Estúdio HB</button>
+        <button type="button" class="chip" id="savedToggle">Salvos 0</button>
+      </div>
+    </div>
+
+    <div class="chips" id="catBar">
+      <div class="chip-group cats-scroll" id="catChips"></div>
+      <div class="chip-group">
+        <select id="sortSelect" class="select-ctl" aria-label="Ordenar">
+          <option value="recentes">Curadoria</option>
+          <option value="populares">Populares</option>
+          <option value="nota">Maior nota</option>
+          <option value="bonus">Com bônus</option>
+        </select>
+        <button type="button" class="chip" id="viewToggle">Grade 16:9</button>
+      </div>
+    </div>
+
+    <section id="spotlightMount"></section>
+    <section id="contentMount"></section>
+
+    <footer class="footer">
+      <div id="footerLeft">HOMEM BRUTO × Órion · Estúdio HB</div>
+      <div class="mono" id="footerRight">Portal Público · Zero-Base64</div>
+    </footer>
+  </main>
+
+  <nav class="mobile-dock" id="mobileDock" aria-label="Navegação mobile">
+    <button type="button" data-sec="catalogo" class="active"><span>▦</span><span>Catálogo</span></button>
+    <button type="button" data-sec="ofertas"><span>★</span><span>Ofertas</span></button>
+    <button type="button" data-sec="videos"><span>▶</span><span>Vídeos</span></button>
+    <button type="button" data-sec="prompts"><span>⌨</span><span>Prompts</span></button>
+    <button type="button" data-sec="esquadrao"><span>◈</span><span>Esquadrão</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal-box" id="detailModalBox"></div>
+  </div>
+  <div class="toast" id="toastEl"></div>
+
+  <script id="hb-seed-data" type="application/json">{"schemaVersion":"1.1.0","brand":"HOMEM BRUTO × Órion","mode":"public-only","updatedAt":"2026-12-13T07:33:58.325Z","accentTheme":"amber","remoteJsonUrl":"","heroBanner":{"mediaType":"image","imageUrl":"","videoUrl":"","monogram":"HB","showMonogram":true,"title":"HOMEM BRUTO","accentLabel":"Radar \u0026 Motor","subtitle":"Curadoria leve de IA, 3D e entretenimento raiz — direto no seu motor web.","showDuo":true,"founderName":"Homem Bruto","founderRole":"Fundador","founderAvatarUrl":"https://lh3.googleusercontent.com/d/1yh4zAXPbM4kOEbFQoszW1dUtQy1y2Rro=w2000","partnerName":"Órion","partnerRole":"Parceiro IA","partnerAvatarUrl":"https://lh3.googleusercontent.com/d/1wqY42yStpJzcoBMJRZRirX3k2YmS5p06=w2000","showQuickActions":true,"height":208,"zoom":1,"posX":62,"posY":20,"fitMode":"cover","imageOpacity":90,"scrimIntensity":92,"bannerAnimation":"none","titleFont":"sans","textEffect":"none","borderGlowEnabled":false,"borderGlowColor":"#f59e0b","borderGlowWidth":2,"filterPreset":"none","brightness":100,"contrast":100,"saturation":100},"categories":["IA \u0026 Agentes","3D \u0026 Espacial","Arte \u0026 Vídeo","Vídeo \u0026 Áudio","Código \u0026 Dev","Meus Projetos"],"ferramentas":[{"id":"tool-bruteman-tv","nome":"BRUTE_MAN TV™ — SmartBox","url":"https://bruto-man.github.io/brute_man_tv","midias":["https://lh3.googleusercontent.com/d/1QwiUmukiS1NPP5ti3HOS2ZmjGLiIdfWw=w2000","https://lh3.googleusercontent.com/d/1vcKEddP8ZQ4e7AxaSHnYk5ii38CUZCU5=w2000"],"desc":"Entretenimento raiz 24/7 no navegador: 11 canais SmartBox sob demanda com tela 3D em perspectiva cinema, Blues \u0026 Jazz HD, Claudinha na Sala de Comando e vitrine BRUTE_MAN Shop integrada.","cat":"Meus Projetos","tipo":"Meu Sistema","fonte":"Homem Bruto · Estúdio HB","nota":5,"ver":"SmartBox · 11 Canais","acessos":38,"likes":34,"dislikes":0,"destaque":true,"data":"2026-12-10T15:00:00.000Z","bonusLabel":"100% Grátis · 11 Canais 24/7 ao Vivo direto no Motor","openMode":"motor","pros":["Player 3D em perspectiva cinema com troca rápida entre 11 canais SmartBox","Blues / Jazz HD, YouTube curado e Canal 8/11 — Claudinha · Sala de Comando","Vitrine BRUTE_MAN Shop integrada e abertura instantânea dentro do Motor BRUTE_MAN"],"cons":[],"featuredReview":{"author":"Órion · Direção Digital","text":"Nossa vitrine oficial de entretenimento raiz — roda lisa no Motor interno, sem cadastro, com 11 canais e identidade 100% Homem Bruto."},"tags":["SmartBox","11 Canais","Player 3D","Estúdio HB"]},{"id":"tool-hb-studio-social","nome":"HB STUDIO — BRUTE_MAN TV Social","url":"https://bruto-man.github.io/brute_man_tv/estudio/index.html","midias":[],"desc":"Estúdio social e hub criativo da BRUTE_MAN TV em modo flutuante: publique cenas, filmes HD, prompts e criações de Google Flow, Veo e Nano Banana no Feed Global, transmita direto para a TV ou Palco e exporte seu perfil em JSON.","cat":"Meus Projetos","tipo":"Meu Sistema","fonte":"Homem Bruto · Estúdio HB","nota":5,"ver":"Estúdio Social · Flutuante","acessos":31,"likes":29,"dislikes":0,"destaque":false,"data":"2026-12-13T04:25:00.000Z","bonusLabel":"100% Grátis · Feed Global Público + Transmissão direta para TV e Palco","openMode":"motor","pros":["Modo flutuante integrado à BRUTE_MAN TV com botões diretos para transmitir cada post na TV, no Palco ou no Flow","Feed Global público + Meu Estúdio privado com filtros por Imagens, Vídeos, Cenas e busca por @autor ou prompt","Editor de posts com player YouTube HD embutido, múltiplas mídias por publicação e exportação de perfil em JSON"],"cons":[],"featuredReview":{"author":"Órion · Direção Digital","text":"O centro de comando social do universo Homem Bruto — reúne galeria de criações em IA, player HD e transmissão instantânea para a SmartBox TV em uma única janela flutuante."},"tags":["Estúdio Social","Feed Global","Modo Flutuante","Estúdio HB"]},{"id":"tool-google-ai-studio","nome":"Google AI Studio","url":"https://aistudio.google.com","midias":["https://lh3.googleusercontent.com/d/1RwIP_YtnPMzZJOPvSKw6T5gDhvgWA2Hm=w2000"],"desc":"Prototipagem rápida, engenharia de prompts, testes multimodais e criação de aplicativos direto com os modelos Gemini.","cat":"IA \u0026 Agentes","tipo":"Grátis","fonte":"Google","nota":5,"ver":"Gemini","acessos":24,"likes":18,"dislikes":0,"destaque":false,"data":"2026-12-07T03:00:00.000Z","bonusLabel":"Acesso gratuito com cota diária generosa","openMode":"vivaldi","pros":["Janela de contexto gigantesca para analisar código e vídeos inteiros","Testes rápidos sem precisar configurar servidor local"],"cons":["Alguns modelos avançados de mídia exigem chave com faturamento"],"featuredReview":{"author":"Órion · Curadoria HB","text":"Base oficial do nosso laboratório para prototipar sistemas e testar prompts estruturados."},"tags":["Multimodal","Prompts","Dev"]},{"id":"tool-seaart-ai","nome":"SeaArt AI","url":"https://www.seaart.ai","midias":["https://lh3.googleusercontent.com/d/185dK6D2W1D-Z5gxAY6DfztQ7miq5pcka=w2000"],"desc":"Plataforma completa de geração de imagens, upscaling, personagens consistentes e fluxos criativos com créditos diários.","cat":"Arte \u0026 Vídeo","tipo":"Créditos Grátis","fonte":"SeaArt","nota":4.9,"ver":"Upscale \u0026 Arte","acessos":19,"likes":14,"dislikes":0,"destaque":false,"data":"2026-12-07T02:20:00.000Z","bonusLabel":"Créditos diários grátis + bônus por convite","couponCode":"SEU-CODIGO-AQUI","openMode":"motor","pros":["Abre direto no Motor Interno do BRUTE_MAN sem fricção","Excelente biblioteca de modelos e upscale de alta nitidez"],"cons":["Fila gratuita pode variar em horários de pico"],"featuredReview":{"author":"Akira · Arte \u0026 Vídeo","text":"Perfeita para gerar variações de personagens e aplicar upscale rápido sem gastar GPU local."},"tags":["Imagem","Upscale","Créditos"]},{"id":"tool-meshy-3d","nome":"Meshy 3D","url":"https://www.meshy.ai","midias":["https://lh3.googleusercontent.com/d/1HRsMMNh6WvrEhALH45Iv6J677vkSVwNh=w2000"],"desc":"Geração de malhas 3D texturizadas em PBR a partir de texto ou imagem única, com exportação pronta para Blender, Unreal e Three.js.","cat":"3D \u0026 Espacial","tipo":"Créditos Grátis","fonte":"Meshy","nota":4.8,"ver":"Text-to-3D","acessos":15,"likes":12,"dislikes":0,"destaque":false,"data":"2026-12-07T02:50:00.000Z","bonusLabel":"200 créditos mensais grátis · Programa de indicação","openMode":"motor","pros":["Exporta GLB, FBX e OBJ com mapas PBR limpos","Retopologia automática acelera protótipos de jogos e vitrines 3D"],"cons":["Malhas complexas pedem revisão leve de UV no Blender"],"featuredReview":{"author":"Kael · 3D \u0026 Engenharia","text":"Corta horas de blocagem inicial para cenas espaciais e objetos interativos."},"tags":["3D","GLB","PBR","Three.js"]},{"id":"tool-claude-ai","nome":"Claude AI","url":"https://claude.ai","midias":["https://lh3.googleusercontent.com/d/1RwIP_YtnPMzZJOPvSKw6T5gDhvgWA2Hm=w2000"],"desc":"Agente avançado para geração de código, refatoração arquitetural, revisão crítica e criação de artefatos interativos.","cat":"Código \u0026 Dev","tipo":"Freemium","fonte":"Anthropic","nota":4.9,"ver":"Sonnet / Opus","acessos":16,"likes":13,"dislikes":0,"destaque":false,"data":"2026-12-07T02:40:00.000Z","openMode":"vivaldi","pros":["Escrita limpa e forte aderência a instruções técnicas complexas","Artefatos interativos ótimos para rascunhos de interface"],"cons":["Limite de mensagens no plano gratuito esgota rápido em arquivos longos"],"tags":["Código","Arquitetura","Texto"]},{"id":"tool-elevenlabs","nome":"ElevenLabs","url":"https://elevenlabs.io","midias":["https://lh3.googleusercontent.com/d/185dK6D2W1D-Z5gxAY6DfztQ7miq5pcka=w2000"],"desc":"Síntese de voz realista em português, clonagem vocal, dublagem e geração de efeitos sonoros cinematográficos via API.","cat":"Vídeo \u0026 Áudio","tipo":"Créditos Grátis","fonte":"ElevenLabs","nota":4.9,"ver":"Voz \u0026 SFX","acessos":14,"likes":11,"dislikes":0,"destaque":false,"data":"2026-12-07T01:30:00.000Z","bonusLabel":"10.000 caracteres/mês grátis · Afiliado recorrente","openMode":"motor","pros":["Entonação natural em português do Brasil para narrações curtas","Programa de afiliados recorrente forte para criadores"],"cons":["Clonagem profissional exige plano pago"],"tags":["Voz","Dublagem","Afiliado"]},{"id":"tool-comfyui","nome":"ComfyUI","url":"https://github.com/comfyanonymous/ComfyUI","midias":["https://lh3.googleusercontent.com/d/1HRsMMNh6WvrEhALH45Iv6J677vkSVwNh=w2000"],"desc":"Interface modular baseada em nós para fluxos locais avançados de difusão de imagem, vídeo, ControlNet e LoRAs.","cat":"Arte \u0026 Vídeo","tipo":"Open Source","fonte":"GitHub","nota":5,"ver":"Local / GPU","acessos":13,"likes":15,"dislikes":0,"destaque":false,"data":"2026-12-07T02:00:00.000Z","bonusLabel":"100% Open Source · Zero mensalidade","openMode":"motor","pros":["Controle total sobre cada etapa do pipeline de geração","Sem censura artificial nem custo por imagem quando roda local"],"cons":["Curva de aprendizado técnica e demanda placa de vídeo dedicada"],"tags":["Open Source","Fluxos","Local"]},{"id":"tool-spline-3d","nome":"Spline 3D","url":"https://spline.design","midias":["https://lh3.googleusercontent.com/d/1HRsMMNh6WvrEhALH45Iv6J677vkSVwNh=w2000"],"desc":"Editor 3D colaborativo direto no navegador para criar interfaces espaciais interativas, cenas WebGL e exportação para React.","cat":"3D \u0026 Espacial","tipo":"Freemium","fonte":"Spline","nota":4.8,"ver":"WebGL Studio","acessos":11,"likes":9,"dislikes":0,"destaque":false,"data":"2026-12-07T01:50:00.000Z","bonusLabel":"Plano gratuito completo para protótipos WebGL","openMode":"motor","pros":["Exportação limpa para embeds interativos e React","Física, eventos de mouse e iluminação em tempo real"],"cons":["Remoção de marca d’água exige plano Pro"],"tags":["3D","WebGL","UI Espacial"]},{"id":"tool-kling-ai","nome":"Kling AI","url":"https://klingai.com","midias":["https://lh3.googleusercontent.com/d/185dK6D2W1D-Z5gxAY6DfztQ7miq5pcka=w2000"],"desc":"Motor cinematográfico de geração de vídeo a partir de imagem ou texto com movimento de câmera físico e coerência temporal.","cat":"Vídeo \u0026 Áudio","tipo":"Créditos Grátis","fonte":"Kling","nota":4.9,"ver":"Cinema Video","acessos":17,"likes":13,"dislikes":0,"destaque":false,"data":"2026-12-07T01:40:00.000Z","bonusLabel":"Créditos grátis mensais + programa de referência","openMode":"vivaldi","pros":["Excelente preservação de rosto e cenário em Image-to-Video","Controle de câmera e movimento fluido em 1080p"],"cons":["Renderização no modo gratuito entra em fila nos horários cheios"],"tags":["Vídeo","Image-to-Video","Créditos"]},{"id":"tool-hb-palco","nome":"HB STUDIO · PALCO","url":"https://bruto-man.github.io/","midias":["https://lh3.googleusercontent.com/d/1F8Mkh5AquFr6dulViV9NKcPc3dfhN9wt=w2000"],"desc":"Estudo de caso autoral Estúdio HB: estúdio de criação 16:9, narração IA, feed social e laboratório de protótipos.","cat":"Meus Projetos","tipo":"Meu Sistema","fonte":"@bruto_man","nota":5,"ver":"Estúdio HB","acessos":18,"likes":16,"dislikes":0,"destaque":false,"data":"2026-12-07T00:30:00.000Z","openMode":"motor","pros":["Identidade visual própria sem depender de plataformas fechadas","Integrado ao fluxo de curadoria do Radar"],"cons":[],"tags":["Estúdio HB","Palco","Autoral"]}],"prompts":[{"id":"pr-obsidian-stage","titulo":"Estúdio Arquitetônico Obsidiana e Âmbar 16:9","cat":"Imagem","ferramentaSugerida":"Nano Banana Lite","texto":"Fotografia arquitetônica editorial de um estúdio criativo minimalista em pedra ardósia escura e titânio escovado, iluminação lateral quente em âmbar tungstênio desenhando sombras geométricas precisas, lente 35mm, altíssima nitidez, sem textos ou marcas."},{"id":"pr-3d-product","titulo":"Objeto 3D Isométrico Industrial PBR","cat":"3D \u0026 Espacial","ferramentaSugerida":"Meshy 3D / Nano Banana Lite","texto":"Render isométrico de precisão industrial de um módulo de áudio futurista em alumínio anodizado preto fosco, vidro fumê e detalhes em cobre escovado sobre base de pedra grafite, luz de recorte suave, textura PBR realista, fundo neutro escuro."},{"id":"pr-single-file","titulo":"Arquitetura Web Leve Zero-Base64","cat":"Código","ferramentaSugerida":"Google AI Studio / Claude AI","texto":"Crie uma aplicação web modular e rápida em TypeScript + React com persistência em localStorage, exportação em JSON compacto sem Base64 e validação rigorosa de URLs externas."},{"id":"pr-roteiro-10s","titulo":"Roteiro Curto de Impacto (10 segundos)","cat":"Vídeo","ferramentaSugerida":"ElevenLabs + Kling AI","texto":"Gancho visual nos primeiros 2 segundos com corte seco mostrando o antes e depois da ferramenta, narração direta em português do Brasil sem enrolação, trilha grave controlada e chamada final clara para testar no BRUTE_MAN Radar."}],"videos":[{"id":"vid-comfy-workflow","titulo":"Fluxos Profissionais de Imagem e Consistência Visual em IA","url":"https://www.youtube.com/watch?v=jfKfPfyJRdk","canal":"Laboratório Estúdio HB","nivel":"Iniciante","duracao":"12:40","categoria":"Arte \u0026 Vídeo","resumo":"Guia prático de como combinar geração rápida com upscale e direção de iluminação consistente.","data":"2026-12-07"},{"id":"vid-3d-pipeline","titulo":"De Texto para Malha 3D PBR Rodando na Web em 10 Minutos","url":"https://www.youtube.com/watch?v=dQw4w9WgXcQ","canal":"Kael · 3D \u0026 WebGL","nivel":"Intermediário","duracao":"15:18","categoria":"3D \u0026 Espacial","resumo":"Passo a passo gerando assets 3D no Meshy, limpando geometria e embarcando com iluminação física.","data":"2026-12-06"},{"id":"vid-monetizacao-hub","titulo":"Como Estruturar Curadoria de Ferramentas de IA com Créditos e Referência","url":"https://www.youtube.com/watch?v=jfKfPfyJRdk","canal":"Órion · Direção Editorial","nivel":"Iniciante","duracao":"09:52","categoria":"IA \u0026 Agentes","resumo":"Estratégia transparente de links de referência, prós e contras reais e prompts prontos para aumentar conversão.","data":"2026-12-05"}],"squad":[{"id":"sq-orion","nome":"Órion","cargo":"Diretor Geral Digital de Conteúdo","especialidade":"Curadoria, Afiliados e Estratégia Editorial","resumo":"Organiza o radar de ferramentas, classifica ofertas de créditos grátis e mantém a identidade própria do portal.","promptInicial":"Quero uma estrutura de ficha editorial com prós, contras e gancho de valor para divulgar uma ferramenta de IA.","categoriaFoco":"IA \u0026 Agentes","avatarUrl":"https://lh3.googleusercontent.com/d/1wqY42yStpJzcoBMJRZRirX3k2YmS5p06=w2000"},{"id":"sq-kael","nome":"Kael","cargo":"Engenharia 3D e Arquitetura Web","especialidade":"3D Espacial, WebGL e Motor Zero-Tela-Cinza","resumo":"Conecta o catálogo de ferramentas ao motor de navegação interna, extensões e experiências espaciais.","promptInicial":"Descreva uma cena 3D minimalista em titânio escuro e iluminação âmbar para renderização isométrica.","categoriaFoco":"3D \u0026 Espacial"},{"id":"sq-bruto","nome":"Bruto","cargo":"Visão Raiz e Produto","especialidade":"SmartBox, Utilidade Direta e Execução sem Enrolação","resumo":"Garante que tudo abra rápido, sem frescura visual e entregando resultado prático na primeira tela.","promptInicial":"Crie uma capa direta e impactante 16:9 de estúdio audiovisual escuro com foco em hardware real.","categoriaFoco":"Meus Projetos","avatarUrl":"https://lh3.googleusercontent.com/d/1yh4zAXPbM4kOEbFQoszW1dUtQy1y2Rro=w2000"},{"id":"sq-akira","nome":"Akira","cargo":"Direção de Arte e Vídeo IA","especialidade":"Nano Banana, Cinema IA e Direção Fotográfica","resumo":"Refina enquadramento, textura, lente e iluminação para capas 16:9 e artes no Nano Banana Studio.","promptInicial":"Cena cinematográfica com lente anamórfica 35mm, sombras dramáticas naturais e reflexos sutis em âmbar.","categoriaFoco":"Arte \u0026 Vídeo"},{"id":"sq-valeria","nome":"Valéria","cargo":"Voz, Roteiro e Comunidade","especialidade":"Narração, Prompts e Prova Social","resumo":"Transforma ferramentas técnicas em roteiros claros, avaliações úteis e materiais fáceis de compartilhar.","promptInicial":"Roteiro objetivo de 15 segundos apresentando uma ferramenta gratuita de voz IA com chamada prática.","categoriaFoco":"Vídeo \u0026 Áudio"},{"id":"sq-atlas","nome":"Atlás","cargo":"Sistemas, Dados e Automação","especialidade":"Catálogo JSON, Integrações e Performance","resumo":"Cuida da portabilidade do radar_catalogo.json, zero Base64, metadados automáticos e velocidade.","promptInicial":"Checklist técnico enxuto para manter um catálogo JSON compatível com GitHub Pages e carregamento instantâneo.","categoriaFoco":"Código \u0026 Dev"}]}</script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'hb_public_portal_prefs_v1';
+      const seedEl = document.getElementById('hb-seed-data');
+      let state = JSON.parse(seedEl.textContent || '{}');
+      let activeSec = 'catalogo';
+      let activeCat = 'Todos';
+      let promptCat = 'Todos';
+      let query = '';
+      let freeOnly = false;
+      let bonusOnly = false;
+      let studioOnly = false;
+      let savedOnly = false;
+      let sortMode = 'recentes';
+      let viewMode = 'grid2'; // grid2 | compact | list
+      let accentTheme = state.accentTheme === 'bw' ? 'bw' : state.accentTheme === 'cyan' ? 'cyan' : 'amber';
+
+      let prefs = { saved: [], likes: {} };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.saved)) prefs.saved = parsed.saved;
+          if (parsed.likes && typeof parsed.likes === 'object') prefs.likes = parsed.likes;
+        }
+      } catch {}
+
+      function savePrefs() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs)); } catch {}
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const t = document.getElementById('toastEl');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      function norm(s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      }
+      function safeUrl(u) {
+        const raw = String(u || '').trim();
+        if (/^\.\/assets\/[a-zA-Z0-9._-]+$/.test(raw)) return raw;
+        try {
+          const parsed = new URL(raw);
+          return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : '';
+        } catch { return ''; }
+      }
+      function mobileImgUrl(u) {
+        const clean = safeUrl(u);
+        if (!clean) return '';
+        if (window.innerWidth < 768 && clean.indexOf('lh3.googleusercontent.com/d/') !== -1) {
+          return clean.replace(/=w\d+$/, '=w800');
+        }
+        return clean;
+      }
+      function hostOf(u) {
+        try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'estudio-hb'; }
+      }
+      function ytIdOf(u) {
+        const m = String(u || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+        return m ? m[1] : '';
+      }
+      function el(tag, cls, text) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(label || 'Copiado!')).catch(() => toast('Copie manualmente'));
+        } else {
+          toast('Copie manualmente');
+        }
+      }
+
+      function applyTheme() {
+        document.body.classList.toggle('theme-cyan', accentTheme === 'cyan');
+        document.body.classList.toggle('theme-bw', accentTheme === 'bw');
+        document.body.classList.toggle('theme-amber', accentTheme === 'amber');
+        document.getElementById('themeBtn').textContent = accentTheme === 'bw' ? 'P&B' : accentTheme === 'cyan' ? 'Ciano' : 'Âmbar';
+      }
+
+      function renderHero() {
+        const hb = state.heroBanner || {};
+        document.getElementById('topMonogram').textContent = hb.monogram || 'HB';
+        document.getElementById('topTitle').textContent = hb.title || 'HOMEM BRUTO';
+        document.getElementById('heroBadge').textContent = hb.monogram || 'HB';
+        document.getElementById('heroBadge').style.display = hb.showMonogram === false ? 'none' : 'grid';
+        const titleEl = document.getElementById('heroTitle');
+        titleEl.textContent = hb.title || 'HOMEM BRUTO';
+        titleEl.className = 'hero-title' + (hb.textEffect && hb.textEffect !== 'none' ? ' fx-glow' : '');
+        document.getElementById('heroAccent').textContent = hb.accentLabel || '';
+        document.getElementById('heroSub').textContent = hb.subtitle || '';
+        document.getElementById('heroInner').style.minHeight = Math.max(140, Number(hb.height) || 204) + 'px';
+
+        const heroSec = document.getElementById('topo');
+        heroSec.classList.toggle('neon-frame', Boolean(hb.borderGlowEnabled));
+        if (hb.borderGlowEnabled) {
+          heroSec.style.setProperty('--hb-bc', hb.borderGlowColor || '#f59e0b');
+          heroSec.style.setProperty('--hb-bw', (hb.borderGlowWidth || 2) + 'px');
+        }
+
+        const mediaMount = document.getElementById('heroMediaMount');
+        mediaMount.innerHTML = '';
+        const mediaUrl = hb.mediaType === 'video' ? safeUrl(hb.videoUrl) : safeUrl(hb.imageUrl);
+        if (mediaUrl) {
+          const mediaEl = document.createElement(hb.mediaType === 'video' ? 'video' : 'img');
+          const animCls = hb.bannerAnimation && hb.bannerAnimation !== 'none' ? ' anim-' + hb.bannerAnimation : '';
+          mediaEl.className = 'hero-media' + animCls;
+          mediaEl.src = mediaUrl;
+          if (hb.mediaType === 'video') {
+            mediaEl.autoplay = true; mediaEl.loop = true; mediaEl.muted = true; mediaEl.playsInline = true;
+          } else {
+            mediaEl.referrerPolicy = 'no-referrer';
+            mediaEl.alt = hb.title || 'Capa';
+          }
+          mediaEl.style.objectFit = hb.fitMode === 'contain' ? 'contain' : 'cover';
+          mediaEl.style.objectPosition = (hb.posX ?? 62) + '% ' + (hb.posY ?? 20) + '%';
+          mediaEl.style.opacity = String((hb.imageOpacity ?? 90) / 100);
+          mediaEl.style.setProperty('--hb-zoom', String(hb.zoom ?? 1));
+          mediaEl.style.transform = 'scale(' + (hb.zoom ?? 1) + ')';
+          mediaMount.appendChild(mediaEl);
+        }
+
+        const duo = document.getElementById('heroDuo');
+        duo.innerHTML = '';
+        if (hb.showDuo !== false) {
+          [
+            { name: hb.founderName || 'Homem Bruto', role: hb.founderRole || 'Fundador', avatar: safeUrl(hb.founderAvatarUrl) },
+            { name: hb.partnerName || 'Órion', role: hb.partnerRole || 'Parceiro IA', avatar: safeUrl(hb.partnerAvatarUrl) }
+          ].forEach((p, i) => {
+            if (i === 1) duo.appendChild(el('span', '', '×'));
+            const box = el('div', 'person');
+            if (p.avatar) {
+              const img = el('img', 'avatar');
+              img.src = p.avatar; img.alt = p.name; img.referrerPolicy = 'no-referrer';
+              box.appendChild(img);
+            }
+            const info = el('div');
+            info.appendChild(el('div', 'person-name', p.name));
+            info.appendChild(el('div', 'person-role', p.role));
+            box.appendChild(info);
+            duo.appendChild(box);
+          });
+        }
+
+        const updated = state.updatedAt ? new Date(state.updatedAt).toLocaleDateString('pt-BR') : 'Online';
+        document.getElementById('footerLeft').textContent =
+          (hb.title || 'HOMEM BRUTO') + ' × Órion · ' + (state.ferramentas || []).length + ' ferramentas · ' + (state.prompts || []).length + ' prompts';
+        document.getElementById('footerRight').textContent = 'Portal Público · Sync ' + updated;
+      }
+
+      function buildStage(tool, interactive, priority) {
+        const wrap = el('div', 'stage');
+        const urls = (tool.midias || []).map(mobileImgUrl).filter(Boolean);
+        let idx = 0;
+
+        function paint() {
+          wrap.innerHTML = '';
+          const src = urls[idx];
+          if (src) {
+            const isVid = /\.(mp4|webm|ogg)(\?|$)/i.test(src) || src.includes('export=download');
+            const node = el(isVid ? 'video' : 'img');
+            node.src = src;
+            if (isVid) {
+              node.autoplay = true; node.loop = true; node.muted = true; node.playsInline = true;
+            } else {
+              node.alt = tool.nome; node.referrerPolicy = 'no-referrer';
+              node.loading = priority ? 'eager' : 'lazy';
+              node.decoding = 'async';
+              node.onerror = function () {
+                wrap.innerHTML = '';
+                const fb = el('div', 'stage-fallback');
+                fb.appendChild(el('div', 'card-title', tool.nome));
+                fb.appendChild(el('div', 'mono', hostOf(tool.url)));
+                wrap.appendChild(fb);
+              };
+            }
+            wrap.appendChild(node);
+          } else {
+            const fb = el('div', 'stage-fallback');
+            fb.appendChild(el('div', 'card-title', tool.nome));
+            fb.appendChild(el('div', 'mono', hostOf(tool.url)));
+            wrap.appendChild(fb);
+          }
+
+          wrap.appendChild(el('span', 'stage-host mono', hostOf(tool.url)));
+          if (urls.length > 1) {
+            wrap.appendChild(el('span', 'stage-count mono', (idx + 1) + '/' + urls.length));
+            if (interactive) {
+              const prev = el('button', 'stage-nav stage-prev', '‹');
+              prev.type = 'button';
+              prev.onclick = function (e) { e.stopPropagation(); idx = (idx - 1 + urls.length) % urls.length; paint(); };
+              const next = el('button', 'stage-nav stage-next', '›');
+              next.type = 'button';
+              next.onclick = function (e) { e.stopPropagation(); idx = (idx + 1) % urls.length; paint(); };
+              wrap.appendChild(prev);
+              wrap.appendChild(next);
+            }
+          }
+        }
+        paint();
+        return wrap;
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('detailModal');
+        modal.classList.remove('open');
+        document.getElementById('detailModalBox').innerHTML = '';
+      }
+
+      function openToolModal(tool) {
+        const modal = document.getElementById('detailModal');
+        const box = document.getElementById('detailModalBox');
+        box.innerHTML = '';
+
+        const head = el('div', 'modal-head');
+        const titleWrap = el('div');
+        titleWrap.appendChild(el('div', 'card-meta', tool.cat + ' · ' + tool.tipo + ' · ' + tool.ver + ' · ★ ' + Number(tool.nota || 5).toFixed(1)));
+        titleWrap.appendChild(el('h2', 'hero-title', tool.nome));
+        head.appendChild(titleWrap);
+        const closeBtn = el('button', 'modal-close', '×');
+        closeBtn.type = 'button'; closeBtn.onclick = closeModal;
+        head.appendChild(closeBtn);
+        box.appendChild(head);
+
+        box.appendChild(buildStage(tool, true));
+        box.appendChild(el('p', 'card-desc', tool.desc || ''));
+
+        if (tool.bonusLabel || tool.couponCode) {
+          const offer = el('div', 'prompt-box');
+          if (tool.bonusLabel) offer.appendChild(el('div', 'card-bonus', '🎁 ' + tool.bonusLabel));
+          if (tool.couponCode) {
+            const row = el('div', 'card-actions');
+            row.appendChild(el('span', 'mono', 'Cupom: ' + tool.couponCode));
+            const cp = el('button', 'btn-ghost', 'Copiar cupom');
+            cp.type = 'button';
+            cp.onclick = () => copyText(tool.couponCode, 'Cupom copiado: ' + tool.couponCode);
+            row.appendChild(cp);
+            offer.appendChild(row);
+          }
+          box.appendChild(offer);
+        }
+
+        if (Array.isArray(tool.pros) && tool.pros.length) {
+          const ul = el('ul', 'pros-list');
+          tool.pros.forEach((p) => ul.appendChild(el('li', '', p)));
+          box.appendChild(ul);
+        }
+
+        if (tool.featuredReview && tool.featuredReview.text) {
+          box.appendChild(el('p', 'review-quote', (tool.featuredReview.author || 'Curadoria') + ': “' + tool.featuredReview.text + '”'));
+        }
+
+        const out = safeUrl(tool.affiliateUrl || tool.url);
+        const footer = el('div', 'card-actions');
+        const left = el('div', 'chip-group');
+        const likeBtn = el('button', 'icon-btn' + (prefs.likes[tool.id] ? ' liked' : ''), '👍 ' + ((tool.likes || 0) + (prefs.likes[tool.id] ? 1 : 0)));
+        likeBtn.type = 'button';
+        likeBtn.onclick = () => {
+          prefs.likes[tool.id] = !prefs.likes[tool.id];
+          savePrefs();
+          renderBody();
+          openToolModal(tool);
+        };
+        const isSaved = prefs.saved.includes(tool.id);
+        const saveBtn = el('button', 'icon-btn' + (isSaved ? ' saved' : ''), isSaved ? '★ Salvo' : '☆ Salvar');
+        saveBtn.type = 'button';
+        saveBtn.onclick = () => {
+          prefs.saved = isSaved ? prefs.saved.filter((id) => id !== tool.id) : [tool.id, ...prefs.saved];
+          savePrefs();
+          renderBody();
+          openToolModal(tool);
+        };
+        left.appendChild(likeBtn);
+        left.appendChild(saveBtn);
+        footer.appendChild(left);
+
+        const right = el('div', 'chip-group');
+        if (out) {
+          const cpLink = el('button', 'btn-ghost', 'Copiar link');
+          cpLink.type = 'button';
+          cpLink.onclick = () => copyText(out, 'Link copiado!');
+          right.appendChild(cpLink);
+
+          const cta = el('a', 'btn-primary', 'Acessar Agora ↗');
+          cta.href = out; cta.target = '_blank'; cta.rel = 'noopener noreferrer';
+          right.appendChild(cta);
+        }
+        footer.appendChild(right);
+        box.appendChild(footer);
+
+        modal.classList.add('open');
+      }
+
+      function openVideoModal(video) {
+        const modal = document.getElementById('detailModal');
+        const box = document.getElementById('detailModalBox');
+        box.innerHTML = '';
+
+        const head = el('div', 'modal-head');
+        const titleWrap = el('div');
+        titleWrap.appendChild(el('div', 'card-meta', video.canal + ' · ' + video.nivel + ' · ' + video.duracao));
+        titleWrap.appendChild(el('h2', 'hero-title', video.titulo));
+        head.appendChild(titleWrap);
+        const closeBtn = el('button', 'modal-close', '×');
+        closeBtn.type = 'button'; closeBtn.onclick = closeModal;
+        head.appendChild(closeBtn);
+        box.appendChild(head);
+
+        const ytId = ytIdOf(video.url);
+        if (ytId) {
+          const iframe = el('iframe', 'video-embed');
+          iframe.src = 'https://www.youtube.com/embed/' + ytId + '?autoplay=1';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          box.appendChild(iframe);
+        }
+        if (video.resumo) box.appendChild(el('p', 'card-desc', video.resumo));
+        const out = safeUrl(video.url);
+        if (out) {
+          const a = el('a', 'btn-primary', 'Abrir no YouTube ↗');
+          a.href = out; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.width = 'fit-content';
+          box.appendChild(a);
+        }
+        modal.classList.add('open');
+      }
+
+      function renderBody() {
+        const tools = state.ferramentas || [];
+        const cats = ['Todos', ...(state.categories || [])];
+        const q = norm(query);
+
+        document.getElementById('savedToggle').textContent = 'Salvos ' + prefs.saved.length;
+        const isCatalogSec = activeSec === 'catalogo' || activeSec === 'ofertas';
+        document.getElementById('quickRow').style.display = isCatalogSec ? 'flex' : 'none';
+        document.getElementById('catBar').style.display = isCatalogSec ? 'flex' : 'none';
+        document.getElementById('searchPanel').style.display = activeSec === 'esquadrao' ? 'none' : 'flex';
+
+        const catChips = document.getElementById('catChips');
+        catChips.innerHTML = '';
+        cats.forEach((c) => {
+          const count = c === 'Todos' ? tools.length : tools.filter((t) => t.cat === c).length;
+          const btn = el('button', 'chip' + (activeCat === c ? ' active' : ''), c + ' ' + count);
+          btn.type = 'button';
+          btn.onclick = () => { activeCat = c; renderBody(); };
+          catChips.appendChild(btn);
+        });
+
+        const spotMount = document.getElementById('spotlightMount');
+        const contentMount = document.getElementById('contentMount');
+        spotMount.innerHTML = '';
+        contentMount.innerHTML = '';
+
+        if (activeSec === 'esquadrao') {
+          const head = el('div');
+          head.appendChild(el('h2', 'hero-title', 'Esquadrão HOMEM BRUTO'));
+          head.appendChild(el('p', 'card-desc', 'Identidade autoral Estúdio HB · Homem Bruto × Órion.'));
+          spotMount.appendChild(head);
+
+          const grid = el('div', 'grid cols3');
+          (state.squad || []).forEach((m) => {
+            const card = el('article', 'prompt-box');
+            const top = el('div');
+            const row = el('div', 'person');
+            if (safeUrl(m.avatarUrl)) {
+              const img = el('img', 'avatar');
+              img.src = safeUrl(m.avatarUrl); img.alt = m.nome; img.referrerPolicy = 'no-referrer'; img.loading = 'lazy'; img.decoding = 'async';
+              row.appendChild(img);
+            }
+            const info = el('div');
+            info.appendChild(el('div', 'card-title', m.nome));
+            info.appendChild(el('div', 'card-meta', m.cargo + ' · ' + m.categoriaFoco));
+            row.appendChild(info);
+            top.appendChild(row);
+            top.appendChild(el('p', 'card-bonus', m.especialidade));
+            top.appendChild(el('p', 'card-desc', m.resumo));
+            card.appendChild(top);
+
+            const acts = el('div', 'card-actions');
+            const jump = el('button', 'btn-ghost', 'Ver ' + m.categoriaFoco);
+            jump.type = 'button';
+            jump.onclick = () => {
+              activeSec = 'catalogo'; activeCat = m.categoriaFoco;
+              document.querySelectorAll('#mainNav button, #mobileDock button').forEach((b) => b.classList.toggle('active', b.getAttribute('data-sec') === 'catalogo'));
+              renderBody();
+            };
+            const cp = el('button', 'btn-primary', 'Copiar Prompt');
+            cp.type = 'button';
+            cp.onclick = () => copyText(m.promptInicial || '', 'Prompt de ' + m.nome + ' copiado!');
+            acts.appendChild(jump);
+            acts.appendChild(cp);
+            card.appendChild(acts);
+            grid.appendChild(card);
+          });
+          contentMount.appendChild(grid);
+          return;
+        }
+
+        if (activeSec === 'prompts') {
+          const allPrompts = state.prompts || [];
+          const pCats = ['Todos', ...Array.from(new Set(allPrompts.map((p) => p.cat)))];
+          const pBar = el('div', 'chip-group');
+          pBar.style.marginBottom = '16px';
+          pCats.forEach((c) => {
+            const b = el('button', 'chip' + (promptCat === c ? ' active' : ''), c);
+            b.type = 'button'; b.onclick = () => { promptCat = c; renderBody(); };
+            pBar.appendChild(b);
+          });
+          spotMount.appendChild(pBar);
+
+          const list = allPrompts.filter((p) => {
+            if (promptCat !== 'Todos' && p.cat !== promptCat) return false;
+            if (q && !norm(p.titulo + ' ' + p.cat + ' ' + p.texto + ' ' + (p.ferramentaSugerida || '')).includes(q)) return false;
+            return true;
+          });
+          document.getElementById('resultCount').textContent = list.length + ' prompts';
+          const grid = el('div', 'grid');
+          list.forEach((p) => {
+            const box = el('div', 'prompt-box');
+            const top = el('div');
+            top.style.display = 'flex'; top.style.flexDirection = 'column'; top.style.gap = '8px';
+            top.appendChild(el('div', 'card-meta', p.cat + (p.ferramentaSugerida ? ' · Ideal para ' + p.ferramentaSugerida : '')));
+            top.appendChild(el('div', 'card-title', p.titulo));
+            top.appendChild(el('pre', 'prompt-code mono', p.texto));
+            box.appendChild(top);
+            const cp = el('button', 'btn-primary', 'Copiar Prompt');
+            cp.type = 'button'; cp.style.width = 'fit-content';
+            cp.onclick = () => copyText(p.texto, 'Prompt copiado!');
+            box.appendChild(cp);
+            grid.appendChild(box);
+          });
+          contentMount.appendChild(grid);
+          return;
+        }
+
+        if (activeSec === 'videos') {
+          const list = (state.videos || []).filter((v) => !q || norm(v.titulo + ' ' + v.canal + ' ' + v.categoria + ' ' + v.resumo).includes(q));
+          document.getElementById('resultCount').textContent = list.length + ' vídeos';
+          const grid = el('div', 'grid cols3');
+          list.forEach((v) => {
+            const card = el('article', 'card');
+            const yt = ytIdOf(v.url);
+            const st = el('div', 'stage');
+            st.style.cursor = 'pointer';
+            st.onclick = () => openVideoModal(v);
+            if (yt) {
+              const img = el('img');
+              img.src = 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg';
+              img.alt = v.titulo; img.referrerPolicy = 'no-referrer'; img.loading = 'lazy'; img.decoding = 'async';
+              st.appendChild(img);
+            } else {
+              const fb = el('div', 'stage-fallback');
+              fb.appendChild(el('div', 'card-title', v.titulo));
+              st.appendChild(fb);
+            }
+            st.appendChild(el('span', 'stage-count mono', v.duracao || ''));
+            card.appendChild(st);
+
+            const body = el('div', 'card-body');
+            const top = el('div');
+            top.style.display = 'flex'; top.style.flexDirection = 'column'; top.style.gap = '6px';
+            top.appendChild(el('div', 'card-meta', v.canal + ' · ' + v.nivel + ' · ' + v.categoria));
+            const h3 = el('h3', 'card-title', v.titulo);
+            h3.onclick = () => openVideoModal(v);
+            top.appendChild(h3);
+            top.appendChild(el('p', 'card-desc', v.resumo || ''));
+            body.appendChild(top);
+
+            const acts = el('div', 'card-actions');
+            const play = el('button', 'btn-primary', '▶ Assistir');
+            play.type = 'button'; play.onclick = () => openVideoModal(v);
+            const ext = el('a', 'btn-ghost', 'YouTube ↗');
+            ext.href = safeUrl(v.url) || '#'; ext.target = '_blank'; ext.rel = 'noopener noreferrer';
+            acts.appendChild(play);
+            acts.appendChild(ext);
+            body.appendChild(acts);
+            card.appendChild(body);
+            grid.appendChild(card);
+          });
+          contentMount.appendChild(grid);
+          return;
+        }
+
+        const featured = tools.find((t) => t.destaque) || tools[0] || null;
+        const showSpot = activeSec === 'catalogo' && featured && activeCat === 'Todos' && !q && !freeOnly && !bonusOnly && !studioOnly && !savedOnly;
+
+        let filtered = tools.filter((t) => {
+          if (showSpot && featured && t.id === featured.id) return false;
+          if ((activeSec === 'ofertas' || bonusOnly) && !(t.bonusLabel || t.couponCode || t.affiliateUrl || t.tipo === 'Créditos Grátis')) return false;
+          if (studioOnly && t.tipo !== 'Meu Sistema' && t.cat !== 'Meus Projetos') return false;
+          if (freeOnly && !/gr[aá]tis|open|cr[eé]dito|freemium|sistema/i.test(t.tipo || '')) return false;
+          if (savedOnly && !prefs.saved.includes(t.id)) return false;
+          if (activeCat !== 'Todos' && t.cat !== activeCat) return false;
+          if (q && !norm(t.nome + ' ' + t.desc + ' ' + t.cat + ' ' + t.tipo + ' ' + (t.bonusLabel || '') + ' ' + (t.tags || []).join(' ')).includes(q)) return false;
+          return true;
+        });
+
+        filtered = filtered.slice();
+        if (sortMode === 'populares') filtered.sort((a, b) => (b.acessos || 0) - (a.acessos || 0));
+        else if (sortMode === 'nota') filtered.sort((a, b) => (b.nota || 0) - (a.nota || 0));
+        else if (sortMode === 'bonus') filtered.sort((a, b) => (b.bonusLabel || b.affiliateUrl ? 1 : 0) - (a.bonusLabel || a.affiliateUrl ? 1 : 0));
+
+        document.getElementById('resultCount').textContent = String(filtered.length + (showSpot ? 1 : 0));
+        const ftBtn = document.getElementById('filterToggle');
+        if (ftBtn) ftBtn.classList.toggle('has-active', freeOnly || bonusOnly || studioOnly || savedOnly);
+
+        if (showSpot && featured) {
+          const spot = el('div', 'spotlight');
+          spot.appendChild(buildStage(featured, true, true));
+          const info = el('div');
+          info.style.display = 'flex'; info.style.flexDirection = 'column'; info.style.gap = '12px';
+          info.appendChild(el('div', 'card-bonus', '📺 Em Cartaz · ' + featured.fonte + ' · ' + featured.ver));
+          const h2 = el('h2', 'hero-title', featured.nome);
+          h2.style.cursor = 'pointer'; h2.onclick = () => openToolModal(featured);
+          info.appendChild(h2);
+          info.appendChild(el('p', 'card-desc', featured.desc));
+          if (Array.isArray(featured.pros) && featured.pros.length) {
+            const ul = el('ul', 'pros-list');
+            featured.pros.slice(0, 3).forEach((p) => ul.appendChild(el('li', '', p)));
+            info.appendChild(ul);
+          }
+          if (featured.featuredReview && featured.featuredReview.text) {
+            info.appendChild(el('p', 'review-quote', (featured.featuredReview.author || 'Órion') + ': “' + featured.featuredReview.text + '”'));
+          }
+          const btnRow = el('div', 'chip-group');
+          const out = safeUrl(featured.affiliateUrl || featured.url);
+          if (out) {
+            const cta = el('a', 'btn-primary', '▶ Assistir ao Vivo ↗');
+            cta.href = out; cta.target = '_blank'; cta.rel = 'noopener noreferrer';
+            btnRow.appendChild(cta);
+          }
+          const det = el('button', 'btn-ghost', 'Ver ficha');
+          det.type = 'button'; det.onclick = () => openToolModal(featured);
+          btnRow.appendChild(det);
+          info.appendChild(btnRow);
+          spot.appendChild(info);
+          spotMount.appendChild(spot);
+        }
+
+        if (!filtered.length && !showSpot) {
+          const empty = el('div', 'empty-state');
+          empty.appendChild(el('div', '', 'Nenhuma ferramenta encontrada com os filtros atuais.'));
+          const clr = el('button', 'btn-ghost', 'Limpar filtros');
+          clr.type = 'button';
+          clr.onclick = () => {
+            activeCat = 'Todos'; query = ''; freeOnly = false; bonusOnly = false; studioOnly = false; savedOnly = false;
+            document.getElementById('searchInput').value = '';
+            ['freeToggle','bonusToggle','studioToggle','savedToggle'].forEach((id) => document.getElementById(id).classList.remove('active'));
+            renderBody();
+          };
+          empty.appendChild(clr);
+          contentMount.appendChild(empty);
+          return;
+        }
+
+        if (viewMode === 'list') {
+          const listWrap = el('div', 'list-wrap');
+          filtered.forEach((tool) => {
+            const row = el('div', 'list-row');
+            row.onclick = () => openToolModal(tool);
+            const left = el('div');
+            left.appendChild(el('div', 'card-title', tool.nome));
+            left.appendChild(el('div', 'card-meta', tool.cat + ' · ' + tool.tipo + ' · ' + tool.ver));
+            left.appendChild(el('p', 'card-desc', tool.desc));
+            row.appendChild(left);
+            const right = el('div', 'chip-group');
+            right.onclick = (e) => e.stopPropagation();
+            const link = el('a', 'btn-primary', 'Acessar ↗');
+            link.href = safeUrl(tool.affiliateUrl || tool.url) || '#'; link.target = '_blank'; link.rel = 'noopener noreferrer';
+            right.appendChild(link);
+            row.appendChild(right);
+            listWrap.appendChild(row);
+          });
+          contentMount.appendChild(listWrap);
+          return;
+        }
+
+        const grid = el('div', 'grid' + (viewMode === 'compact' ? ' compact' : ''));
+        filtered.forEach((tool) => {
+          const card = el('article', 'card');
+          const stage = buildStage(tool, viewMode !== 'compact');
+          stage.style.cursor = 'pointer';
+          stage.onclick = () => openToolModal(tool);
+          card.appendChild(stage);
+
+          const body = el('div', 'card-body');
+          const top = el('div');
+          top.style.display = 'flex'; top.style.flexDirection = 'column'; top.style.gap = '6px';
+          const meta = el('div', 'card-meta');
+          meta.appendChild(el('span', '', tool.cat + ' · ' + tool.tipo));
+          meta.appendChild(el('span', 'mono', '★ ' + Number(tool.nota || 5).toFixed(1)));
+          top.appendChild(meta);
+          const title = el('h3', 'card-title', tool.nome);
+          title.onclick = () => openToolModal(tool);
+          top.appendChild(title);
+          top.appendChild(el('p', 'card-desc', tool.desc));
+          if (tool.bonusLabel || tool.couponCode) {
+            const bRow = el('div', 'card-bonus');
+            bRow.appendChild(el('span', '', '🎁 ' + (tool.bonusLabel || 'Oferta Especial')));
+            if (tool.couponCode) {
+              const cp = el('button', 'icon-btn mono', tool.couponCode);
+              cp.type = 'button';
+              cp.onclick = (e) => { e.stopPropagation(); copyText(tool.couponCode, 'Cupom copiado: ' + tool.couponCode); };
+              bRow.appendChild(cp);
+            }
+            top.appendChild(bRow);
+          }
+          body.appendChild(top);
+
+          const actions = el('div', 'card-actions');
+          const leftActs = el('div', 'chip-group');
+          const liked = Boolean(prefs.likes[tool.id]);
+          const likeBtn = el('button', 'icon-btn mono' + (liked ? ' liked' : ''), '👍 ' + ((tool.likes || 0) + (liked ? 1 : 0)));
+          likeBtn.type = 'button';
+          likeBtn.onclick = () => { prefs.likes[tool.id] = !liked; savePrefs(); renderBody(); };
+          const saved = prefs.saved.includes(tool.id);
+          const saveBtn = el('button', 'icon-btn' + (saved ? ' saved' : ''), saved ? '★' : '☆');
+          saveBtn.type = 'button'; saveBtn.title = 'Salvar nos favoritos';
+          saveBtn.onclick = () => {
+            prefs.saved = saved ? prefs.saved.filter((id) => id !== tool.id) : [tool.id, ...prefs.saved];
+            savePrefs(); renderBody();
+          };
+          leftActs.appendChild(likeBtn);
+          leftActs.appendChild(saveBtn);
+          actions.appendChild(leftActs);
+
+          const rightActs = el('div', 'chip-group');
+          const det = el('button', 'btn-ghost', 'Ficha');
+          det.type = 'button'; det.onclick = () => openToolModal(tool);
+          const link = el('a', 'btn-primary', 'Acessar ↗');
+          link.href = safeUrl(tool.affiliateUrl || tool.url) || '#';
+          link.target = '_blank'; link.rel = 'noopener noreferrer';
+          rightActs.appendChild(det);
+          rightActs.appendChild(link);
+          actions.appendChild(rightActs);
+
+          body.appendChild(actions);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+        contentMount.appendChild(grid);
+      }
+
+      function switchSection(sec) {
+        if (!sec) return;
+        activeSec = sec;
+        document.querySelectorAll('#mainNav button, #mobileDock button').forEach((b) => b.classList.toggle('active', b.getAttribute('data-sec') === sec));
+        renderBody();
+      }
+      document.getElementById('mainNav').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-sec]');
+        if (btn) switchSection(btn.getAttribute('data-sec'));
+      });
+      document.getElementById('mobileDock').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-sec]');
+        if (btn) switchSection(btn.getAttribute('data-sec'));
+      });
+      document.getElementById('filterToggle').addEventListener('click', () => {
+        document.getElementById('quickRow').classList.toggle('open');
+      });
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        accentTheme = accentTheme === 'amber' ? 'cyan' : accentTheme === 'cyan' ? 'bw' : 'amber';
+        applyTheme();
+      });
+      document.getElementById('searchInput').addEventListener('input', (e) => { query = e.target.value; renderBody(); });
+      document.getElementById('freeToggle').addEventListener('click', (e) => { freeOnly = !freeOnly; e.currentTarget.classList.toggle('active', freeOnly); renderBody(); });
+      document.getElementById('bonusToggle').addEventListener('click', (e) => { bonusOnly = !bonusOnly; e.currentTarget.classList.toggle('active', bonusOnly); renderBody(); });
+      document.getElementById('studioToggle').addEventListener('click', (e) => { studioOnly = !studioOnly; e.currentTarget.classList.toggle('active', studioOnly); renderBody(); });
+      document.getElementById('savedToggle').addEventListener('click', (e) => { savedOnly = !savedOnly; e.currentTarget.classList.toggle('active', savedOnly); renderBody(); });
+      document.getElementById('sortSelect').addEventListener('change', (e) => { sortMode = e.target.value; renderBody(); });
+      document.getElementById('viewToggle').addEventListener('click', (e) => {
+        viewMode = viewMode === 'grid2' ? 'compact' : viewMode === 'compact' ? 'list' : 'grid2';
+        e.currentTarget.textContent = viewMode === 'compact' ? 'Grade 4 Col' : viewMode === 'list' ? 'Lista' : 'Grade 16:9';
+        renderBody();
+      });
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeModal();
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+      window.addEventListener('message', (ev) => {
+        if (ev.data && ev.data.type === 'HB_PORTAL_SYNC' && ev.data.payload) {
+          state = ev.data.payload;
+          renderHero();
+          renderBody();
+        }
+      });
+
+      applyTheme();
+      renderHero();
+      renderBody();
+
+      const feedUrl = state.remoteJsonUrl || (location.protocol.startsWith('http') ? './homem-bruto-portal.json' : '');
+      if (feedUrl) {
+        fetch(feedUrl + (feedUrl.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((fresh) => {
+            if (fresh && Array.isArray(fresh.ferramentas)) {
+              state = fresh;
+              renderHero();
+              renderBody();
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
