@@ -1,0 +1,59 @@
+{
+  "schema": "hb_ver11_apps_catalog_v1",
+  "exportedAt": "2026-12-14T14:51:00.000Z",
+  "items": [
+    {
+      "id": "app_rede_social",
+      "title": "BruteMan_Tv SOCIAL · Rede Oficial",
+      "url": "https://bruto-man.github.io/brute_man_tv/estudio/index.html",
+      "kind": "link",
+      "note": "Feed público, cofre privativo e os 10 Privilegiados"
+    },
+    {
+      "id": "app_novo_palco",
+      "title": "Novo Palco · Monitores & Vitrine",
+      "url": "https://bruto-man.github.io/brute_man_tv/estudio_v2/index.html",
+      "kind": "link",
+      "note": "Cabine curva 3D, Shorts 9:16 e vitrine comercial"
+    },
+    {
+      "id": "app_novo_estudio",
+      "title": "Novo Estúdio · Bancada Criativa",
+      "url": "https://bruto-man.github.io/brute_man_tv/estudio_v2/estudio/index.html",
+      "kind": "aistudio",
+      "note": "Criação de cards, FX, voz IA e ponte Google Flow"
+    },
+    {
+      "id": "app_mxlq7dn0",
+      "title": "COMERCIAL FONE OUVIDO",
+      "url": "https://bruto-man.github.io/B-M_prototypes/tv_v4/anuncio-fone-de-ouvido-para-capacete-s.html",
+      "kind": "html",
+      "note": "Comercial HTML · Fone Ouvido Capacete",
+      "savedAt": "2026-12-13T10:53:51.180Z"
+    },
+    {
+      "id": "app_mxlp4zp1",
+      "title": "GRAVADOR DE TELA",
+      "url": "https://bruto-man.github.io/B-M_prototypes/BM_screcord.html",
+      "kind": "link",
+      "note": "Utilitário de gravação de tela",
+      "savedAt": "2026-12-13T10:24:00.181Z"
+    },
+    {
+      "id": "app_mxlorztp",
+      "title": "BRUTE_MAN shop",
+      "url": "https://bruto-man.github.io/brute-man-shop/",
+      "kind": "html",
+      "note": "Vitrine oficial BRUTE_MAN Shop",
+      "savedAt": "2026-12-13T10:13:53.821Z"
+    },
+    {
+      "id": "app_mxlojyee",
+      "title": "BROWSER HB · Navegador",
+      "url": "https://bruto-man.github.io/B-M_prototypes/BROWSER/index.html",
+      "kind": "html",
+      "note": "Navegador integrado B-M_prototypes",
+      "savedAt": "2026-12-13T10:07:38.726Z"
+    }
+  ]
+}
