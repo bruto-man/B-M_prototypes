@@ -1,0 +1,115 @@
+{
+  "schema": "hb_conta_status_v1",
+  "slot": 1,
+  "uid": "usr_bruto_master",
+  "handle": "@Brute_Man",
+  "email": "",
+  "bio": "Comandante BRUTE_MAN TV · Arsenal IA, Flow & Cinema Cyberpunk.",
+  "avatarUrl": "",
+  "driveFolder": "",
+  "publicKeyHash": "57461145e5065cef3d8138a2b302adb0fb25f1706afb220786e080b155f4880b",
+  "updatedAt": "2026-12-19T03:42:38.305Z",
+  "publicPosts": [
+    {
+      "postId": "pf_1797636805008",
+      "title": "POST_BRUTE_18/12/2026 kakau bronze",
+      "category": "Cenas",
+      "model": "Nano Banana / Veo",
+      "primaryUrl": "https://image.cdn2.seaart.me/2026-12-18/dcis2gte878c73d204o0/38c07fdab1c72e207229fee00a29269d.webp",
+      "onlineLinks": [
+        "https://image.cdn2.seaart.me/2026-12-18/dcis2gte878c73d204o0/38c07fdab1c72e207229fee00a29269d.webp"
+      ],
+      "flowUrl": "",
+      "prompt": "",
+      "date": "19 de dez. de 2026",
+      "visibility": "public"
+    },
+    {
+      "postId": "pf_1796600679459",
+      "title": "BRUTE_MAN tv",
+      "category": "Vídeos",
+      "model": "Nano Banana / Veo",
+      "primaryUrl": "https://drive.google.com/file/d/16GBiUOPNGm07wsudJOMI2tW4FgwK_h0c/view?usp=sharing",
+      "onlineLinks": [
+        "https://drive.google.com/file/d/16GBiUOPNGm07wsudJOMI2tW4FgwK_h0c/view?usp=sharing",
+        "https://drive.google.com/file/d/1Wtlag3rbySCukFG0WYWDhH4dF3ZhNBOe/view?usp=drive_link"
+      ],
+      "flowUrl": "",
+      "prompt": "AINDA VOLTAREI NESTE POST",
+      "date": "06 de dez. de 2026",
+      "visibility": "public"
+    },
+    {
+      "postId": "pf_1796979770986",
+      "title": "RIDICK 2",
+      "category": "Vídeos",
+      "model": "Filme Grátis",
+      "primaryUrl": "https://youtu.be/FkkKkTbuUMs?is=nKO-kONEb9kotMA7",
+      "onlineLinks": [
+        "https://youtu.be/FkkKkTbuUMs?is=nKO-kONEb9kotMA7"
+      ],
+      "flowUrl": "",
+      "prompt": "",
+      "date": "11 de dez. de 2026",
+      "visibility": "public"
+    },
+    {
+      "postId": "pf_1797115422345",
+      "title": "GERAÇÃO DE POSTS",
+      "category": "Vídeos",
+      "model": "B_M Studio",
+      "primaryUrl": "https://drive.google.com/file/d/1P5Axd5y05UWgo7MfpEPguVoInnuRGecG/view?usp=drivesdk",
+      "onlineLinks": [
+        "https://drive.google.com/file/d/1P5Axd5y05UWgo7MfpEPguVoInnuRGecG/view?usp=drivesdk"
+      ],
+      "flowUrl": "",
+      "prompt": "Ferramenta para criação de postagens.",
+      "date": "12 de dez. de 2026",
+      "visibility": "public"
+    },
+    {
+      "postId": "pf_1797143416588",
+      "title": "BRUTE_MAN tv - MAIS UMA ATUALIZAÇÃO DO APP",
+      "category": "Vídeos",
+      "model": "BRUTE_MAN studio",
+      "primaryUrl": "https://drive.google.com/open?id=1M1CKizP1690ZBakdOjNI2Vy1Er_vwt_R&usp=drive_fs",
+      "onlineLinks": [
+        "https://drive.google.com/open?id=1M1CKizP1690ZBakdOjNI2Vy1Er_vwt_R&usp=drive_fs"
+      ],
+      "flowUrl": "",
+      "prompt": "®",
+      "date": "13 de dez. de 2026",
+      "visibility": "public"
+    },
+    {
+      "postId": "flow_tavola_01",
+      "title": "TÁVOLA_set. 26 - 02:46",
+      "category": "Imagens",
+      "model": "Veo / Omni",
+      "primaryUrl": "https://drive.google.com/open?id=1AC5wp1chrVwF3Z6hLZUNgr2jThvJ3S7Y&usp=drive_fs",
+      "onlineLinks": [
+        "https://drive.google.com/file/d/12w9KWeEhwABWCrTgK3l_fAKoF3pZgdOg/view?usp=drivesdk",
+        "https://drive.google.com/file/d/1_N7rDu-52LL8vdAGFdjUa2hBIEckohJx/view?usp=drive_link",
+        "https://drive.google.com/open?id=1AC5wp1chrVwF3Z6hLZUNgr2jThvJ3S7Y&usp=drive_fs"
+      ],
+      "flowUrl": "https://flow.google.com/project/19fa9ed8-e07c-46f7-9286-1d081ac01261",
+      "prompt": "Sala de comando holográfica escura com monitores curvos e figura holográfica central em neon azul e laranja, estética cyberpunk tática BRUTE_MAN.",
+      "date": "08 de dez. de 2026",
+      "visibility": "public"
+    },
+    {
+      "postId": "flow_nov21_03",
+      "title": "PROJETO_nov. 21 - 16:42",
+      "category": "Vídeos",
+      "model": "Google Flow",
+      "primaryUrl": "https://docs.google.com/videos/d/1lexG2paxl4mAOKwT-Vu-rLuzhlboFF1oQJ6ChxCXZeA/edit?usp=drive_link",
+      "onlineLinks": [
+        "https://docs.google.com/videos/d/1lexG2paxl4mAOKwT-Vu-rLuzhlboFF1oQJ6ChxCXZeA/edit?usp=drive_link"
+      ],
+      "flowUrl": "https://flow.google.com/project/d27550b9-70e0-4bdd-acac-908b3c5df76c",
+      "prompt": "Cena gerada no Google Flow — vincule o link do Google Drive para reprodução instantânea.",
+      "date": "06 de dez. de 2026",
+      "visibility": "public"
+    }
+  ]
+}

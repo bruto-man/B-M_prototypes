@@ -1,0 +1,66 @@
+{
+  "schema": "hb_tv3_apps_catalog_v1",
+  "exportedAt": "2026-12-14T21:45:00.000Z",
+  "items": [
+    {
+      "id": "app_palco_ver11",
+      "title": "Palco ver11 · Cabine Curva 3D & Cards 1:1",
+      "url": "./palco/index.html",
+      "kind": "link",
+      "note": "Palco original ver11 com asas 1:1 + QR Code, escalas 50%/REAL/+50% e Mãozinha"
+    },
+    {
+      "id": "app_rede_social",
+      "title": "BruteMan_Tv SOCIAL · Rede Oficial 3.0",
+      "url": "./social/index.html",
+      "kind": "link",
+      "note": "Nova Rede Social Cyber HUD, Feed Público, Cofre e 10 Privilegiados"
+    },
+    {
+      "id": "app_novo_estudio",
+      "title": "Novo Estúdio · Bancada Criativa & Apps",
+      "url": "./estudio/index.html",
+      "kind": "html",
+      "note": "Bancada Canvas 9:16/1:1/16:9, FX, Voz IA, Ponte Flow e Catálogo"
+    },
+    {
+      "id": "app_tv_palco",
+      "title": "BRUTE_MAN TV 3.0 · Cockpit & Cinema 2D",
+      "url": "./index.html",
+      "kind": "link",
+      "note": "Telão principal 3D/2D Cinema, Canais SmartBox e Vitrine"
+    },
+    {
+      "id": "app_mxlq7dn0",
+      "title": "COMERCIAL FONE OUVIDO",
+      "url": "https://bruto-man.github.io/B-M_prototypes/tv_v4/anuncio-fone-de-ouvido-para-capacete-s.html",
+      "kind": "html",
+      "note": "Comercial HTML · Fone Ouvido Capacete",
+      "savedAt": "2026-12-13T10:53:51.180Z"
+    },
+    {
+      "id": "app_mxlp4zp1",
+      "title": "GRAVADOR DE TELA",
+      "url": "https://bruto-man.github.io/B-M_prototypes/BM_screcord.html",
+      "kind": "link",
+      "note": "Utilitário de gravação de tela",
+      "savedAt": "2026-12-13T10:24:00.181Z"
+    },
+    {
+      "id": "app_mxlorztp",
+      "title": "BRUTE_MAN shop",
+      "url": "https://bruto-man.github.io/brute-man-shop/",
+      "kind": "html",
+      "note": "Vitrine oficial BRUTE_MAN Shop",
+      "savedAt": "2026-12-13T10:13:53.821Z"
+    },
+    {
+      "id": "app_mxlojyee",
+      "title": "BROWSER HB · Navegador",
+      "url": "https://bruto-man.github.io/B-M_prototypes/BROWSER/index.html",
+      "kind": "html",
+      "note": "Navegador integrado B-M_prototypes",
+      "savedAt": "2026-12-13T10:07:38.726Z"
+    }
+  ]
+}

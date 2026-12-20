@@ -1,0 +1,75 @@
+{
+  "schema": "hb_tv3_anuncios_v1",
+  "atualizado": "2026-12-19T19:45:00-03:00",
+  "anuncios": [
+    {
+      "id": "prod_fone_capacete",
+      "ativo": true,
+      "ordem": 1,
+      "tipo": "oferta",
+      "titulo": "Fone De Ouvido Para Capacete Sem Fio Bluetooth Rgb",
+      "subtitulo": "Cancelamento de ruído · IPX7 · Até 48h",
+      "categoria": "Eletrônicos",
+      "selo": "INDICADO",
+      "origem": "Shopee",
+      "preco": "R$ 40,99",
+      "precoDe": "R$ 44,96",
+      "parcelamento": "",
+      "caracteristicas": [
+        "Áudio cristalino com cancelamento de ruído inteligente",
+        "Certificação IPX7 à prova d'água e suor para qualquer clima",
+        "Bateria de longa duração com até 48 horas de uso contínuo",
+        "Conexão Bluetooth estável com alcance de até 20 metros",
+        "Instalação rápida e simples em qualquer modelo de capacete"
+      ],
+      "imagem": "",
+      "galeria": [],
+      "linkProduto": "https://bruto-man.github.io/brute-man-shop/#/p/p1795574240575",
+      "linkCompra": "https://s.shopee.com.br/6q2PwBxBKd",
+      "botaoTexto": "Comprar na Shopee"
+    },
+    {
+      "id": "prod_faca_dragao",
+      "ativo": true,
+      "ordem": 2,
+      "tipo": "oferta",
+      "titulo": "Faca Oriental e de Alta Performance com Detalhes de Dragão",
+      "subtitulo": "Ideal para churrasco, aventuras outdoor e cozinha · 16cm",
+      "categoria": "Utilidades",
+      "selo": "OFERTA",
+      "origem": "Shopee",
+      "preco": "R$ 8,74",
+      "precoDe": "R$ 17,49",
+      "parcelamento": "",
+      "caracteristicas": [
+        "Acabamento oriental com detalhes de dragão",
+        "Lâmina de 16cm para churrasco e uso outdoor"
+      ],
+      "imagem": "",
+      "galeria": [],
+      "linkProduto": "https://bruto-man.github.io/brute-man-shop/#/p/p1795136576938",
+      "linkCompra": "",
+      "botaoTexto": "Comprar na Shopee"
+    },
+    {
+      "id": "patroc_maria_morena",
+      "ativo": true,
+      "ordem": 3,
+      "tipo": "patrocinador",
+      "titulo": "Maria Morena Studio Hair",
+      "subtitulo": "Infusion Professional Oil · Cabelos de Luxo",
+      "categoria": "Serviços",
+      "selo": "PATROCINADOR",
+      "origem": "Parceiro Local",
+      "preco": "",
+      "precoDe": "",
+      "parcelamento": "",
+      "caracteristicas": [],
+      "imagem": "",
+      "galeria": [],
+      "linkProduto": "",
+      "linkCompra": "https://bruto-man.github.io/brute-man-shop/",
+      "botaoTexto": "Ver Contato"
+    }
+  ]
+}
