@@ -46,8 +46,8 @@
           "role": "guest"
         }
       ],
-      "audioSrc": "https://drive.google.com/file/d/1kafd3yaWlxoo7HXxXQ5V8SsVtfjxHiH8/view",
-      "audioFallbackSrc": "https://drive.google.com/file/d/1kafd3yaWlxoo7HXxXQ5V8SsVtfjxHiH8/view",
+      "audioSrc": "https://drive.google.com/file/d/1kafd3yaWlxoo7HXxXQ5V8SsVtfjxHiH8/view?usp=drive_link",
+      "audioFallbackSrc": "https://drive.google.com/file/d/1kafd3yaWlxoo7HXxXQ5V8SsVtfjxHiH8/view?usp=drive_link",
       "coverSrc": "https://lh3.googleusercontent.com/d/17JZvqI4rv8_Dbb70O8_B5l-3oIBeiQjf=w1600",
       "sources": [],
       "transcript": [
