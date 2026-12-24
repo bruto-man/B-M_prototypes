@@ -1,0 +1,3576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRUTE_MAN tv>. · HB Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Bebas+Neue&family=JetBrains+Mono:wght@700&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #030504; --bx: rgba(9, 15, 11, 0.92); --g: #ffd88e; --r: #ee4d2d;
+    --l: rgba(255, 170, 60, 0.35); --tx: #e8f5ec; --mt: #92b5a0; --glow: rgba(255, 120, 30, 0.25);
+    --logo-c: #00f0ff; --logo-b: 135%;
+  }
+  body[data-skin="tactical"] {
+    --bg: #02080d; --bx: rgba(4, 16, 26, 0.94); --g: #00f0ff; --r: #ff9d3b;
+    --l: rgba(0, 240, 255, 0.42); --tx: #dff9ff; --mt: #5da6b8; --glow: rgba(0, 240, 255, 0.3);
+  }
+  body[data-skin="cyber"] {
+    --bg: #03070c; --bx: rgba(6, 14, 24, 0.92); --g: #2fa8ff; --r: #ff8c24;
+    --l: rgba(47, 168, 255, 0.45); --tx: #e6f3ff; --mt: #7ca4c4; --glow: rgba(47, 168, 255, 0.32);
+  }
+  body[data-skin="matrix"] {
+    --bg: #020603; --bx: rgba(4, 14, 7, 0.92); --g: #19e06b; --r: #00b84c;
+    --l: rgba(25, 224, 107, 0.4); --tx: #d8ffe6; --mt: #6ab886; --glow: rgba(25, 224, 107, 0.28);
+  }
+  body[data-skin="luxury"] {
+    --bg: #070708; --bx: rgba(16, 16, 18, 0.94); --g: #e8c782; --r: #b88a3b;
+    --l: rgba(232, 199, 130, 0.35); --tx: #f5f2eb; --mt: #a89f91; --glow: rgba(232, 199, 130, 0.25);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 14px/1.4 system-ui, sans-serif; }
+  body[data-skin="tactical"] {
+    background-image: linear-gradient(rgba(0,240,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  main { max-width: 1360px; margin: 0 auto; padding: 10px; display: grid; gap: 10px; grid-template-columns: 340px minmax(0, 1fr) 340px; }
+  main.hide-L { grid-template-columns: minmax(0, 1fr) 340px; }
+  main.hide-R { grid-template-columns: 340px minmax(0, 1fr); }
+  main.hide-L.hide-R { grid-template-columns: minmax(0, 1fr); }
+  .col-collapsed { display: none !important; }
+  .dock-btn { padding: 3px 9px; font-size: 11px; border-radius: 14px; border: 1px solid var(--g); background: rgba(2,10,18,0.92); color: var(--g); cursor: pointer; font-weight: 800; width: auto; }
+  .dock-btn.off { border-color: var(--l); color: var(--mt); }
+  @media (max-width: 1020px) { main { grid-template-columns: 1fr; } }
+  .mob-tabs { display: none; }
+  @media (max-width: 760px) {
+    main { padding: 6px; gap: 8px; }
+    #topBanner { height: 84px; padding: 8px 10px; }
+    .brand-plate { padding: 6px 10px; gap: 8px; }
+    .brand-plate h1 { font-size: 18px; }
+    .brand-sub { font-size: 9px; }
+    .banner-logo-wrap { width: 38px; height: 38px; }
+    canvas { max-height: 44vh; touch-action: none; }
+    .mob-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      position: sticky; top: 78px; z-index: 40;
+      background: rgba(2, 8, 14, 0.95); padding: 5px; border-radius: 10px;
+      border: 1px solid var(--l); backdrop-filter: blur(8px);
+    }
+    .mob-tabs button {
+      padding: 8px 4px; font-size: 11px; border-radius: 7px;
+      background: rgba(255,255,255,0.04); border: 1px solid transparent;
+    }
+    .mob-tabs button.active {
+      background: var(--g); color: #030504; font-weight: 800;
+    }
+    .mob-hide { display: none !important; }
+    button, .fbtn, select, input { min-height: 38px; }
+    .mini-tag { min-height: 32px; padding: 5px 8px; font-size: 10px; }
+  }
+
+  #topBanner {
+    grid-column: 1 / -1; position: sticky; top: 0; z-index: 50; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85); height: 118px; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--l); background: linear-gradient(120deg, #160904, #2b1107 55%, #050807);
+    display: flex; align-items: flex-end; padding: 12px 16px;
+  }
+  body[data-skin="tactical"] #topBanner { border-radius: 4px; border-top: 2px solid var(--g); background: linear-gradient(120deg, #020c14, #062436 55%, #02080d); }
+  body[data-skin="cyber"] #topBanner { background: linear-gradient(120deg, #04101d, #0b2540 55%, #03070c); }
+  body[data-skin="matrix"] #topBanner { background: linear-gradient(120deg, #021206, #072911 55%, #020603); }
+  body[data-skin="luxury"] #topBanner { background: linear-gradient(120deg, #12110e, #242018 55%, #070708); }
+
+  #bannerImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; opacity: 0.85; display: none; user-select: none; -webkit-user-drag: none; }
+  #topBanner.has-banner { cursor: grab; touch-action: none; }
+  #topBanner.has-banner.dragging { cursor: grabbing; }
+  .banner-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.05) 65%); pointer-events: none; }
+
+  @keyframes neonBreath {
+    0%, 100% { box-shadow: 0 4px 14px rgba(0,0,0,.75), 0 0 6px var(--glow); }
+    50% { box-shadow: 0 6px 18px rgba(0,0,0,.85), 0 0 14px var(--glow); }
+  }
+  @keyframes logoPulse {
+    0%, 100% { box-shadow: 0 0 5px var(--logo-c); }
+    50% { box-shadow: 0 0 14px var(--logo-c); }
+  }
+  @keyframes logoLaser {
+    0% { transform: translateX(-140%) skewX(-22deg); }
+    55%, 100% { transform: translateX(240%) skewX(-22deg); }
+  }
+  @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .brand-plate {
+    position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 11px;
+    padding: 8px 15px; border-radius: 8px;
+    background: rgba(3, 9, 15, 0.86);
+    border: 1px solid var(--l);
+    border-left: 3px solid var(--r);
+    animation: neonBreath 4s ease-in-out infinite;
+    transition: transform 0.25s ease;
+  }
+  .brand-plate:hover { transform: perspective(480px) rotateX(2deg) rotateY(-3deg) translateY(-1px); }
+
+  .banner-logo-wrap {
+    position: relative; width: 48px; height: 48px; border-radius: 6px; overflow: hidden;
+    background: rgba(3, 9, 15, 0.9); padding: 2px; display: none; flex: none;
+    border: 1.5px solid var(--logo-c); border-left: 3px solid #ff9d3b;
+    animation: logoPulse 3.2s ease-in-out infinite;
+  }
+  .banner-logo-wrap.fx-corners { border-radius: 2px; border: 1px dashed var(--logo-c); }
+  .banner-logo-wrap.fx-glow { border: 1px solid transparent; }
+  .banner-logo-wrap.fx-none { border: 1px solid var(--l); animation: none; box-shadow: none; }
+  .banner-logo-wrap.fx-orbital { border-radius: 50%; border: 1.5px dashed var(--logo-c); }
+  .banner-logo-wrap.fx-plasma { border: 2px solid var(--logo-c); box-shadow: 0 0 12px var(--logo-c), inset 0 0 8px #ff9d3b; }
+  .banner-logo-wrap.fx-holoscan { border: 1px solid var(--logo-c); background-image: repeating-linear-gradient(0deg, rgba(0,240,255,0.16) 0 1px, transparent 1px 3px); }
+  .banner-logo-wrap.has-laser::after {
+    content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    animation: logoLaser 2.8s ease-in-out infinite; pointer-events: none;
+  }
+  #topLogoImg { width: 100%; height: 100%; object-fit: contain; display: block; filter: brightness(var(--logo-b)) contrast(1.1); }
+
+  .brand-plate h1 {
+    margin: 0; font: 800 24px "Barlow Condensed", Impact, sans-serif; letter-spacing: .05em; color: var(--g);
+    text-shadow: 1px 2px 0 #000, 0 0 10px var(--glow);
+  }
+  .brand-plate h1 span { color: var(--r); }
+  .brand-sub { display: flex; align-items: center; gap: 6px; color: var(--mt); font: 600 11px "JetBrains Mono", monospace; margin-top: 1px; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #19e06b; box-shadow: 0 0 6px #19e06b; animation: dotBlink 2s infinite; }
+
+  .top-ctrl { position: absolute; top: 10px; right: 12px; z-index: 4; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 24px); }
+  .hud-drawer { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; background: rgba(2, 8, 15, 0.88); border: 1px solid var(--l); border-radius: 22px; padding: 3px 6px; backdrop-filter: blur(8px); }
+  .hud-drawer.closed { display: none !important; }
+  .pill { display: flex; gap: 4px; background: rgba(2, 8, 14, 0.92); border: 1px solid var(--l); border-radius: 20px; padding: 3px 6px; }
+  body[data-skin="tactical"] .pill { border-radius: 4px; }
+  .pill button, .pill-lbl {
+    padding: 3px 8px; font-size: 11px; border-radius: 14px; border: 1px solid transparent;
+    background: transparent; color: var(--tx); width: auto; cursor: pointer; font-weight: 700; margin: 0; display: inline-block;
+  }
+  .pill button.active { background: var(--g); color: #030504; font-weight: 800; }
+  .cyber-trigger {
+    width: 34px; height: 34px; padding: 0; border-radius: 50%; flex: none;
+    background: rgba(2, 10, 18, 0.88); border: 1.5px solid var(--g); color: var(--g);
+    font-size: 15px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 10px var(--glow); cursor: pointer;
+  }
+  .cyber-trigger:hover { background: var(--g); color: #02080d; }
+
+  .bx { background: var(--bx); border: 1px solid var(--l); border-radius: 12px; padding: 11px; }
+  body[data-skin="tactical"] .bx { border-radius: 4px; border-top: 2px solid var(--g); }
+  .sec { font: 800 11px "JetBrains Mono", monospace; text-transform: uppercase; color: var(--g); letter-spacing: .08em; margin: 0 0 7px; padding-bottom: 4px; border-bottom: 1px solid var(--l); display: flex; justify-content: space-between; align-items: center; }
+  body[data-skin="tactical"] .sec::after { content: "[HUD·OK]"; font-size: 9px; color: var(--r); }
+
+  label.lbl { display: block; font-size: 11px; font-weight: 600; color: var(--mt); margin: 7px 0 2px; }
+  input, select, textarea, button, .fbtn {
+    font: inherit; color: inherit; background: rgba(0,0,0,.65); border: 1px solid var(--l); border-radius: 7px; padding: 6px 8px; width: 100%;
+  }
+  body[data-skin="tactical"] input, body[data-skin="tactical"] select, body[data-skin="tactical"] textarea, body[data-skin="tactical"] button, body[data-skin="tactical"] .fbtn { border-radius: 3px; }
+  input[type="range"] { padding: 2px 0; accent-color: var(--g); }
+  input[type="color"] { padding: 2px; height: 32px; cursor: pointer; }
+  textarea { min-height: 54px; resize: vertical; font-size: 12px; }
+  button, .fbtn { cursor: pointer; font-weight: 700; text-align: center; display: inline-block; font-size: 12px; }
+  button:hover, .fbtn:hover { border-color: var(--g); }
+  .p { background: var(--r); color: #050300; border: 0; }
+  .g-btn { background: var(--g); color: #040608; border: 0; }
+
+  .row { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+  .row > * { flex: 1; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+  .chips button { font-size: 11px; padding: 5px; }
+  .chips button.active { background: var(--g); color: #030504; border-color: var(--g); }
+
+  .stage { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  canvas { max-width: 100%; max-height: 52vh; border-radius: 8px; background: #050a10; border: 1px solid var(--l); cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .tip { font-size: 11px; color: var(--g); margin-bottom: 5px; text-align: center; }
+  .st { margin-top: 5px; font-size: 11px; color: var(--g); min-height: 16px; text-align: center; font-weight: 600; }
+  #out img, #out video { width: 100%; border-radius: 8px; margin-top: 7px; border: 1px solid var(--l); }
+  .sr { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .api-box { display: none; margin-top: 6px; padding: 8px; border-radius: 8px; border: 1px dashed var(--l); background: rgba(0,0,0,.5); }
+  .api-box.open { display: block; }
+  .mini-tag { font-size: 9px; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,.08); color: var(--g); width: auto; }
+  .rec-bar { width:100%; max-width:480px; margin-top:6px; padding:6px 10px; border-radius:8px; background:rgba(0,0,0,.55); border:1px solid var(--l); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+  /* ===== TIMELINE DUPLA 45S + MIXER DE ÁUDIO ===== */
+  .trim-wrap {
+    width: 100%; max-width: 480px; margin-top: 6px; padding: 7px 10px;
+    border-radius: 8px; background: rgba(0,0,0,.58); border: 1px solid var(--l);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .trim-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    flex-wrap: wrap; font: 700 10px 'JetBrains Mono', monospace; color: var(--mt);
+  }
+  .trim-badge {
+    color: #05070d; background: var(--g); border-radius: 999px;
+    padding: 1px 8px; font: 800 10px 'JetBrains Mono', monospace;
+  }
+  .trim-track-box { position: relative; height: 24px; display: flex; align-items: center; margin: 1px 0; }
+  .trim-track-bg {
+    position: absolute; left: 0; right: 0; height: 8px; border-radius: 999px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.14); overflow: hidden;
+  }
+  .trim-track-fill {
+    position: absolute; top: 0; bottom: 0; border-radius: 999px;
+    background: linear-gradient(90deg, #00f0ff, #ff9d3b);
+  }
+  .trim-playhead {
+    position: absolute; top: 1px; bottom: 1px; width: 2px; left: 0%;
+    background: #fff; box-shadow: 0 0 6px #fff; pointer-events: none; z-index: 4;
+  }
+  .trim-range {
+    position: absolute; left: 0; right: 0; top: 0; width: 100%;
+    height: 24px !important; min-height: 24px !important; margin: 0; padding: 0;
+    background: transparent !important; border: 0 !important;
+    pointer-events: none; -webkit-appearance: none; appearance: none; z-index: 3;
+  }
+  .trim-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; pointer-events: auto;
+    width: 16px; height: 16px; border-radius: 50%; background: #00f0ff;
+    border: 2px solid #03080e; box-shadow: 0 0 8px rgba(0,240,255,.7); cursor: ew-resize;
+  }
+  .trim-range.end-h::-webkit-slider-thumb { background: #ff9d3b; box-shadow: 0 0 8px rgba(255,157,59,.75); }
+  .trim-range::-moz-range-thumb {
+    pointer-events: auto; width: 14px; height: 14px; border-radius: 50%; background: #00f0ff;
+    border: 2px solid #03080e; box-shadow: 0 0 8px rgba(0,240,255,.7); cursor: ew-resize;
+  }
+  .trim-range.end-h::-moz-range-thumb { background: #ff9d3b; box-shadow: 0 0 8px rgba(255,157,59,.75); }
+  .trim-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .trim-field { display: flex; flex-direction: column; gap: 2px; }
+  .trim-field span { font: 700 9px 'JetBrains Mono', monospace; color: var(--mt); }
+  .trim-field input { padding: 3px 5px; font-size: 11px; text-align: center; min-height: 28px; }
+  .trim-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+  .trim-btns button { flex: 1; min-width: 62px; padding: 4px 5px; font-size: 9.5px; min-height: 26px; }
+  .trim-audio-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding-top: 4px; border-top: 1px dashed rgba(255,255,255,.14);
+  }
+  .trim-audio-row input[type="range"] { flex: 1; min-width: 60px; max-width: 110px; padding: 0; min-height: 18px; }
+  .trim-audio-st { font: 700 9px 'JetBrains Mono', monospace; color: var(--mt); margin-left: auto; }
+  .rec-tm { font: 800 13px "JetBrains Mono", monospace; color: var(--g); min-width: 44px; text-align: center; }
+  .rec-tm.live { color: #ff4d3b; }
+  .preset-bar { padding: 7px; border-radius: 8px; border: 1px solid var(--l); background: rgba(0,0,0,.45); margin-bottom: 8px; }
+
+  /* ===== POLIMENTO VISUAL EXCLUSIVO MOBILE (<= 760px) — ZERO ALTERAÇÃO NO DESKTOP E ZERO JS ===== */
+  @media (max-width: 760px) {
+    #topBanner { height: auto; min-height: 70px; padding: 8px 10px; overflow: visible; flex-wrap: wrap; gap: 6px; }
+    #topBanner .top-ctrl { position: relative; top: auto; right: auto; margin-left: auto; max-width: 100%; }
+    .brand-plate { padding: 6px 10px; gap: 8px; flex: 1; min-width: 0; }
+    .brand-plate h1 { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 8.5px; }
+    .banner-logo-wrap { width: 34px; height: 34px; }
+  }
+
+</style>
+</head>
+<body>
+<main>
+  <div id="topBanner">
+    <img id="bannerImg" alt="Banner">
+    <div class="banner-ov"></div>
+
+    <div class="brand-plate">
+      <div class="banner-logo-wrap has-laser" id="bannerLogoWrap">
+        <img id="topLogoImg" alt="Logo">
+      </div>
+      <div>
+        <h1>HB <span>STUDIO</span> · BRUTE_MAN tv&gt;.</h1>
+        <div class="brand-sub">
+          <span class="live-dot"></span>
+          <span>ESTÚDIO DE COMPARTILHAMENTO • <b id="modeFlag">PÚBLICO + LOCALSTORAGE ATIVO</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-ctrl">
+      <div class="hud-drawer closed" id="hudDrawer">
+        <button type="button" id="btnDockL" class="dock-btn" onclick="toggleSide('L')" title="Recolher/Expandir Painel Esquerdo ([)">⟨ Mídia</button>
+        <button type="button" id="btnDockR" class="dock-btn" onclick="toggleSide('R')" title="Recolher/Expandir Painel Direito (])">Texto ⟩</button>
+        <div class="pill">
+          <label for="inBanner" class="pill-lbl">🖼 Banner</label>
+          <button type="button" onclick="clearAsset('banner')" title="Remover Banner">×B</button>
+          <label for="inLogo" class="pill-lbl">🛡️ Logo</label>
+          <button type="button" onclick="clearAsset('logo')" title="Remover Logo">×L</button>
+        </div>
+        <div class="pill" id="skinBar">
+          <button type="button" class="active" data-s="" onclick="setSkin('')">🔥 Raiz</button>
+          <button type="button" data-s="tactical" onclick="setSkin('tactical')">🛰️ Tático</button>
+          <button type="button" data-s="cyber" onclick="setSkin('cyber')">⚡ Cyber</button>
+          <button type="button" data-s="matrix" onclick="setSkin('matrix')">🟢 Matrix</button>
+          <button type="button" data-s="luxury" onclick="setSkin('luxury')">👑 Gold</button>
+        </div>
+        <button type="button" id="btnLockMode" class="cyber-trigger" style="width:30px;height:30px;font-size:13px" onclick="togglePrivateMode()" title="Alternar Modo Público (Sessão) / Modo Particular (Fixo no PC)">🔓</button>
+      </div>
+      <button type="button" id="btnHudBolt" class="cyber-trigger" onclick="toggleTopHudDrawer()" title="Abrir / Fechar Configs do Estúdio, Banner e Skins">⚡</button>
+    </div>
+    <input id="inBanner" class="sr" type="file" accept="image/*">
+    <input id="inLogo" class="sr" type="file" accept="image/*">
+    <input id="inPresetJson" class="sr" type="file" accept=".json,application/json">
+  </div>
+
+  <!-- COLUNA 1: PRESETS GITHUB, MÍDIA, LOGOTIPO HI-TECH E PROMPT FX -->
+  <section class="bx" id="colMidia">
+    <div class="preset-bar">
+      <div class="sec" style="margin-bottom:5px;border:0;padding:0">
+        <span>🎛️ Presets (studiodata/estudio_presets.json)</span>
+        <span id="presetCount" style="font-size:9px;color:var(--mt)">0</span>
+      </div>
+      <select id="presetSel" onchange="applyPresetById(this.value)">
+        <option value="">-- Escolha um visual pronto --</option>
+      </select>
+      <div class="row" style="margin-top:5px">
+        <button type="button" class="mini-tag" onclick="saveNewPreset()" title="Adicionar configuração atual à lista">+ Salvar</button>
+        <button type="button" class="mini-tag" onclick="downloadPresetsJson()" title="Baixar estudio_presets.json para subir na pasta dados/ do GitHub">⬇ Baixar .json</button>
+        <label for="inPresetJson" class="mini-tag" style="cursor:pointer;text-align:center" title="Carregar um arquivo .json do seu PC">📂 Carregar</label>
+      </div>
+    </div>
+
+    <h2 class="sec">
+      <span>1 · Print / Mídia &amp; Corte</span>
+      <span id="imgQuotaBadge" style="font-size:9px;color:var(--g)" title="Contador diário de imagens geradas pela chave API">🎨 0/50 hoje</span>
+    </h2>
+    <div class="row" style="margin-top:0">
+      <label for="inMedia" class="fbtn p" title="Subir imagem ou vídeo local (.mp4, .webm, .mov)">📁 Subir Mídia/Vídeo</label>
+      <button type="button" onclick="pasteClip()">📋 Colar</button>
+      <button type="button" class="g-btn" onclick="pullVideoFromMainTv()" title="Puxar vídeo tocando na TV Principal ou capturar trecho de até 10s">📺 Puxar TV</button>
+      <button type="button" onclick="undoState()" title="Desfazer" style="flex:0 0 34px">↩</button>
+      <button type="button" onclick="resetStage()" title="Limpar Palco" style="flex:0 0 34px">🔄</button>
+    </div>
+    <div style="display:flex;gap:5px;align-items:center;margin-top:6px">
+      <input id="stageMediaUrlIn" style="flex:1;min-width:0;width:auto" placeholder="Cole link online de vídeo/imagem (Drive, MP4, Web)..." onkeydown="if(event.key==='Enter'){event.preventDefault();loadStageUrlFromInput();}">
+      <button type="button" class="mini-tag" style="flex:0 0 auto;padding:6px 9px;border-color:var(--g);color:var(--g)" onclick="loadStageUrlFromInput()" title="Carregar vídeo ou imagem deste link direto no palco">🌐 Carregar</button>
+    </div>
+    <div style="display:flex;gap:5px;align-items:center;margin-top:6px">
+      <input id="aiImgPrompt" style="flex:1;min-width:0;width:auto" placeholder="Gerar cena IA no palco (ex: sala comando neon chuva)..." onkeydown="if(event.key==='Enter'){event.preventDefault();aiGenImageRun();}">
+      <button type="button" id="btnAiImg" class="g-btn" style="flex:0 0 auto;width:auto;white-space:nowrap;padding:6px 9px" onclick="aiGenImageRun()" title="Gerar imagem direto no palco usando sua chave API gratuita">🎨 Gerar IA</button>
+      <button type="button" id="btnDlRawImg" class="mini-tag" style="display:none;flex:0 0 auto;padding:6px 7px" onclick="downloadRawAiImg()" title="Baixar imagem pura gerada pela IA">⬇</button>
+    </div>
+    <input id="inMedia" class="sr" type="file" accept="image/*,video/*">
+
+    <label class="lbl">Formato da Rede Social</label>
+    <div class="three chips" id="fmtGroup">
+      <button type="button" class="active" data-f="9:16" onclick="setFmt('9:16',this)">9:16 Stories</button>
+      <button type="button" data-f="1:1" onclick="setFmt('1:1',this)">1:1 Feed</button>
+      <button type="button" data-f="16:9" onclick="setFmt('16:9',this)">16:9 TV/YT</button>
+    </div>
+
+    <div class="three">
+      <div><label class="lbl">Zoom (<span id="vZ">100%</span>)</label><input id="zoom" type="range" min="100" max="280" value="100" onchange="saveSnap()" oninput="upd()"></div>
+      <div><label class="lbl">Corte X (<span id="vX">0</span>)</label><input id="panX" type="range" min="-100" max="100" value="0" onchange="saveSnap()" oninput="upd()"></div>
+      <div><label class="lbl">Corte Y (<span id="vY">0</span>)</label><input id="panY" type="range" min="-100" max="100" value="0" onchange="saveSnap()" oninput="upd()"></div>
+    </div>
+
+    <h2 class="sec" style="margin-top:10px">2 · Logotipo (Banner &amp; Vídeo)</h2>
+    <div class="two">
+      <div>
+        <label class="lbl">Posição no Vídeo</label>
+        <select id="logoPos" onchange="saveSnap();upd()">
+          <option value="tr">Superior Direito</option>
+          <option value="tl">Superior Esquerdo</option>
+          <option value="br">Inferior Direito</option>
+          <option value="bl">Inferior Esquerdo</option>
+          <option value="off">Ocultar no Vídeo</option>
+        </select>
+      </div>
+      <div><label class="lbl">Tamanho (<span id="vLS">16%</span>)</label><input id="logoSize" type="range" min="8" max="32" value="16" onchange="saveSnap()" oninput="upd()"></div>
+    </div>
+
+    <div class="two">
+      <div>
+        <label class="lbl">Borda &amp; Laser (Ambos)</label>
+        <select id="logoFx" onchange="saveSnap();upd()">
+          <option value="banner_hud">HUD Neon + Laser</option>
+          <option value="corners">Cantoneiras Hi-Tech</option>
+          <option value="orbital">Mira Orbital (Radar)</option>
+          <option value="plasma_dual">Pulso Duplo Plasma</option>
+          <option value="holo_scan">Selo Holográfico 3D</option>
+          <option value="glow">Brilho Suave</option>
+          <option value="none">Simples</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 38px;gap:5px">
+        <div><label class="lbl">Luz (<span id="vLB">135%</span>)</label><input id="logoBright" type="range" min="80" max="220" value="135" onchange="saveSnap()" oninput="upd()"></div>
+        <div><label class="lbl">Cor</label><input id="logoColor" type="color" value="#00f0ff" onchange="saveSnap()" oninput="upd()" title="Cor Neon / Laser do Logotipo"></div>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin-top:10px">3 · Efeitos, Hologramas &amp; Prompt FX</h2>
+    <div class="two">
+      <div>
+        <label class="lbl">Filtro de Cor</label>
+        <select id="filter" onchange="saveSnap();upd()">
+          <option value="none">Original</option>
+          <option value="contrast(1.22) saturate(1.25)">Cinema Raiz</option>
+          <option value="contrast(1.25) hue-rotate(185deg) saturate(1.4)">Cyber Azul</option>
+          <option value="grayscale(1) contrast(1.35)">P&amp;B Dramático</option>
+          <option value="sepia(0.35) contrast(1.18)">35mm Blues</option>
+          <option value="contrast(1.42) saturate(0.45) brightness(0.95) hue-rotate(195deg)">Noir Espionagem</option>
+          <option value="contrast(1.28) saturate(1.45) sepia(0.22)">Ouro &amp; Brasa</option>
+          <option value="grayscale(1) contrast(1.5) sepia(1) hue-rotate(75deg) saturate(3.2)">Visão Noturna Tática</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">Modo HUD / Holograma</label>
+        <select id="fxMode" onchange="saveSnap();upd()">
+          <option value="smartbox">HUD Smartbox Neon</option>
+          <option value="holo">Visor Holograma J.A.R.V.I.S.</option>
+          <option value="starwars">Holograma Star Wars (Azul)</option>
+          <option value="tactical_hud">Sala de Comando Tática</option>
+          <option value="sniper_drone">Mira Sniper / Drone Recon</option>
+          <option value="vhs_pirate">Transmissão VHS / Satélite</option>
+          <option value="cyber_portal">Portal Cyberpunk Neon</option>
+          <option value="matrix">Chuva Matrix + Neon</option>
+          <option value="shine">Brilho Passando (Shine)</option>
+          <option value="none">Limpo (Sem Moldura)</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="lbl">✨ Comando Livre no Vídeo (Local Grátis ou Turbinado por API)</label>
+    <div style="display:flex;gap:5px;align-items:center">
+      <input id="fxPrompt" style="flex:1;min-width:0;width:auto" placeholder="Ex: tempestade cyberpunk com raios roxos..." oninput="clearAiFxRecipe();upd()" onkeydown="if(event.key==='Enter'){event.preventDefault();aiPromptFxRun();}">
+      <button type="button" id="btnAiFx" class="g-btn" style="flex:0 0 auto;width:auto;white-space:nowrap;padding:6px 10px" onclick="aiPromptFxRun()" title="Interpretar frase com sua Chave API Gemini">✨ IA FX</button>
+    </div>
+    <div class="row" style="margin-top:4px">
+      <button type="button" class="mini-tag" onclick="addFxWord('raio laser rosa corta a tela')">+ Laser</button>
+      <button type="button" class="mini-tag" onclick="addFxWord('brasas laranja subindo')">+ Brasas</button>
+      <button type="button" class="mini-tag" onclick="addFxWord('pulso radar azul')">+ Radar</button>
+      <button type="button" class="mini-tag" onclick="addFxWord('glitch rapido')">+ Glitch</button>
+      <button type="button" class="mini-tag" onclick="addFxWord('chuva')">+ Chuva</button>
+      <button type="button" class="mini-tag" onclick="addFxWord('relampago')">+ Raio</button>
+      <button type="button" class="mini-tag" onclick="addFxWord('equalizador som')">+ Som</button>
+      <button type="button" class="mini-tag" onclick="clearFxAll()" title="Limpar efeitos">× Limpar</button>
+    </div>
+  </section>
+
+  <!-- COLUNA 2: PALCO, SLIDER DE TEMPO (1 A 10S) E MOTOR DE GRAVAÇÃO HB 6MBPS -->
+  <section class="bx stage" id="stageBox">
+    <div class="tip">💡 Aperte <b>Print Screen</b> na TV e cole aqui com <b>Ctrl + V</b> (ou arraste a imagem)</div>
+    <canvas id="cv" width="360" height="640"></canvas>
+    <div class="st" id="stMsg">Pronto. Cole um print ou digite um comando livre no Prompt FX.</div>
+
+    <div class="rec-bar" id="recBar">
+      <div id="simpleDurWrap" style="display:flex;align-items:center;gap:6px;flex:1;min-width:190px;flex-wrap:wrap">
+        <span style="font:700 11px 'JetBrains Mono',monospace;color:var(--g);white-space:nowrap">⏱ <b id="vDur">4s</b></span>
+        <input id="vidDur" type="range" min="1" max="45" value="4" style="flex:1;min-width:74px" title="Duração da faixa (1s até 45 segundos)">
+        <button type="button" class="mini-tag" style="padding:2px 5px" onclick="setQuickClipDur(10)">10s</button>
+        <button type="button" class="mini-tag" style="padding:2px 5px" onclick="setQuickClipDur(15)">15s</button>
+        <button type="button" class="mini-tag" style="padding:2px 5px" onclick="setQuickClipDur(30)">30s</button>
+        <button type="button" class="mini-tag" style="padding:2px 5px" onclick="setQuickClipDur(45)">45s</button>
+      </div>
+      <select id="recBitrate" style="width:auto;padding:3px 5px;font-size:10.5px;font-weight:700" title="Qualidade / peso do vídeo exportado">
+        <option value="2500000">Leve 2.5M</option>
+        <option value="4500000" selected>Médio 4.5M</option>
+        <option value="6000000">HD 6.0M</option>
+      </select>
+      <select id="recFmt" style="width:auto;padding:3px 6px;font-size:11px;font-weight:700" title="Codec de saída do vídeo">
+        <option value="mp4">MP4 HD</option>
+        <option value="webm">WebM HD</option>
+      </select>
+      <span class="rec-tm" id="recTm">00:00</span>
+    </div>
+
+    <div class="trim-wrap" id="trimWrap">
+      <div id="trimDualSection" style="display:none;flex-direction:column;gap:5px">
+        <div class="trim-head">
+          <span>✂️ RECORTE · Total: <b id="trimTotalLbl">0.0s</b> (máx 45s)</span>
+          <span class="trim-badge">Final: <b id="trimFinalLbl">0.0s</b></span>
+        </div>
+        <div class="trim-track-box">
+          <div class="trim-track-bg"><div class="trim-track-fill" id="trimTrackFill" style="left:0%;width:100%"></div></div>
+          <div class="trim-playhead" id="trimPlayhead"></div>
+          <input id="trimRangeStart" class="trim-range start-h" type="range" min="0" max="45" step="0.1" value="0" oninput="onTrimRangeInput('start', this.value)" title="Arraste para definir o início">
+          <input id="trimRangeEnd" class="trim-range end-h" type="range" min="0" max="45" step="0.1" value="4" oninput="onTrimRangeInput('end', this.value)" title="Arraste para definir o fim">
+        </div>
+        <div class="trim-inputs">
+          <label class="trim-field">
+            <span>Início (s)</span>
+            <input id="vidStart" type="number" min="0" max="7200" step="0.1" value="0" onchange="setVideoTrimStart(this.value)" title="Quanto pular do começo">
+          </label>
+          <label class="trim-field">
+            <span>Cortar Fim (-s)</span>
+            <input id="vidTail" type="number" min="0" max="7200" step="0.1" value="0" onchange="setVideoTrimTail(this.value)" title="Quanto descontar do final">
+          </label>
+          <label class="trim-field">
+            <span>Fim (s)</span>
+            <input id="vidEnd" type="number" min="0.5" max="7200" step="0.1" value="4" onchange="setVideoTrimEnd(this.value)" title="Segundo final exato">
+          </label>
+        </div>
+        <div class="trim-btns">
+          <button type="button" class="mini-tag" onclick="markTrimStartFromCurrent()">⇤ Marcar Início</button>
+          <button type="button" class="mini-tag" onclick="markTrimEndFromCurrent()">Marcar Fim ⇥</button>
+          <button type="button" class="g-btn" onclick="previewTrimmedClip()">🔁 Testar Trecho</button>
+          <button type="button" class="mini-tag" onclick="resetTrimWindow()">↺ Reset</button>
+        </div>
+      </div>
+      <div class="trim-audio-row" id="trimAudioRow">
+        <button type="button" id="btnVidMute" class="mini-tag" style="padding:3px 8px;border-color:var(--g);color:var(--g)" onclick="toggleStageVideoMute()" title="Ligar / Silenciar som original do vídeo">🔊 Som</button>
+        <span style="font:700 9.5px 'JetBrains Mono',monospace;color:var(--mt)">Vol:</span>
+        <input id="vidVol" type="range" min="0" max="100" value="100" oninput="setStageVideoVolume(this.value)" title="Volume do som original do vídeo">
+        <span id="vidVolLbl" style="font:700 9.5px 'JetBrains Mono',monospace;color:var(--tx);min-width:28px">100%</span>
+        <span id="vidAudioStatus" class="trim-audio-st">Áudio liberado</span>
+      </div>
+    </div>
+
+    <div class="row" style="width:100%;max-width:480px">
+      <button type="button" onclick="togglePlay()" id="btnPlay">▶ Animar</button>
+      <button type="button" class="g-btn" onclick="exportPNG()">📸 PNG</button>
+      <button type="button" class="p" onclick="exportGIF()">🎞️ GIF</button>
+      <button type="button" class="p" id="btnVid" onclick="exportVID()">🎬 Vídeo (<span id="vBtnDur">4</span>s)</button>
+      <button type="button" class="p" id="btnStageCastTv" onclick="castStageToTv()" title="Transmitir vídeo (até 10s) ou imagem do palco direto na TV Principal">📺 TV</button>
+    </div>
+    <div id="out" style="width:100%;max-width:480px"></div>
+  </section>
+
+  <nav class="mob-tabs" id="mobTabs" aria-label="Abas do Estúdio Mobile">
+    <button type="button" class="active" onclick="setMobTab('all', this)">🎛️ Tudo</button>
+    <button type="button" onclick="setMobTab('midia', this)">📁 Mídia &amp; FX</button>
+    <button type="button" onclick="setMobTab('share', this)">🚀 Texto &amp; Redes</button>
+  </nav>
+
+  <!-- COLUNA 3: TEXTO, CHEFE DE PROJETOS IA (GEMINI) E DISPARO -->
+  <section class="bx" id="colShare">
+    <h2 class="sec">4 · Texto na Tela (Arraste no Palco)</h2>
+    <label class="lbl">Título Principal</label>
+    <input id="txtMain" value="NO AR NA BRUTE_MAN TV" onchange="saveSnap()" oninput="upd()">
+
+    <div class="two">
+      <div>
+        <label class="lbl">Fonte</label>
+        <select id="txtFont" onchange="saveSnap();upd()">
+          <option value="Barlow Condensed">Barlow Condensed</option>
+          <option value="Bebas Neue">Bebas Neue</option>
+          <option value="Montserrat">Montserrat</option>
+          <option value="Oswald">Oswald</option>
+          <option value="Playfair Display">Playfair Display</option>
+          <option value="JetBrains Mono">JetBrains Mono</option>
+        </select>
+      </div>
+      <div><label class="lbl">Cor</label><input id="txtColor" type="color" value="#ffffff" onchange="saveSnap()" oninput="upd()"></div>
+    </div>
+
+    <div class="three">
+      <div><label class="lbl">Tam (<span id="vTS">34</span>)</label><input id="txtSize" type="range" min="16" max="72" value="34" onchange="saveSnap()" oninput="upd()"></div>
+      <div><label class="lbl">Pos X (<span id="vTX">50%</span>)</label><input id="txtX" type="range" min="10" max="90" value="50" onchange="saveSnap()" oninput="upd()"></div>
+      <div><label class="lbl">Pos Y (<span id="vTY">80%</span>)</label><input id="txtY" type="range" min="10" max="92" value="80" onchange="saveSnap()" oninput="upd()"></div>
+    </div>
+
+    <label class="lbl">Animação do Título Principal</label>
+    <select id="txtAnim" onchange="saveSnap();upd();if(!app.playing && this.value!=='none')togglePlay();">
+      <option value="none">Fixo (Estático)</option>
+      <option value="typewriter">Digitação Hacker (Typewriter)</option>
+      <option value="pulse">Pulso Neon (Respiração)</option>
+      <option value="slide">Entrada Impacto (Slide + Zoom)</option>
+      <option value="glitch">Glitch Elétrico</option>
+    </select>
+
+    <label class="lbl">Selo de Transmissão</label>
+    <input id="txtBadge" value="● AO VIVO • SMARTBOX" onchange="saveSnap()" oninput="upd()">
+
+    <h2 class="sec" style="margin-top:10px">
+      <span>5 · Chefe de Projetos IA &amp; Redes</span>
+      <button type="button" class="mini-tag" onclick="el('apiBox').classList.toggle('open')" title="Conectar Chave Gratuita Google AI Studio">🔑 API Gemini</button>
+    </h2>
+
+    <div class="api-box" id="apiBox">
+      <label class="lbl" style="margin-top:0">Chave Gratuita Google AI Studio (Opcional)</label>
+      <input id="geminiKey" type="password" placeholder="Cole sua chave AIzaSy... (só no seu navegador)" onchange="saveKey(this.value)">
+      <div style="font-size:10px;color:var(--mt);margin-top:4px">Modo Público: chave morre ao fechar a aba. Modo Particular (🔒): salva no seu PC.</div>
+    </div>
+
+    <label class="lbl">Link Direto da TV (ou seu Link)</label>
+    <input id="shareUrl" placeholder="https://bruto-man.github.io/brute_man_tv/?canal=..." oninput="buildCopy();upd()">
+
+    <div class="row">
+      <input id="aiTopic" placeholder="Peça ao Chefe IA (ex: divulgar ficção científica...)" onkeydown="if(event.key==='Enter'){event.preventDefault();aiChefRun();}">
+      <button type="button" class="g-btn" id="btnAi" style="flex:0 0 auto" onclick="aiChefRun()">🧠 Chefe IA</button>
+    </div>
+
+    <!-- NARRAÇÃO / VOZ IA (API GRATUITA) -->
+    <div style="margin-top:6px;padding:6px 7px;border-radius:8px;border:1px solid var(--l);background:rgba(0,0,0,.35)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font:700 10px 'JetBrains Mono',monospace;color:var(--a)">🎙️ Narração / Voz IA (Sincroniza no Vídeo)</span>
+        <select id="ttsVoice" style="width:auto;padding:2px 6px;font-size:10px" title="Timbre de voz">
+          <option value="Charon">Voz Grave (Bruto)</option>
+          <option value="Fenrir">Voz Impacto (Trailer)</option>
+          <option value="Aoede">Voz Feminina (Akira)</option>
+          <option value="Kore">Voz Firme (Apresentadora)</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center">
+        <input id="ttsText" style="flex:1;min-width:0;width:auto" placeholder="Fala para narrar no vídeo (ou gere no Chefe IA)...">
+        <button type="button" id="btnTts" class="g-btn" style="flex:0 0 auto;width:auto;padding:5px 9px" onclick="aiGenVoiceRun()" title="Gerar áudio de narração via API Gemini">🔊 Voz</button>
+        <button type="button" id="btnTtsPlay" class="mini-tag" style="display:none;flex:0 0 auto;padding:5px 7px" onclick="playTtsPreview()" title="Ouvir narração">▶</button>
+        <button type="button" id="btnTtsClear" class="mini-tag" style="display:none;flex:0 0 auto;padding:5px 6px" onclick="clearTtsAudio()" title="Remover narração">×</button>
+      </div>
+      <div id="ttsStatus" style="font-size:9px;color:var(--mt);margin-top:3px">Sem narração acoplada (vídeo mudo ou som original).</div>
+    </div>
+
+    <!-- PONTE GOOGLE FLOW (PARA VÍDEO CINEMA PESADO COM SEUS 1.050 CRÉDITOS PRO) -->
+    <div style="margin-top:6px;padding:6px 7px;border-radius:8px;border:1px solid rgba(0,240,255,.35);background:rgba(0,240,255,.04)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font:700 10px 'JetBrains Mono',monospace;color:var(--g)">🎬 Ponte Cinema · Google Flow (PRO)</span>
+        <div style="display:flex;gap:4px">
+          <button type="button" id="btnFlowGen" class="mini-tag" onclick="buildFlowPromptRun()" title="Gerar roteiro/prompt técnico Veo para o Google Flow">✨ Gerar Prompt</button>
+          <button type="button" class="mini-tag" style="border-color:var(--a);color:var(--a)" onclick="copyAndOpenFlow()" title="Copiar prompt e abrir o Google Flow em nova aba">🚀 Abrir Flow</button>
+        </div>
+      </div>
+      <textarea id="flowPromptBox" style="min-height:54px;font-size:10px" placeholder="Prompt técnico Veo para vídeo pesado no Google Flow aparecerá aqui (depois baixe o .mp4 lá e arraste para o palco acima)..."></textarea>
+    </div>
+
+    <label class="lbl">Legenda Pronta com Link</label>
+    <textarea id="postCopy"></textarea>
+
+    <div class="row">
+      <button type="button" class="p" onclick="copyText()">📋 Copiar Texto</button>
+      <button type="button" class="g-btn" onclick="copyImageClip()">🖼️ Copiar Arte</button>
+    </div>
+
+    <div style="margin-top:7px;padding:7px;border-radius:8px;border:1px solid var(--l);background:rgba(0,0,0,.45)">
+      <div style="display:flex;gap:5px;align-items:center">
+        <select id="shareMediaType" style="width:auto;font-size:11px;padding:6px;font-weight:700" title="Mídia embutida no disparo">
+          <option value="jpg">JPG Leve + Link</option>
+          <option value="png">PNG HD + Link</option>
+          <option value="vid3">Vídeo 3s + Link</option>
+        </select>
+        <button type="button" id="btnFireShare" class="p" style="flex:1;font-size:12px;padding:7px" onclick="fireShareBundle()">🚀 DISPARAR COMPARTILHAMENTO</button>
+      </div>
+      <div class="three" style="margin-top:6px">
+        <button type="button" onclick="socialOpen('wa')" style="font-size:11px;padding:5px">WhatsApp</button>
+        <button type="button" onclick="socialOpen('fb')" style="font-size:11px;padding:5px">Facebook</button>
+        <button type="button" onclick="socialOpen('ig')" style="font-size:11px;padding:5px">Instagram</button>
+        <button type="button" onclick="socialOpen('tt')" style="font-size:11px;padding:5px">TikTok</button>
+        <button type="button" onclick="socialOpen('sp')" style="font-size:11px;padding:5px">Shopee</button>
+        <button type="button" onclick="socialOpen('tg')" style="font-size:11px;padding:5px">Telegram</button>
+        <button type="button" onclick="socialOpen('x')" style="font-size:11px;padding:5px">X / Twitter</button>
+        <button type="button" onclick="socialOpen('li')" style="font-size:11px;padding:5px">LinkedIn</button>
+        <button type="button" onclick="socialOpen('pi')" style="font-size:11px;padding:5px">Pinterest</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+<script>
+const el = id => document.getElementById(id);
+
+(function() {
+  const cv = el('cv'), ctx = cv.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  const GD = { '9:16': [360, 640], '1:1': [480, 480], '16:9': [640, 360] };
+  const app = {
+    fmt: '9:16', img: null, vid: null, logo: null,
+    playing: false, recording: false, raf: null, t0: 0,
+    hist: [], apiKey: '', outUrl: null,
+    isPrivate: true, presets: [],
+    sideL: true, sideR: true, aiFxRecipe: null,
+    rawAiImgUrl: '', ttsAudioUrl: '', ttsAudioEl: null,
+    vidStart: 0, vidTail: 0, vidEnd: 10, vidDuration: 0,
+    vidMuted: false, vidVol: 1, bgVol: 0.6, ttsVol: 1,
+    audioCtx: null, captureStopTimer: null,
+    defaultBrand: {
+      skin: 'tactical',
+      bannerSrc: './midias/banner_bruto.png',
+      bannerPos: '44% 25.8%',
+      logoSrc: './midias/logo_hb.png',
+      defaultPresetId: ''
+    }
+  };
+
+  window.toggleSide = function(side) {
+    const m = document.querySelector('main');
+    if (side === 'L') {
+      app.sideL = !app.sideL;
+      el('colMidia').classList.toggle('col-collapsed', !app.sideL);
+      el('btnDockL').classList.toggle('off', !app.sideL);
+      el('btnDockL').textContent = app.sideL ? '⟨ Mídia' : '⟩ Mídia';
+      m.classList.toggle('hide-L', !app.sideL);
+    } else {
+      app.sideR = !app.sideR;
+      el('colShare').classList.toggle('col-collapsed', !app.sideR);
+      el('btnDockR').classList.toggle('off', !app.sideR);
+      el('btnDockR').textContent = app.sideR ? 'Texto ⟩' : 'Texto ⟨';
+      m.classList.toggle('hide-R', !app.sideR);
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if (e.key === '[') window.toggleSide('L');
+    if (e.key === ']') window.toggleSide('R');
+  });
+
+  window.clearAiFxRecipe = function() { app.aiFxRecipe = null; };
+  window.clearFxAll = function() {
+    el('fxPrompt').value = '';
+    app.aiFxRecipe = null;
+    window.upd();
+    setMsg('✨ Efeitos livres limpos.');
+  };
+
+  function setMsg(m) { el('stMsg').textContent = m; }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function makeFileName(ext) {
+    const dt = new Date();
+    return `HB_${dt.getFullYear()}${pad2(dt.getMonth()+1)}${pad2(dt.getDate())}_${pad2(dt.getHours())}${pad2(dt.getMinutes())}${pad2(dt.getSeconds())}.${ext}`;
+  }
+
+  el('vidDur').addEventListener('input', function() {
+    const val = Math.min(45, Math.max(1, Number(this.value) || 10));
+    el('vDur').textContent = val + 's';
+    el('vBtnDur').textContent = String(val);
+    if (typeof hasFiniteVideo === 'function' && hasFiniteVideo() && typeof window.setQuickClipDur === 'function') {
+      window.setQuickClipDur(val);
+    }
+  });
+
+  window.addFxWord = function(w) {
+    const inp = el('fxPrompt');
+    inp.value = inp.value.trim() ? (inp.value.trim() + ', ' + w) : w;
+    window.upd();
+    if (!app.playing) window.togglePlay();
+  };
+
+  const DB = {
+    db: null,
+    open() {
+      if (this.db) return Promise.resolve(this.db);
+      return new Promise(res => {
+        const tm = setTimeout(() => res(null), 400);
+        try {
+          const q = indexedDB.open('hbstudio_master', 1);
+          q.onupgradeneeded = () => q.result.createObjectStore('assets');
+          q.onsuccess = () => { clearTimeout(tm); this.db = q.result; res(this.db); };
+          q.onerror = () => { clearTimeout(tm); res(null); };
+        } catch (e) { clearTimeout(tm); res(null); }
+      });
+    },
+    async get(k) {
+      try {
+        const ls = localStorage.getItem('hb_ls_' + k);
+        if (ls !== null) return ls;
+      } catch (e) {}
+      const d = await this.open(); if (!d) return null;
+      return new Promise(r => {
+        try {
+          const q = d.transaction('assets').objectStore('assets').get(k);
+          q.onsuccess = () => r(q.result || null);
+          q.onerror = () => r(null);
+        } catch (e) { r(null); }
+      });
+    },
+    async set(k, v) {
+      try {
+        if (v === null) localStorage.removeItem('hb_ls_' + k);
+        else if (typeof v === 'string' && v.length < 350000) localStorage.setItem('hb_ls_' + k, v);
+      } catch (e) {}
+      const d = await this.open(); if (!d) return;
+      try {
+        if (v === null) d.transaction('assets', 'readwrite').objectStore('assets').delete(k);
+        else d.transaction('assets', 'readwrite').objectStore('assets').put(v, k);
+      } catch (e) {}
+    }
+  };
+
+  window.togglePrivateMode = async function() {
+    if (!app.isPrivate) {
+      const pass = prompt('🔒 Modo Particular Bruto — Digite sua palavra-passe local:');
+      if (!pass || pass.trim().length < 3) return setMsg('Acesso particular cancelado.');
+      app.isPrivate = true;
+      el('btnLockMode').textContent = '🔒';
+      el('modeFlag').textContent = 'PARTICULAR (ARQUIVADO NO PC)';
+      await loadStoredAssets();
+      setMsg('🔒 Modo Particular ativo! Banner, Logo e Chave carregados do seu PC.');
+    } else {
+      app.isPrivate = false;
+      el('btnLockMode').textContent = '🔓';
+      el('modeFlag').textContent = 'PÚBLICO (EFÊMERO)';
+      el('bannerImg').style.display = 'none';
+      el('bannerLogoWrap').style.display = 'none';
+      app.logo = null; app.apiKey = ''; el('geminiKey').value = '';
+      window.upd();
+      setMsg('🔓 Modo Público ativo (dados temporários que morrem ao fechar a aba).');
+    }
+  };
+
+  const DEFAULT_PRESETS = [
+    {
+        "id": "smartbox_live",
+        "name": "1. 🔥 Smartbox Ao Vivo (Raiz)",
+        "skin": "",
+        "fmt": "9:16",
+        "filter": "contrast(1.22) saturate(1.25)",
+        "fxMode": "smartbox",
+        "fxPrompt": "brasas laranja subindo",
+        "logoPos": "tr",
+        "logoSize": "16",
+        "logoFx": "banner_hud",
+        "logoBright": "140",
+        "logoColor": "#ff9d3b",
+        "txtFont": "Barlow Condensed",
+        "txtColor": "#ffffff",
+        "txtSize": "34",
+        "txtAnim": "pulse",
+        "txtBadge": "● AO VIVO • SMARTBOX"
+    },
+    {
+        "id": "jarvis_laser_rosa",
+        "name": "2. ⚡ Visor J.A.R.V.I.S. + Laser Rosa",
+        "skin": "tactical",
+        "fmt": "16:9",
+        "filter": "none",
+        "fxMode": "holo",
+        "fxPrompt": "raio laser rosa corta a tela",
+        "logoPos": "tr",
+        "logoSize": "18",
+        "logoFx": "orbital",
+        "logoBright": "145",
+        "logoColor": "#00f0ff",
+        "txtFont": "Barlow Condensed",
+        "txtColor": "#ffffff",
+        "txtSize": "34",
+        "txtAnim": "typewriter",
+        "txtBadge": "● TRANSMISSÃO TÁTICA"
+    },
+    {
+        "id": "starwars_azul",
+        "name": "3. 🛸 Holograma Star Wars Azul",
+        "skin": "cyber",
+        "fmt": "16:9",
+        "filter": "none",
+        "fxMode": "starwars",
+        "fxPrompt": "pulso radar azul",
+        "logoPos": "tr",
+        "logoSize": "16",
+        "logoFx": "holo_scan",
+        "logoBright": "140",
+        "logoColor": "#2fa8ff",
+        "txtFont": "Bebas Neue",
+        "txtColor": "#dff9ff",
+        "txtSize": "36",
+        "txtAnim": "glitch",
+        "txtBadge": "● SINAL INTERCEPTADO"
+    },
+    {
+        "id": "drone_sniper",
+        "name": "4. 🎯 Mira Drone / Recon Noturno",
+        "skin": "tactical",
+        "fmt": "16:9",
+        "filter": "grayscale(1) contrast(1.5) sepia(1) hue-rotate(75deg) saturate(3.2)",
+        "fxMode": "sniper_drone",
+        "fxPrompt": "pulso radar verde, relampago",
+        "logoPos": "tl",
+        "logoSize": "15",
+        "logoFx": "orbital",
+        "logoBright": "150",
+        "logoColor": "#19e06b",
+        "txtFont": "JetBrains Mono",
+        "txtColor": "#19e06b",
+        "txtSize": "26",
+        "txtAnim": "typewriter",
+        "txtBadge": "● RECON SATÉLITE • 24/7"
+    },
+    {
+        "id": "cyberpunk_portal",
+        "name": "5. 🌆 Portal Cyberpunk 2077",
+        "skin": "cyber",
+        "fmt": "9:16",
+        "filter": "contrast(1.25) hue-rotate(185deg) saturate(1.4)",
+        "fxMode": "cyber_portal",
+        "fxPrompt": "raio laser rosa corta a tela, chuva",
+        "logoPos": "tr",
+        "logoSize": "17",
+        "logoFx": "plasma_dual",
+        "logoBright": "155",
+        "logoColor": "#ff2a85",
+        "txtFont": "Oswald",
+        "txtColor": "#00f0ff",
+        "txtSize": "36",
+        "txtAnim": "slide",
+        "txtBadge": "⚡ NIGHT CITY • BRUTE_MAN"
+    },
+    {
+        "id": "vhs_pirata",
+        "name": "6. 📼 Sinal VHS / TV Pirata",
+        "skin": "",
+        "fmt": "1:1",
+        "filter": "contrast(1.3) saturate(1.2)",
+        "fxMode": "vhs_pirate",
+        "fxPrompt": "glitch rapido, relampago roxo",
+        "logoPos": "br",
+        "logoSize": "16",
+        "logoFx": "holo_scan",
+        "logoBright": "135",
+        "logoColor": "#ff9d3b",
+        "txtFont": "Bebas Neue",
+        "txtColor": "#ffffff",
+        "txtSize": "38",
+        "txtAnim": "glitch",
+        "txtBadge": "● SINAL PIRATA • REC"
+    },
+    {
+        "id": "shopee_oferta_ouro",
+        "name": "7. 🛍️ Shopee Oferta Relâmpago",
+        "skin": "luxury",
+        "fmt": "9:16",
+        "filter": "contrast(1.28) saturate(1.45) sepia(0.22)",
+        "fxMode": "smartbox",
+        "fxPrompt": "brasas laranja subindo, holofote ouro",
+        "logoPos": "tr",
+        "logoSize": "18",
+        "logoFx": "plasma_dual",
+        "logoBright": "150",
+        "logoColor": "#ff9d3b",
+        "txtFont": "Montserrat",
+        "txtColor": "#ffd88e",
+        "txtSize": "34",
+        "txtAnim": "pulse",
+        "txtBadge": "🔥 OFERTA RELÂMPAGO"
+    },
+    {
+        "id": "noir_espionagem",
+        "name": "8. 🕵️ Noir Espionagem (Cinema)",
+        "skin": "tactical",
+        "fmt": "16:9",
+        "filter": "contrast(1.42) saturate(0.45) brightness(0.95) hue-rotate(195deg)",
+        "fxMode": "tactical_hud",
+        "fxPrompt": "chuva, holofote azul",
+        "logoPos": "tl",
+        "logoSize": "15",
+        "logoFx": "corners",
+        "logoBright": "130",
+        "logoColor": "#00f0ff",
+        "txtFont": "Playfair Display",
+        "txtColor": "#e6f3ff",
+        "txtSize": "32",
+        "txtAnim": "slide",
+        "txtBadge": "● ARQUIVO CONFIDENCIAL"
+    },
+    {
+        "id": "matrix_hacker",
+        "name": "9. 🟢 Código Matrix / Terminal",
+        "skin": "matrix",
+        "fmt": "1:1",
+        "filter": "contrast(1.32) saturate(1.2)",
+        "fxMode": "matrix",
+        "fxPrompt": "pulso radar verde, glitch rapido",
+        "logoPos": "tr",
+        "logoSize": "16",
+        "logoFx": "orbital",
+        "logoBright": "150",
+        "logoColor": "#19e06b",
+        "txtFont": "JetBrains Mono",
+        "txtColor": "#19e06b",
+        "txtSize": "28",
+        "txtAnim": "typewriter",
+        "txtBadge": "● SYSTEM OVERRIDE"
+    },
+    {
+        "id": "blues_raiz_35mm",
+        "name": "10. 🎸 Blues Raiz & Som Pesado",
+        "skin": "luxury",
+        "fmt": "9:16",
+        "filter": "sepia(0.35) contrast(1.18)",
+        "fxMode": "shine",
+        "fxPrompt": "equalizador som laranja, poeira ouro",
+        "logoPos": "br",
+        "logoSize": "17",
+        "logoFx": "banner_hud",
+        "logoBright": "140",
+        "logoColor": "#e8c782",
+        "txtFont": "Oswald",
+        "txtColor": "#f5f2eb",
+        "txtSize": "36",
+        "txtAnim": "pulse",
+        "txtBadge": "🔊 SOM RAIZ • 35MM"
+    }
+];
+
+  function renderPresetDropdown() {
+    const sel = el('presetSel');
+    sel.innerHTML = '<option value="">-- Escolha um visual pronto --</option>' +
+      app.presets.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+    el('presetCount').textContent = app.presets.length;
+  }
+
+  function applyRemoteBanner(src, pos) {
+    if (!src) return;
+    const probe = new Image();
+    probe.onload = () => {
+      el('bannerImg').src = src;
+      el('bannerImg').style.display = 'block';
+      el('bannerImg').style.objectPosition = pos || '44% 25.8%';
+      el('topBanner').classList.add('has-banner');
+    };
+    probe.src = src;
+  }
+
+  function applyRemoteLogo(src) {
+    if (!src) return;
+    const probe = new Image();
+    probe.crossOrigin = 'anonymous';
+    probe.onload = () => {
+      el('topLogoImg').src = src;
+      el('bannerLogoWrap').style.display = 'block';
+      app.logo = probe;
+      window.upd();
+    };
+    probe.src = src;
+  }
+
+  async function initPresetsFromGithub() {
+    let loaded = null;
+    const paths = ['../studiodata/estudio_presets.json', './studiodata/estudio_presets.json'];
+    for (const p of paths) {
+      try {
+        const r = await fetch(p + '?v=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) {
+          const j = await r.json();
+          if (j) {
+            if (j.defaultBrand) app.defaultBrand = { ...app.defaultBrand, ...j.defaultBrand };
+            if (Array.isArray(j) && j.length) { loaded = j; break; }
+            if (Array.isArray(j.presets) && j.presets.length) { loaded = j.presets; break; }
+          }
+        }
+      } catch (e) {}
+    }
+    const localSaved = await DB.get('custom_presets_v1');
+    app.presets = (Array.isArray(localSaved) && localSaved.length) ? localSaved : (loaded || DEFAULT_PRESETS.slice());
+    renderPresetDropdown();
+  }
+
+  function syncDefaultBrandFromCurrent() {
+    const curSkin = document.body.getAttribute('data-skin') || '';
+    const curPos = el('bannerImg').style.objectPosition || app.defaultBrand.bannerPos || '44% 25.8%';
+    const curSel = el('presetSel') ? el('presetSel').value : '';
+    app.defaultBrand = {
+      ...app.defaultBrand,
+      skin: curSkin,
+      bannerPos: curPos,
+      defaultPresetId: curSel || app.defaultBrand.defaultPresetId || ''
+    };
+  }
+
+  window.applyPresetById = function(id) {
+    const p = app.presets.find(x => x.id === id);
+    if (!p) return;
+    if (p.skin !== undefined) window.setSkin(p.skin);
+    if (p.fmt) {
+      const btn = document.querySelector(`#fmtGroup button[data-f="${p.fmt}"]`);
+      if (btn) window.setFmt(p.fmt, btn, true);
+    }
+    if (p.bannerSrc) applyRemoteBanner(p.bannerSrc, p.bannerPos || app.defaultBrand.bannerPos || '44% 25.8%');
+    else if (p.bannerPos && el('bannerImg').style.display !== 'none') {
+      el('bannerImg').style.objectPosition = p.bannerPos;
+    }
+    ['filter','fxMode','fxPrompt','logoPos','logoSize','logoFx','logoBright','logoColor','txtFont','txtColor','txtSize','txtAnim','txtBadge']
+      .forEach(k => { if (p[k] !== undefined && el(k)) el(k).value = p[k]; });
+    window.saveSnap();
+    window.upd();
+    setMsg(`🎛️ Preset "${p.name}" aplicado!`);
+  };
+
+  window.saveNewPreset = function() {
+    const name = prompt('Nome do novo Preset (ex: Laser Rosa Cyber):');
+    if (!name || !name.trim()) return;
+    syncDefaultBrandFromCurrent();
+    const item = {
+      id: 'hb_' + Date.now().toString(36),
+      name: name.trim(),
+      skin: document.body.getAttribute('data-skin') || '',
+      fmt: app.fmt,
+      bannerSrc: '',
+      bannerPos: el('bannerImg').style.objectPosition || '',
+      filter: el('filter').value,
+      fxMode: el('fxMode').value,
+      fxPrompt: el('fxPrompt').value,
+      logoPos: el('logoPos').value,
+      logoSize: el('logoSize').value,
+      logoFx: el('logoFx').value,
+      logoBright: el('logoBright').value,
+      logoColor: el('logoColor').value,
+      txtFont: el('txtFont').value,
+      txtColor: el('txtColor').value,
+      txtSize: el('txtSize').value,
+      txtAnim: el('txtAnim').value,
+      txtBadge: el('txtBadge').value
+    };
+    app.presets.unshift(item);
+    DB.set('custom_presets_v1', app.presets);
+    renderPresetDropdown();
+    el('presetSel').value = item.id;
+    setMsg(`✅ Preset "${item.name}" salvo! Clique em "⬇ Baixar .json" para atualizar no GitHub.`);
+  };
+
+  window.downloadPresetsJson = function() {
+    syncDefaultBrandFromCurrent();
+    const payload = {
+      owner: 'BRUTE_MAN_MASTER',
+      version: '2.1',
+      updated: new Date().toISOString().slice(0, 10),
+      defaultBrand: app.defaultBrand,
+      presets: app.presets
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const u = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = u; a.download = 'estudio_presets.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 1500);
+    setMsg('⬇ estudio_presets.json baixado com banner, posição e presets! Suba em studiodata/.');
+  };
+
+  el('inPresetJson').onchange = async function(e) {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const txt = await f.text(); e.target.value = '';
+      const j = JSON.parse(txt);
+      const list = Array.isArray(j) ? j : (j && Array.isArray(j.presets) ? j.presets : null);
+      if (!list || !list.length) return setMsg('⚠️ Arquivo JSON inválido ou vazio.');
+      if (j.owner && j.owner !== 'BRUTE_MAN_MASTER') return setMsg('⚠️ Assinatura do JSON não reconhecida.');
+      if (j.defaultBrand) {
+        app.defaultBrand = { ...app.defaultBrand, ...j.defaultBrand };
+        if (app.defaultBrand.bannerSrc) applyRemoteBanner(app.defaultBrand.bannerSrc, app.defaultBrand.bannerPos);
+        if (app.defaultBrand.logoSrc) applyRemoteLogo(app.defaultBrand.logoSrc);
+        if (app.defaultBrand.skin !== undefined) window.setSkin(app.defaultBrand.skin);
+      }
+      app.presets = list;
+      renderPresetDropdown();
+      setMsg(`✅ ${list.length} presets e identidade visual carregados de ${f.name}!`);
+    } catch (err) {
+      setMsg('⚠️ Erro ao ler o arquivo JSON.');
+    }
+  };
+
+  window.saveKey = function(val) {
+    app.apiKey = (val || '').trim();
+    DB.set('gemini_key', app.apiKey);
+    setMsg(app.apiKey ? (app.isPrivate ? '🔑 Chave salva no seu PC!' : '🔑 Chave ativa nesta sessão (apaga ao fechar a aba).') : 'Chave removida.');
+  };
+
+  window.saveSnap = function() {
+    const snap = {
+      fmt: app.fmt, zoom: el('zoom').value, panX: el('panX').value, panY: el('panY').value,
+      logoPos: el('logoPos').value, logoSize: el('logoSize').value, logoFx: el('logoFx').value,
+      logoBright: el('logoBright').value, logoColor: el('logoColor').value, filter: el('filter').value,
+      fxMode: el('fxMode').value, fxPrompt: el('fxPrompt').value, txtMain: el('txtMain').value,
+      txtFont: el('txtFont').value, txtColor: el('txtColor').value, txtSize: el('txtSize').value,
+      txtX: el('txtX').value, txtY: el('txtY').value, txtAnim: el('txtAnim').value, txtBadge: el('txtBadge').value
+    };
+    app.hist.push(JSON.stringify(snap));
+    if (app.hist.length > 20) app.hist.shift();
+  };
+
+  window.undoState = function() {
+    if (app.hist.length < 2) return setMsg('Nada para desfazer.');
+    app.hist.pop();
+    const s = JSON.parse(app.hist[app.hist.length - 1]);
+    Object.keys(s).forEach(k => { if (k !== 'fmt' && el(k)) el(k).value = s[k]; });
+    const btn = document.querySelector(`#fmtGroup button[data-f="${s.fmt}"]`);
+    if (btn) window.setFmt(s.fmt, btn, true);
+    window.upd();
+    setMsg('↩ Alteração desfeita.');
+  };
+
+  window.resetStage = function() {
+    stopStageVideo();
+    app.img = null;
+    app.vidStart = 0; app.vidTail = 0; app.vidEnd = 0; app.vidDuration = 0;
+    el('zoom').value = 100; el('panX').value = 0; el('panY').value = 0; el('fxPrompt').value = '';
+    el('out').innerHTML = '';
+    el('recTm').textContent = '00:00';
+    syncTrimUI();
+    window.saveSnap();
+    window.upd();
+    setMsg('🔄 Palco limpo para nova criação.');
+  };
+
+  window.setSkin = function(name) {
+    if (name) document.body.setAttribute('data-skin', name);
+    else document.body.removeAttribute('data-skin');
+    DB.set('skin', name);
+    document.querySelectorAll('#skinBar button').forEach(b => b.classList.toggle('active', b.dataset.s === name));
+  };
+
+  window.clearAsset = function(type) {
+    DB.set(type, null);
+    if (type === 'banner') {
+      el('bannerImg').style.display = 'none';
+      el('topBanner').classList.remove('has-banner');
+      DB.set('banner_pos', null);
+    }
+    if (type === 'logo') { el('bannerLogoWrap').style.display = 'none'; app.logo = null; window.upd(); }
+  };
+
+  function readData(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file);
+    });
+  }
+
+  el('inBanner').onchange = async function(e) {
+    const f = e.target.files[0]; if (!f) return;
+    const data = await readData(f); e.target.value = '';
+    DB.set('banner', data);
+    el('bannerImg').src = data; el('bannerImg').style.display = 'block';
+    el('bannerImg').style.objectPosition = '50% 25%';
+    el('topBanner').classList.add('has-banner');
+    DB.set('banner_pos', '50% 25%');
+    setMsg('✅ Banner carregado! Arraste a imagem no topo para ajustar a posição.');
+  };
+
+  el('inLogo').onchange = async function(e) {
+    const f = e.target.files[0]; if (!f) return;
+    const data = await readData(f); e.target.value = '';
+    DB.set('logo', data);
+    el('topLogoImg').src = data; el('bannerLogoWrap').style.display = 'block';
+    const im = new Image(); im.onload = () => { app.logo = im; window.upd(); setMsg('✅ Logo sincronizado no Banner e no Vídeo!'); }; im.src = data;
+  };
+
+  document.addEventListener('paste', e => {
+    const items = (e.clipboardData || window.clipboardData)?.items || [];
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].type.indexOf('image') !== -1) {
+        const f = items[i].getAsFile();
+        if (f) { e.preventDefault(); loadMediaFile(f); return; }
+      }
+    }
+  });
+
+  window.pasteClip = async function() {
+    if (!navigator.clipboard || !navigator.clipboard.read) return setMsg('👉 Aperte Ctrl + V no teclado para colar o Print!');
+    try {
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        const t = item.types.find(x => x.startsWith('image/'));
+        if (t) { loadMediaFile(await item.getType(t)); return; }
+      }
+      setMsg('Nenhuma imagem copiada. Aperte Print Screen antes!');
+    } catch (e) { setMsg('👉 Aperte Ctrl + V no teclado para colar o Print Screen!'); }
+  };
+
+  el('inMedia').onchange = e => {
+    if (e.target.files && e.target.files[0]) { loadMediaFile(e.target.files[0]); e.target.value = ''; }
+  };
+
+  const stageBox = el('stageBox');
+  stageBox.ondragover = e => { e.preventDefault(); stageBox.style.outline = '2px dashed var(--g)'; };
+  stageBox.ondragleave = () => { stageBox.style.outline = 'none'; };
+  stageBox.ondrop = e => { e.preventDefault(); stageBox.style.outline = 'none'; if (e.dataTransfer.files[0]) loadMediaFile(e.dataTransfer.files[0]); };
+
+  app.vidStart = 0;
+  app.vidSourceUrl = '';
+  app.vidStream = null;
+
+  const MAX_CLIP_SEC = 45;
+  const MAX_GIF_SEC = 10;
+
+  const round1 = n => Math.max(0, Math.round((Number(n) || 0) * 10) / 10);
+  const clampNum = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const hasFiniteVideo = () => !!(app.vid && !app.vid.srcObject && isFinite(app.vid.duration) && app.vid.duration > 0.1);
+
+  function fmtSecHuman(sec) {
+    const s = Math.max(0, Number(sec) || 0);
+    if (s >= 60) {
+      const m = Math.floor(s / 60);
+      return `${pad2(m)}:${pad2(Math.floor(s % 60))}`;
+    }
+    return `00:${pad2(Math.floor(s))}`;
+  }
+
+  function getSelectedBitrate() {
+    const v = Number(el('recBitrate') ? el('recBitrate').value : 4500000);
+    return (v >= 500000 && v <= 12000000) ? v : 4500000;
+  }
+
+  function getActiveTrimWindow() {
+    if (hasFiniteVideo()) {
+      const total = round1(app.vid.duration);
+      const start = clampNum(round1(app.vidStart), 0, Math.max(0, total - 0.5));
+      let end = app.vidEnd > start ? clampNum(round1(app.vidEnd), Math.min(total, start + 0.5), total) : Math.min(total, round1(start + MAX_CLIP_SEC));
+      if (end - start > MAX_CLIP_SEC) end = round1(start + MAX_CLIP_SEC);
+      const tail = round1(Math.max(0, total - end));
+      const dur = round1(Math.max(0.5, end - start));
+      return { hasVideo: true, total, start, tail, end, dur };
+    }
+    const dur = clampNum(Number(el('vidDur') ? el('vidDur').value : 10) || 10, 1, MAX_CLIP_SEC);
+    return { hasVideo: false, total: 0, start: Math.max(0, Number(app.vidStart) || 0), tail: 0, end: dur, dur };
+  }
+
+  function syncTrimUI() {
+    const w = getActiveTrimWindow();
+    const dual = el('trimDualSection');
+    const simple = el('simpleDurWrap');
+    if (dual) dual.style.display = w.hasVideo ? 'flex' : 'none';
+    if (simple) simple.style.display = w.hasVideo ? 'none' : 'flex';
+
+    const durLabelInt = Math.max(1, Math.min(MAX_CLIP_SEC, Math.round(w.dur)));
+    if (el('vidDur')) {
+      el('vidDur').max = String(MAX_CLIP_SEC);
+      el('vidDur').value = String(durLabelInt);
+    }
+    if (el('vDur')) el('vDur').textContent = (w.hasVideo ? w.dur.toFixed(1).replace(/\.0$/, '') : String(durLabelInt)) + 's';
+    if (el('vBtnDur')) el('vBtnDur').textContent = w.hasVideo ? w.dur.toFixed(1).replace(/\.0$/, '') : String(durLabelInt);
+
+    if (w.hasVideo) {
+      app.vidDuration = w.total;
+      app.vidStart = w.start;
+      app.vidEnd = w.end;
+      app.vidTail = w.tail;
+
+      if (el('trimTotalLbl')) el('trimTotalLbl').textContent = w.total.toFixed(1) + 's';
+      if (el('trimFinalLbl')) el('trimFinalLbl').textContent = w.dur.toFixed(1) + 's';
+      if (el('vidStart')) { el('vidStart').max = String(w.total); el('vidStart').value = String(w.start); }
+      if (el('vidTail')) { el('vidTail').max = String(w.total); el('vidTail').value = String(w.tail); }
+      if (el('vidEnd')) { el('vidEnd').max = String(w.total); el('vidEnd').value = String(w.end); }
+
+      const rs = el('trimRangeStart'), re = el('trimRangeEnd'), fill = el('trimTrackFill');
+      if (rs) { rs.max = String(w.total); rs.value = String(w.start); }
+      if (re) { re.max = String(w.total); re.value = String(w.end); }
+      if (fill) {
+        const leftPct = (w.start / Math.max(0.1, w.total)) * 100;
+        const widthPct = ((w.end - w.start) / Math.max(0.1, w.total)) * 100;
+        fill.style.left = leftPct + '%';
+        fill.style.width = Math.max(1, widthPct) + '%';
+      }
+    }
+    syncAudioControlsUI();
+  }
+
+  function updateTrimPlayhead() {
+    const ph = el('trimPlayhead');
+    if (!ph || !hasFiniteVideo()) return;
+    const pct = clampNum(((app.vid.currentTime || 0) / Math.max(0.1, app.vid.duration)) * 100, 0, 100);
+    ph.style.left = pct + '%';
+  }
+
+  function seekVideoPreview(sec) {
+    if (!app.vid || app.vid.srcObject) return;
+    const target = clampNum(Number(sec) || 0, 0, Math.max(0, (app.vid.duration || 0) - 0.02));
+    try {
+      app.vid.currentTime = target;
+      const drawOnce = () => {
+        if (!app.playing && !app.recording) renderCanvas(ctx, cv.width, cv.height, 0);
+        updateTrimPlayhead();
+      };
+      app.vid.addEventListener('seeked', drawOnce, { once: true });
+      drawOnce();
+    } catch (e) {}
+  }
+
+  window.setQuickClipDur = function(sec) {
+    const v = clampNum(Number(sec) || 10, 1, MAX_CLIP_SEC);
+    if (hasFiniteVideo()) {
+      const total = round1(app.vid.duration);
+      app.vidEnd = round1(Math.min(total, app.vidStart + v));
+      app.vidTail = round1(Math.max(0, total - app.vidEnd));
+    } else if (el('vidDur')) {
+      el('vidDur').value = String(Math.round(v));
+    }
+    syncTrimUI();
+    setMsg(`⏱ Duração ajustada para ${Math.round(v)}s (máx ${MAX_CLIP_SEC}s).`);
+  };
+
+  window.setVideoTrimStart = function(sec) {
+    if (!hasFiniteVideo()) {
+      app.vidStart = Math.max(0, Number(sec) || 0);
+      if (el('vidStart')) el('vidStart').value = String(app.vidStart);
+      return;
+    }
+    const total = round1(app.vid.duration);
+    let s = clampNum(round1(sec), 0, Math.max(0, total - 0.5));
+    let e = app.vidEnd || Math.min(total, s + MAX_CLIP_SEC);
+    if (e - s < 0.5) e = Math.min(total, round1(s + Math.min(1, total - s)));
+    if (e - s > MAX_CLIP_SEC) e = round1(s + MAX_CLIP_SEC);
+    app.vidStart = s;
+    app.vidEnd = e;
+    app.vidTail = round1(Math.max(0, total - e));
+    syncTrimUI();
+    seekVideoPreview(s);
+  };
+
+  window.setVideoTrimTail = function(sec) {
+    if (!hasFiniteVideo()) return;
+    const total = round1(app.vid.duration);
+    let tail = clampNum(round1(sec), 0, Math.max(0, total - 0.5));
+    let e = round1(total - tail);
+    let s = clampNum(round1(app.vidStart), 0, Math.max(0, total - 0.5));
+    if (e - s < 0.5) s = Math.max(0, round1(e - 0.5));
+    if (e - s > MAX_CLIP_SEC) {
+      e = round1(s + MAX_CLIP_SEC);
+      tail = round1(Math.max(0, total - e));
+      setMsg(`⚠️ Limite máximo: ${MAX_CLIP_SEC}s. Ajuste o Início para reduzir o corte do fim.`);
+    }
+    app.vidStart = s;
+    app.vidEnd = e;
+    app.vidTail = tail;
+    syncTrimUI();
+    seekVideoPreview(e);
+  };
+
+  window.setVideoTrimEnd = function(sec, slideStart) {
+    if (!hasFiniteVideo()) return;
+    const total = round1(app.vid.duration);
+    let e = clampNum(round1(sec), Math.min(total, 0.5), total);
+    let s = clampNum(round1(app.vidStart), 0, Math.max(0, total - 0.5));
+    if (e - s < 0.5) s = Math.max(0, round1(e - 0.5));
+    if (e - s > MAX_CLIP_SEC) {
+      if (slideStart) {
+        s = Math.max(0, round1(e - MAX_CLIP_SEC));
+        setMsg(`ℹ️ Janela máxima de ${MAX_CLIP_SEC}s (Início deslizado para ${s.toFixed(1)}s).`);
+      } else {
+        e = round1(s + MAX_CLIP_SEC);
+        setMsg(`⚠️ Limite máximo: ${MAX_CLIP_SEC}s.`);
+      }
+    }
+    app.vidStart = s;
+    app.vidEnd = e;
+    app.vidTail = round1(Math.max(0, total - e));
+    syncTrimUI();
+    seekVideoPreview(e);
+  };
+
+  window.onTrimRangeInput = function(which, val) {
+    if (which === 'start') window.setVideoTrimStart(val);
+    else window.setVideoTrimEnd(val, true);
+  };
+
+  window.markTrimStartFromCurrent = function() {
+    if (!hasFiniteVideo()) return;
+    window.setVideoTrimStart(app.vid.currentTime);
+    setMsg(`⇤ Início marcado em ${app.vidStart.toFixed(1)}s.`);
+  };
+
+  window.markTrimEndFromCurrent = function() {
+    if (!hasFiniteVideo()) return;
+    window.setVideoTrimEnd(app.vid.currentTime, false);
+    setMsg(`⇥ Fim marcado em ${app.vidEnd.toFixed(1)}s (Final: ${(app.vidEnd - app.vidStart).toFixed(1)}s).`);
+  };
+
+  window.resetTrimWindow = function() {
+    if (!hasFiniteVideo()) return;
+    const total = round1(app.vid.duration);
+    app.vidStart = 0;
+    app.vidEnd = round1(Math.min(total, MAX_CLIP_SEC));
+    app.vidTail = round1(Math.max(0, total - app.vidEnd));
+    syncTrimUI();
+    seekVideoPreview(0);
+    setMsg(`↺ Corte resetado: 0.0s → ${app.vidEnd.toFixed(1)}s.`);
+  };
+
+  window.previewTrimmedClip = function() {
+    if (!app.vid) return setMsg('⚠️ Carregue um vídeo primeiro.');
+    const ctxAudio = getStageAudioCtx(false);
+    if (ctxAudio && ctxAudio.state === 'suspended') ctxAudio.resume().catch(() => {});
+    const w = getActiveTrimWindow();
+    if (!app.vid.srcObject) {
+      try { app.vid.currentTime = w.start; } catch (e) {}
+    }
+    applyStageAudioStateToElement(app.vid);
+    if (!app.playing) window.togglePlay();
+    app.vid.play().catch(() => {});
+    setMsg(w.hasVideo ? `🔁 Testando trecho: ${w.start.toFixed(1)}s → ${w.end.toFixed(1)}s (${w.dur.toFixed(1)}s).` : '🔁 Reproduzindo vídeo com som.');
+  };
+
+  // ===== WEB AUDIO API MIXER (SOM ORIGINAL + TRILHA + VOZ IA) =====
+  function getStageAudioCtx(createIfMissing = true) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!app.audioCtx && createIfMissing) {
+      try { app.audioCtx = new AC(); } catch (e) { return null; }
+    }
+    return app.audioCtx;
+  }
+
+  function applyStageAudioStateToElement(v) {
+    if (!v) return;
+    if (v.srcObject) {
+      v.muted = true;
+      return;
+    }
+    if (v._hbGainNode) {
+      v.muted = false;
+      v.volume = 1;
+      v._hbGainNode.gain.value = app.vidMuted ? 0 : app.vidVol;
+    } else {
+      v.muted = !!app.vidMuted;
+      v.volume = clampNum(app.vidVol, 0, 1);
+    }
+  }
+
+  function ensureVideoGainNode(v, audioCtx) {
+    if (!v || v.srcObject || v._noCors || !audioCtx) return null;
+    if (!v._hbMediaSrc) {
+      try {
+        v._hbMediaSrc = audioCtx.createMediaElementSource(v);
+        v._hbGainNode = audioCtx.createGain();
+        v._hbGainNode.gain.value = app.vidMuted ? 0 : app.vidVol;
+        v._hbMediaSrc.connect(v._hbGainNode);
+        v._hbGainNode.connect(audioCtx.destination);
+      } catch (e) {
+        return null;
+      }
+    }
+    v.muted = false;
+    v.volume = 1;
+    v._hbGainNode.gain.value = app.vidMuted ? 0 : app.vidVol;
+    return v._hbGainNode;
+  }
+
+  function syncAudioControlsUI() {
+    const muteBtn = el('btnVidMute');
+    const volIn = el('vidVol');
+    const volLbl = el('vidVolLbl');
+    const st = el('vidAudioStatus');
+    const pct = Math.round(clampNum(app.vidVol, 0, 1) * 100);
+    if (muteBtn) {
+      muteBtn.textContent = app.vidMuted ? '🔇 Mudo' : '🔊 Som';
+      muteBtn.style.borderColor = app.vidMuted ? '#f87171' : 'var(--g)';
+      muteBtn.style.color = app.vidMuted ? '#fca5a5' : 'var(--g)';
+    }
+    if (volIn) volIn.value = String(pct);
+    if (volLbl) volLbl.textContent = pct + '%';
+    if (st) {
+      if (!app.vid) {
+        st.textContent = app.ttsAudioUrl ? 'Voz IA pronta' : 'Sem vídeo';
+      } else if (app.vid.srcObject) {
+        const hasAT = app.vidStream && app.vidStream.getAudioTracks().length > 0;
+        st.textContent = hasAT ? 'Aba+Som OK (sem eco)' : 'Aba sem áudio';
+      } else if (app.vid._noCors) {
+        st.textContent = 'Sem CORS (prévia OK / export mudo)';
+      } else {
+        st.textContent = app.vidMuted ? 'Silenciado' : 'Som original OK';
+      }
+    }
+  }
+
+  window.toggleStageVideoMute = function() {
+    app.vidMuted = !app.vidMuted;
+    const ctxAudio = getStageAudioCtx(false);
+    if (ctxAudio && ctxAudio.state === 'suspended' && !app.vidMuted) {
+      ctxAudio.resume().catch(() => {});
+    }
+    applyStageAudioStateToElement(app.vid);
+    syncAudioControlsUI();
+  };
+
+  window.setStageVideoVolume = function(pct) {
+    const v = clampNum((Number(pct) || 0) / 100, 0, 1);
+    app.vidVol = v;
+    if (v > 0 && app.vidMuted) app.vidMuted = false;
+    applyStageAudioStateToElement(app.vid);
+    syncAudioControlsUI();
+  };
+
+  window.setBgAudioVolume = function(pct) {
+    app.bgVol = clampNum((Number(pct) || 0) / 100, 0, 1);
+    if (app.bgAudioEl) app.bgAudioEl.volume = app.bgVol;
+  };
+
+  function buildMixedAudioForRecord() {
+    const mixMode = el('audioMixMode') ? el('audioMixMode').value : 'auto';
+    const result = {
+      tracks: [],
+      noCorsWarning: false,
+      startAll: () => {},
+      cleanup: () => {}
+    };
+    if (mixMode === 'mute') return result;
+
+    const audioCtx = getStageAudioCtx(true);
+    if (!audioCtx) return result;
+    const dest = audioCtx.createMediaStreamDestination();
+    const toPlay = [];
+    const toStop = [];
+    const disconnectors = [];
+    let connected = 0;
+
+    if (mixMode === 'auto' || mixMode === 'mix_all') {
+      if (app.vid && app.vidStream && app.vidStream.getAudioTracks().length > 0) {
+        try {
+          const ms = new MediaStream(app.vidStream.getAudioTracks());
+          const sNode = audioCtx.createMediaStreamSource(ms);
+          const gNode = audioCtx.createGain();
+          gNode.gain.value = app.vidMuted ? 0 : app.vidVol;
+          sNode.connect(gNode);
+          gNode.connect(dest);
+          disconnectors.push(() => { try { sNode.disconnect(); gNode.disconnect(); } catch (e) {} });
+          connected++;
+        } catch (e) {}
+      } else if (app.vid && !app.vid.srcObject) {
+        if (app.vid._noCors) {
+          result.noCorsWarning = true;
+        } else {
+          const vg = ensureVideoGainNode(app.vid, audioCtx);
+          if (vg) {
+            vg.connect(dest);
+            disconnectors.push(() => { try { vg.disconnect(dest); } catch (e) {} });
+            connected++;
+          }
+        }
+      }
+    }
+
+    if ((mixMode === 'auto' || mixMode === 'mix_all') && app.ttsAudioUrl) {
+      try {
+        const ttsEl = new Audio(app.ttsAudioUrl);
+        ttsEl.crossOrigin = 'anonymous';
+        const ttsVolEl = el('ttsVol');
+        const tv = ttsVolEl ? clampNum((Number(ttsVolEl.value) || 0) / 100, 0, 1) : 1;
+        const tSrc = audioCtx.createMediaElementSource(ttsEl);
+        const tGain = audioCtx.createGain();
+        tGain.gain.value = tv;
+        tSrc.connect(tGain);
+        tGain.connect(dest);
+        tGain.connect(audioCtx.destination);
+        toPlay.push({ el: ttsEl, startSec: 0 });
+        toStop.push(ttsEl);
+        disconnectors.push(() => { try { tSrc.disconnect(); tGain.disconnect(); } catch (e) {} });
+        connected++;
+      } catch (e) {}
+    }
+
+    if ((mixMode === 'track' || mixMode === 'mix_all') && app.bgAudioUrl) {
+      try {
+        const bgEl = new Audio(app.bgAudioUrl);
+        bgEl.crossOrigin = 'anonymous';
+        const bgStart = Math.max(0, Number(el('bgAudioStart') ? el('bgAudioStart').value : 0) || 0);
+        const bVolEl = el('bgAudioVol');
+        const bv = bVolEl ? clampNum((Number(bVolEl.value) || 0) / 100, 0, 1) : app.bgVol;
+        const bSrc = audioCtx.createMediaElementSource(bgEl);
+        const bGain = audioCtx.createGain();
+        bGain.gain.value = bv;
+        bSrc.connect(bGain);
+        bGain.connect(dest);
+        bGain.connect(audioCtx.destination);
+        toPlay.push({ el: bgEl, startSec: bgStart });
+        toStop.push(bgEl);
+        disconnectors.push(() => { try { bSrc.disconnect(); bGain.disconnect(); } catch (e) {} });
+        connected++;
+      } catch (e) {}
+    }
+
+    if (connected > 0) {
+      result.tracks = dest.stream.getAudioTracks();
+    }
+    result.audioCtx = audioCtx;
+    result.startAll = async () => {
+      if (audioCtx.state === 'suspended') {
+        try { await audioCtx.resume(); } catch (e) {}
+      }
+      for (const item of toPlay) {
+        try {
+          if (item.startSec > 0) item.el.currentTime = item.startSec;
+          await item.el.play().catch(() => {});
+        } catch (e) {}
+      }
+    };
+    result.cleanup = () => {
+      toStop.forEach(a => { try { a.pause(); } catch (e) {} });
+      disconnectors.forEach(fn => fn());
+    };
+    return result;
+  }
+
+  function seekVideoElementAsync(v, targetSec, timeoutMs = 800) {
+    return new Promise(resolve => {
+      if (!v || v.srcObject || !isFinite(v.duration)) return resolve();
+      const clamped = clampNum(targetSec, 0, Math.max(0, v.duration - 0.05));
+      if (Math.abs((v.currentTime || 0) - clamped) < 0.06) return resolve();
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        v.removeEventListener('seeked', finish);
+        resolve();
+      };
+      const tm = setTimeout(finish, timeoutMs);
+      v.addEventListener('seeked', () => { clearTimeout(tm); finish(); }, { once: true });
+      try { v.currentTime = clamped; } catch (e) { clearTimeout(tm); finish(); }
+    });
+  }
+
+  function stopStageVideo() {
+    if (app.captureStopTimer) {
+      clearTimeout(app.captureStopTimer);
+      app.captureStopTimer = null;
+    }
+    if (app.vidStream) {
+      try { app.vidStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+      app.vidStream = null;
+    }
+    if (app.vid) {
+      try {
+        if (app.vid._hbMediaSrc) app.vid._hbMediaSrc.disconnect();
+        if (app.vid._hbGainNode) app.vid._hbGainNode.disconnect();
+      } catch (e) {}
+      try {
+        app.vid.pause();
+        app.vid.srcObject = null;
+        app.vid.removeAttribute('src');
+        app.vid.load();
+      } catch (e) {}
+      app.vid = null;
+    }
+    app.vidDuration = 0;
+    syncTrimUI();
+  }
+
+  function initTrimWindowForLoadedVideo(v) {
+    if (!v || v.srcObject || !isFinite(v.duration) || v.duration <= 0.1) {
+      app.vidDuration = 0;
+      syncTrimUI();
+      return;
+    }
+    const total = round1(v.duration);
+    app.vidDuration = total;
+    const s = clampNum(round1(app.vidStart), 0, Math.max(0, total - 0.5));
+    let e = (app.vidEnd > s && app.vidEnd <= total) ? round1(app.vidEnd) : round1(Math.min(total, s + MAX_CLIP_SEC));
+    if (e - s > MAX_CLIP_SEC) e = round1(s + MAX_CLIP_SEC);
+    if (e - s < 0.5) e = total;
+    app.vidStart = s;
+    app.vidEnd = e;
+    app.vidTail = round1(Math.max(0, total - e));
+    syncTrimUI();
+  }
+
+  function bindStageVideoElement(v, labelMsg, isNoCors) {
+    v._noCors = !!isNoCors;
+    v.playsInline = true;
+    if (!isNoCors) v.crossOrigin = 'anonymous';
+    applyStageAudioStateToElement(v);
+
+    v.addEventListener('loadedmetadata', () => {
+      if (app.vid === v && !v.srcObject && isFinite(v.duration) && v.duration > 0.1) {
+        initTrimWindowForLoadedVideo(v);
+      }
+    });
+
+    v.addEventListener('timeupdate', () => {
+      if (app.vid !== v) return;
+      updateTrimPlayhead();
+      if (app.recording) return;
+      const w = getActiveTrimWindow();
+      const end = w.hasVideo ? w.end : (w.start + w.dur);
+      if (v.currentTime >= end || (v.duration && isFinite(v.duration) && v.currentTime >= v.duration - 0.06)) {
+        try { v.currentTime = w.start; } catch (e) {}
+        if (app.playing && v.paused) v.play().catch(() => {});
+      }
+    });
+
+    v.onloadeddata = () => {
+      stopStageVideo();
+      app.vid = v;
+      app.img = null;
+      initTrimWindowForLoadedVideo(v);
+      applyStageAudioStateToElement(v);
+
+      if (!v.srcObject && app.vidStart > 0 && isFinite(v.duration) && app.vidStart < v.duration) {
+        try { v.currentTime = app.vidStart; } catch (e) {}
+      }
+
+      const playPromise = v.play();
+      if (playPromise && playPromise.catch) {
+        playPromise.catch(() => {
+          if (!v.srcObject) {
+            v.muted = true;
+            app.vidMuted = true;
+            syncAudioControlsUI();
+            setMsg('🔇 Autoplay com som bloqueado pelo navegador — clique em "🔊 Som" abaixo do palco.');
+          }
+          v.play().catch(() => {});
+        });
+      }
+
+      el('zoom').value = 100; el('panX').value = 0; el('panY').value = 0;
+      if (!app.playing) window.togglePlay();
+      const w = getActiveTrimWindow();
+      setMsg(labelMsg || `🎬 Vídeo carregado (${w.hasVideo ? 'Total: ' + w.total.toFixed(1) + 's · Janela: ' + w.dur.toFixed(1) + 's' : 'máx ' + MAX_CLIP_SEC + 's'})!${isNoCors ? ' (Link sem CORS: áudio na prévia OK, bloqueado na gravação)' : ' Áudio liberado.'}`);
+    };
+  }
+
+  function loadImageWithCorsFallback(imgUrl, onSuccess, onFail) {
+    const im1 = new Image();
+    im1.crossOrigin = 'anonymous';
+    im1.onload = () => onSuccess(im1, true);
+    im1.onerror = () => {
+      const im2 = new Image();
+      im2.referrerPolicy = 'no-referrer';
+      im2.onload = () => onSuccess(im2, false);
+      im2.onerror = () => { if (onFail) onFail(); };
+      im2.src = imgUrl;
+    };
+    im1.src = imgUrl;
+  }
+
+  function loadVideoWithCorsFallback(vidUrl, opts, onSuccess, onFail) {
+    const v1 = document.createElement('video');
+    bindStageVideoElement(v1, opts.labelMsg, false);
+    v1.onerror = () => {
+      const v2 = document.createElement('video');
+      bindStageVideoElement(v2, opts.labelMsg, true);
+      v2.onerror = () => { if (onFail) onFail(); };
+      v2.src = vidUrl;
+      if (onSuccess) {
+        v2.addEventListener('loadeddata', () => onSuccess(v2), { once: true });
+      }
+    };
+    v1.src = vidUrl;
+  }
+
+  window.loadMediaUrlIntoStage = async function(rawUrl, opts = {}) {
+    const u0 = String(rawUrl || '').trim();
+    if (!u0) return false;
+    setMsg('⏳ Carregando mídia na bancada...');
+
+    const ytIdStage = extractYoutubeId(u0);
+    if (ytIdStage) {
+      const maxThumb = `https://i.ytimg.com/vi/${ytIdStage}/maxresdefault.jpg`;
+      const hqThumb = `https://i.ytimg.com/vi/${ytIdStage}/hqdefault.jpg`;
+      loadImageWithCorsFallback(maxThumb, (im) => {
+        if (im.naturalWidth <= 120) {
+          loadImageWithCorsFallback(hqThumb, (im2) => {
+            stopStageVideo(); app.img = im2; window.upd();
+            setMsg('🎬 Capa HD do YouTube carregada no palco! Para vídeo em movimento (até 45s), abra na TV e clique em 📺 Puxar TV.');
+          });
+        } else {
+          stopStageVideo(); app.img = im; window.upd();
+          setMsg('🎬 Capa HD do YouTube carregada no palco! Para vídeo em movimento (até 45s), abra na TV e clique em 📺 Puxar TV.');
+        }
+      }, () => {
+        loadImageWithCorsFallback(hqThumb, (im2) => {
+          stopStageVideo(); app.img = im2; window.upd();
+          setMsg('🎬 Capa do YouTube carregada no palco! Use 📺 Puxar TV para capturar até 45s em movimento.');
+        });
+      });
+      return true;
+    }
+
+    const gid = extractDriveId(u0);
+    if (gid) {
+      const driveDirectDl = `https://drive.usercontent.google.com/download?id=${gid}&export=download&confirm=t`;
+      const driveThumbHd = `https://drive.google.com/thumbnail?id=${gid}&sz=w1000`;
+      const isExplicitImg = /\/images\/d\//i.test(u0) || opts.kind === 'image';
+
+      if (isExplicitImg) {
+        loadImageWithCorsFallback(driveThumbHd, (im) => {
+          stopStageVideo();
+          app.img = im;
+          el('zoom').value = 100; el('panX').value = 0; el('panY').value = 0;
+          window.upd();
+          setMsg(opts.labelMsg || '✅ Imagem do Google Drive carregada na bancada!');
+        }, () => setMsg('⚠️ Não foi possível carregar a imagem deste link do Drive.'));
+        return true;
+      }
+
+      // Tenta primeiro como vídeo direto do Drive; se o arquivo do Drive for uma imagem (ou não reproduzir), cai automaticamente na capa HD do Drive!
+      app.vidSourceUrl = u0;
+      if (opts.startSec !== undefined) window.setVideoTrimStart(opts.startSec);
+      loadVideoWithCorsFallback(driveDirectDl, opts, null, () => {
+        loadImageWithCorsFallback(driveThumbHd, (im) => {
+          stopStageVideo();
+          app.img = im;
+          el('zoom').value = 100; el('panX').value = 0; el('panY').value = 0;
+          window.upd();
+          setMsg('✅ Mídia do Google Drive carregada na bancada!');
+        }, () => setMsg('⚠️ Verifique se o arquivo no Google Drive está compartilhado como "Qualquer pessoa com o link".'));
+      });
+      return true;
+    }
+
+    const forceVid = opts.kind === 'video'
+      || /\.(mp4|webm|mov|ogg|m4v)(\?|#|$)/i.test(u0)
+      || u0.startsWith('blob:');
+
+    if (forceVid) {
+      app.vidSourceUrl = u0;
+      if (opts.startSec !== undefined) window.setVideoTrimStart(opts.startSec);
+      loadVideoWithCorsFallback(u0, opts, null, () => {
+        setMsg('⚠️ Não foi possível reproduzir este vídeo direto. Tente baixar ou usar 📺 Puxar TV.');
+      });
+      return true;
+    }
+
+    loadImageWithCorsFallback(u0, (im) => {
+      stopStageVideo();
+      app.img = im;
+      el('zoom').value = 100; el('panX').value = 0; el('panY').value = 0;
+      window.upd();
+      setMsg(opts.labelMsg || '✅ Imagem carregada na bancada!');
+    }, () => {
+      app.vidSourceUrl = u0;
+      loadVideoWithCorsFallback(u0, opts, null, () => {
+        setMsg('⚠️ Não foi possível abrir este link direto no palco.');
+      });
+    });
+    return true;
+  };
+
+  window.loadStageUrlFromInput = function() {
+    const inp = el('stageMediaUrlIn');
+    const url = (inp ? inp.value : '').trim();
+    if (!url) return setMsg('⚠️ Cole o link do vídeo ou imagem primeiro.');
+    window.loadMediaUrlIntoStage(url);
+  };
+
+  window.pullVideoFromMainTv = async function() {
+    const dur = Math.min(MAX_CLIP_SEC, Math.max(1, Number(el('vidDur') ? el('vidDur').value : 4) || 4));
+    // 1. Modo Nativo: procura <video> ativo na janela da TV (opener, parent ou mesma página)
+    const docs = [document];
+    try { if (window.opener && window.opener.document) docs.push(window.opener.document); } catch (e) {}
+    try { if (window.parent && window.parent !== window && window.parent.document) docs.push(window.parent.document); } catch (e) {}
+    for (const d of docs) {
+      const vids = Array.from(d.querySelectorAll('video')).filter(v => v !== app.vid && (v.currentSrc || v.src) && v.videoWidth > 0);
+      if (vids.length > 0) {
+        const tvVid = vids[0];
+        const sec = Math.floor(tvVid.currentTime || 0);
+        window.setVideoTrimStart(sec);
+        await window.loadMediaUrlIntoStage(tvVid.currentSrc || tvVid.src, {
+          kind: 'video',
+          startSec: sec,
+          labelMsg: `📺 Vídeo clonado da TV Principal a partir de ${sec}s (recorte ${dur}s)!`
+        });
+        return;
+      }
+    }
+    // 2. Modo Contingência (YouTube / Iframe / Outra aba): captura até 10s via getDisplayMedia
+    if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+      try {
+        setMsg(`📺 Selecione a aba da BRUTE_MAN TV (recorte automático de ${dur}s)...`);
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 30 },
+          audio: true,
+          preferCurrentTab: true
+        });
+        const v = document.createElement('video');
+        bindStageVideoElement(v, `📺 Captura ao vivo da TV na bancada (${dur}s máx)!`);
+        v.srcObject = stream;
+        v.onloadeddata = () => {
+          stopStageVideo();
+          app.vidStream = stream;
+          app.vid = v;
+          app.img = null;
+          v.play().catch(() => {});
+          if (!app.playing) window.togglePlay();
+          setMsg(`📺 Captura da TV ativa (${dur}s)! Clique em 🎬 Vídeo ou 📺 TV.`);
+        };
+        app.captureStopTimer = setTimeout(() => {
+          try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        }, dur * 1000 + 800);
+      } catch (err) {
+        setMsg('Captura da TV cancelada.');
+      }
+    } else {
+      setMsg('⚠️ Nenhum vídeo nativo aberto na TV e navegador sem captura de aba.');
+    }
+  };
+
+  window.castStageToTv = async function() {
+    const dur = Math.min(MAX_CLIP_SEC, Math.max(1, Number(el('vidDur') ? el('vidDur').value : 4) || 4));
+    const title = (el('txtMain').value || 'TRANSMISSÃO HB STUDIO').trim();
+    const desc = (el('aiImgPrompt').value || el('fxPrompt').value || el('txtBadge').value || '').trim();
+    const btn = el('btnStageCastTv');
+    if (btn) btn.disabled = true;
+
+    try {
+      let castUrl = '';
+      let capaUrl = '';
+      try {
+        const pngBlob = await canvasToBlobAsync('image/webp', 0.85);
+        if (pngBlob) capaUrl = URL.createObjectURL(pngBlob);
+      } catch (e) {}
+
+      if (app.vid || app.playing) {
+        setMsg(`🎬 Renderizando clipe de ${dur}s para transmitir na TV Principal...`);
+        const vidRes = await recordQuickBlob(dur);
+        if (vidRes && vidRes.blob) {
+          castUrl = URL.createObjectURL(vidRes.blob);
+        }
+      }
+
+      if (!castUrl && app.vidSourceUrl) {
+        castUrl = app.vidSourceUrl;
+      }
+
+      if (!castUrl) {
+        const imgBlob = await canvasToBlobAsync('image/png');
+        if (imgBlob) castUrl = URL.createObjectURL(imgBlob);
+      }
+
+      if (!castUrl) {
+        setMsg('⚠️ Carregue um vídeo ou imagem no palco antes de transmitir na TV.');
+        return;
+      }
+
+      const payload = {
+        type: 'HB_PORTAL_CAST',
+        url: castUrl,
+        title,
+        desc,
+        capa: capaUrl,
+        loop: true,
+        duracaoMax: dur,
+        minimizeStudio: true
+      };
+
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          const bc = new BroadcastChannel('hb_brute_cast');
+          bc.postMessage(payload);
+          bc.close();
+        }
+      } catch (e) {}
+      try {
+        localStorage.setItem('hb_last_portal_cast', JSON.stringify({ ...payload, _ts: Date.now() }));
+      } catch (e) {}
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(payload, '*');
+      }
+      if (window.opener) {
+        window.opener.postMessage(payload, '*');
+      }
+      setMsg(`📺 Transmitindo "${title}" (${dur}s) direto no Telão da BRUTE_MAN TV!`);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  async function loadMediaFile(file) {
+    setMsg('Carregando mídia...');
+    if ((file.type && file.type.startsWith('video/')) || /\.(mp4|webm|mov|mkv|avi|m4v|ogg)$/i.test(file.name || '')) {
+      app.vidSourceUrl = URL.createObjectURL(file);
+      app.vidStart = 0; app.vidTail = 0; app.vidEnd = 0;
+      const v = document.createElement('video');
+      bindStageVideoElement(v, '✅ Vídeo local carregado na bancada (limite 45s, com áudio)! Ajuste corte, FX ou clique em 📺 TV.');
+      v.src = app.vidSourceUrl;
+      return;
+    }
+    const dataUrl = await readData(file);
+    const im = new Image();
+    im.onload = () => {
+      stopStageVideo();
+      app.img = im;
+      el('zoom').value = 100; el('panX').value = 0; el('panY').value = 0;
+      window.upd();
+      setMsg('✅ Print/Imagem carregada! Ajuste o corte ou arraste o texto.');
+    };
+    im.src = dataUrl;
+  }
+
+  window.setFmt = function(fmt, btn, skipSnap) {
+    app.fmt = fmt;
+    document.querySelectorAll('#fmtGroup button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const [w, h] = GD[fmt]; cv.width = w; cv.height = h;
+    ctx.imageSmoothingQuality = 'high';
+    if (!skipSnap) window.saveSnap();
+    window.upd();
+  };
+
+  function syncBannerLogo() {
+    const col = el('logoColor').value || '#00f0ff';
+    const bright = (el('logoBright').value || 135) + '%';
+    const style = el('logoFx').value;
+    document.documentElement.style.setProperty('--logo-c', col);
+    document.documentElement.style.setProperty('--logo-b', bright);
+
+    const wrap = el('bannerLogoWrap');
+    wrap.classList.remove('fx-corners', 'fx-glow', 'fx-none', 'has-laser', 'fx-orbital', 'fx-plasma', 'fx-holoscan');
+    if (style === 'banner_hud') wrap.classList.add('has-laser');
+    else if (style === 'corners') wrap.classList.add('fx-corners');
+    else if (style === 'orbital') wrap.classList.add('fx-orbital');
+    else if (style === 'plasma_dual') wrap.classList.add('fx-plasma', 'has-laser');
+    else if (style === 'holo_scan') wrap.classList.add('fx-holoscan', 'has-laser');
+    else if (style === 'glow') wrap.classList.add('fx-glow');
+    else if (style === 'none') wrap.classList.add('fx-none');
+  }
+
+  window.upd = function() {
+    el('vZ').textContent = el('zoom').value + '%';
+    el('vX').textContent = el('panX').value;
+    el('vY').textContent = el('panY').value;
+    el('vLS').textContent = el('logoSize').value + '%';
+    el('vLB').textContent = el('logoBright').value + '%';
+    el('vTS').textContent = el('txtSize').value;
+    el('vTX').textContent = el('txtX').value + '%';
+    el('vTY').textContent = el('txtY').value + '%';
+    syncBannerLogo();
+    if (!app.playing && !app.recording) renderCanvas(ctx, cv.width, cv.height, 0);
+  };
+
+  function getMedia() { return app.vid || app.img; }
+
+  function drawCover(x, media, dx, dy, dw, dh, zoom = 1, ox = 0, oy = 0) {
+    const mw = media.videoWidth || media.width, mh = media.videoHeight || media.height;
+    if (!mw || !mh) return;
+    const arI = mw / mh, arC = dw / dh;
+    let w = dw, h = dh;
+    if (arI > arC) w = dh * arI; else h = dw / arI;
+    x.save(); x.translate(dx + dw / 2 + ox, dy + dh / 2 + oy); x.scale(zoom, zoom);
+    x.drawImage(media, -w / 2, -h / 2, w, h); x.restore();
+  }
+
+  function parseNaturalColor(p) {
+    if (/rosa|pink|magenta/.test(p)) return { hex: '#ff2a85', rgb: '255,42,133' };
+    if (/roxo|violeta|lilas|lilás/.test(p)) return { hex: '#a855f7', rgb: '168,85,247' };
+    if (/verde|matrix|esmeralda/.test(p)) return { hex: '#19e06b', rgb: '25,224,107' };
+    if (/vermelh|rubi/.test(p)) return { hex: '#ff3b30', rgb: '255,59,48' };
+    if (/laranja|ouro|dourad|amarel|fogo/.test(p)) return { hex: '#ff9d3b', rgb: '255,157,59' };
+    if (/branc/.test(p)) return { hex: '#ffffff', rgb: '255,255,255' };
+    return { hex: '#00f0ff', rgb: '0,240,255' };
+  }
+
+  function hexToRgbStr(hex) {
+    const h = String(hex || '').replace('#', '');
+    if (h.length !== 6) return '0,240,255';
+    return `${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)}`;
+  }
+
+  function drawPromptFx(x, W, H, t) {
+    const rec = app.aiFxRecipe;
+    const p = (rec && rec.fx ? rec.fx + ' ' + el('fxPrompt').value : el('fxPrompt').value).toLowerCase();
+    if (!p.trim() && !rec) return;
+    const c = (rec && rec.cor) ? { hex: rec.cor, rgb: hexToRgbStr(rec.cor) } : parseNaturalColor(p);
+    const c2 = (rec && rec.cor2) ? { hex: rec.cor2, rgb: hexToRgbStr(rec.cor2) } : { hex: '#ffffff', rgb: '255,255,255' };
+    const spd = (rec && rec.velocidade) ? +rec.velocidade : (/rapid|rápid|veloz|frenet/.test(p) ? 1.85 : (/lent|suav/.test(p) ? 0.5 : 1.0));
+    const dens = (rec && rec.intensidade) ? +rec.intensidade : 1.0;
+
+    if (/laser|raio|feixe|luz|corta/.test(p)) {
+      const horiz = /corta|horizontal|lado/.test(p);
+      const vert = /vertical|cima|baixo/.test(p);
+      const count = /duplo|cruz|show|muito|varios|vários/.test(p) ? 4 : Math.max(2, Math.round(2 * dens));
+      x.save();
+      x.globalCompositeOperation = 'screen';
+      for (let i = 0; i < count; i++) {
+        const prog = ((t * spd * (0.65 + i * 0.16) + i * (1 / count)) % 1.3) - 0.15;
+        let x1 = 0, y1 = prog * H, x2 = W, y2 = (1 - prog) * H;
+        if (horiz) {
+          y1 = ((prog + i * 0.22) % 1) * H;
+          y2 = y1 + Math.sin(t * 3 + i) * (H * 0.06);
+        } else if (vert) {
+          x1 = ((prog + i * 0.25) % 1) * W;
+          y1 = 0; x2 = x1; y2 = H;
+        }
+        const colUse = (i % 2 === 1 && rec && rec.cor2) ? c2.hex : c.hex;
+        x.shadowColor = colUse;
+        x.shadowBlur = 10;
+        x.strokeStyle = colUse;
+        x.lineWidth = Math.max(2.5, W * 0.009);
+        x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke();
+
+        x.shadowBlur = 0;
+        x.strokeStyle = '#ffffff';
+        x.lineWidth = Math.max(1, W * 0.0028);
+        x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke();
+      }
+      x.restore();
+    }
+
+    if (/brasa|faisca|faísca|fogo|particula|estrela|poeira/.test(p)) {
+      const nPart = Math.min(42, Math.round(24 * dens));
+      x.save();
+      x.globalCompositeOperation = 'screen';
+      for (let i = 0; i < nPart; i++) {
+        const seed = i * 37.3;
+        const px = ((Math.sin(seed) * 0.5 + 0.5) * W + Math.sin(t * 2 + i) * 14 + W) % W;
+        const py = H - ((t * spd * (55 + (i % 5) * 18) + i * 41) % H);
+        const r = 1.5 + (i % 3);
+        x.fillStyle = i % 2 ? c.hex : c2.hex;
+        x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill();
+      }
+      x.restore();
+    }
+
+    if (/radar|sonar|onda|pulso|choque/.test(p)) {
+      x.save();
+      const maxR = Math.hypot(W, H) * 0.55;
+      for (let i = 0; i < 2; i++) {
+        const pr = ((t * spd * 0.45 + i * 0.5) % 1);
+        x.strokeStyle = `rgba(${c.rgb}, ${(1 - pr) * 0.55})`;
+        x.lineWidth = 2.2;
+        x.beginPath(); x.arc(W / 2, H / 2, pr * maxR, 0, Math.PI * 2); x.stroke();
+      }
+      x.restore();
+    }
+
+    if (/glitch|sinal|interfer/.test(p)) {
+      if (Math.sin(t * 38 * spd) > 0.58) {
+        x.save();
+        x.globalCompositeOperation = 'screen';
+        const gy = ((t * 310) % H);
+        x.fillStyle = `rgba(${c.rgb}, 0.3)`;
+        x.fillRect(0, gy, W, 6);
+        x.fillStyle = `rgba(${c2.rgb}, 0.24)`;
+        x.fillRect(0, (gy + 24) % H, W, 3);
+        x.restore();
+      }
+    }
+
+    if (/chuva|tempestade|gota/.test(p)) {
+      x.save();
+      x.strokeStyle = `rgba(${c.rgb}, 0.42)`;
+      x.lineWidth = 1.2;
+      const drops = Math.min(45, Math.round(28 * dens));
+      for (let i = 0; i < drops; i++) {
+        const rx = ((i * 53 + t * 90 * spd) % (W + 40)) - 20;
+        const ry = ((i * 97 + t * 420 * spd) % (H + 40)) - 20;
+        x.beginPath(); x.moveTo(rx, ry); x.lineTo(rx - 5, ry + 16); x.stroke();
+      }
+      x.restore();
+    }
+
+    if (/relampago|relâmpago|trovao|trovão|eletrico|elétrico/.test(p)) {
+      const flash = Math.sin(t * 19 * spd) * Math.cos(t * 7.3);
+      if (flash > 0.84) {
+        x.save();
+        x.fillStyle = `rgba(${c.rgb}, 0.16)`;
+        x.fillRect(0, 0, W, H);
+        x.strokeStyle = '#ffffff';
+        x.shadowColor = c.hex;
+        x.shadowBlur = 12;
+        x.lineWidth = 2;
+        let bx = W * (0.25 + (Math.sin(Math.floor(t * 8)) * 0.5 + 0.5) * 0.5), by = 0;
+        x.beginPath(); x.moveTo(bx, by);
+        for (let s = 0; s < 5; s++) {
+          bx += Math.sin(t * 50 + s * 9) * 26;
+          by += H * 0.14;
+          x.lineTo(bx, by);
+        }
+        x.stroke();
+        x.restore();
+      }
+    }
+
+    if (/equalizador|som|musica|música|grave|audio|áudio/.test(p)) {
+      x.save();
+      const bars = 22, bw = (W * 0.72) / bars, startX = W * 0.14;
+      for (let i = 0; i < bars; i++) {
+        const bh = (0.2 + 0.8 * Math.abs(Math.sin(t * 6 * spd + i * 0.55))) * (H * 0.08);
+        x.fillStyle = i % 2 ? c.hex : c2.hex;
+        x.globalAlpha = 0.75;
+        x.fillRect(startX + i * bw, H - Math.round(W * 0.075) - bh, bw * 0.65, bh);
+      }
+      x.restore();
+    }
+
+    if (/holofote|foco|vinheta/.test(p)) {
+      x.save();
+      const vg = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.2, W / 2, H / 2, Math.max(W, H) * 0.7);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, 'rgba(0,0,0,0.62)');
+      x.fillStyle = vg;
+      x.fillRect(0, 0, W, H);
+      x.restore();
+    }
+  }
+
+  function drawStyledLogo(x, W, H, t, fx) {
+    const lPos = el('logoPos').value;
+    if (!app.logo || lPos === 'off') return;
+
+    const lw = Math.round(W * (+el('logoSize').value / 100));
+    const lh = Math.round(lw * (app.logo.height / app.logo.width));
+    const pad = Math.round(W * 0.04);
+    let lx = W - lw - pad, ly = pad + (fx === 'tactical_hud' || fx === 'sniper_drone' ? Math.round(W * 0.045) : 0);
+    if (lPos === 'tl') { lx = pad; ly = pad + Math.round(W * 0.07); }
+    if (lPos === 'br') { lx = W - lw - pad; ly = H - lh - pad - Math.round(W * 0.05); }
+    if (lPos === 'bl') { lx = pad; ly = H - lh - pad - Math.round(W * 0.05); }
+
+    const style = el('logoFx').value;
+    const bright = +el('logoBright').value || 100;
+    const col = el('logoColor').value || '#00f0ff';
+    const pulse = 0.6 + 0.4 * Math.sin(t * 2.4);
+
+    x.save();
+
+    if (style === 'banner_hud' || style === 'plasma_dual') {
+      x.fillStyle = 'rgba(3, 9, 15, 0.82)';
+      x.shadowColor = col;
+      x.shadowBlur = Math.round(6 + 7 * pulse);
+      x.strokeStyle = col;
+      x.lineWidth = style === 'plasma_dual' ? 2 : 1.4;
+      x.beginPath();
+      if (x.roundRect) x.roundRect(lx - 4, ly - 4, lw + 8, lh + 8, 6);
+      else x.rect(lx - 4, ly - 4, lw + 8, lh + 8);
+      x.fill();
+      x.stroke();
+      x.shadowBlur = 0;
+
+      if (style === 'plasma_dual') {
+        x.strokeStyle = '#ff9d3b';
+        x.lineWidth = 1;
+        x.setLineDash([8, 6]);
+        x.lineDashOffset = -t * 36;
+        x.strokeRect(lx - 7, ly - 7, lw + 14, lh + 14);
+        x.setLineDash([]);
+      } else {
+        x.fillStyle = '#ff9d3b';
+        x.fillRect(lx - 4, ly - 2, 2.5, lh + 4);
+      }
+    }
+
+    x.filter = `brightness(${bright}%) contrast(${bright > 105 ? 112 : 100}%)`;
+    x.globalAlpha = 0.96;
+    x.drawImage(app.logo, lx, ly, lw, lh);
+    x.filter = 'none';
+
+    if (style === 'banner_hud' || style === 'plasma_dual' || style === 'holo_scan') {
+      if (style === 'holo_scan') {
+        x.fillStyle = 'rgba(0, 240, 255, 0.16)';
+        for (let sy = ly; sy < ly + lh; sy += 4) x.fillRect(lx, sy, lw, 1.5);
+      }
+      x.save();
+      x.beginPath();
+      x.rect(lx, ly, lw, lh);
+      x.clip();
+      const sweep = ((t * 0.65) % 1.8) - 0.4;
+      const sx = lx + sweep * lw;
+      const lg = x.createLinearGradient(sx - 12, ly, sx + 12, ly + lh);
+      lg.addColorStop(0, 'rgba(255,255,255,0)');
+      lg.addColorStop(0.5, 'rgba(255,255,255,0.38)');
+      lg.addColorStop(1, 'rgba(255,255,255,0)');
+      x.globalCompositeOperation = 'screen';
+      x.fillStyle = lg;
+      x.fillRect(lx, ly, lw, lh);
+      x.restore();
+    } else if (style === 'corners') {
+      const cL = Math.max(6, Math.round(Math.min(lw, lh) * 0.22));
+      x.strokeStyle = col;
+      x.lineWidth = 1.6;
+      x.shadowColor = col;
+      x.shadowBlur = 6;
+      x.beginPath();
+      x.moveTo(lx - 3, ly - 3 + cL); x.lineTo(lx - 3, ly - 3); x.lineTo(lx - 3 + cL, ly - 3);
+      x.moveTo(lx + lw + 3 - cL, ly - 3); x.lineTo(lx + lw + 3, ly - 3); x.lineTo(lx + lw + 3, ly - 3 + cL);
+      x.moveTo(lx - 3, ly + lh + 3 - cL); x.lineTo(lx - 3, ly + lh + 3); x.lineTo(lx - 3 + cL, ly + lh + 3);
+      x.moveTo(lx + lw + 3 - cL, ly + lh + 3); x.lineTo(lx + lw + 3, ly + lh + 3); x.lineTo(lx + lw + 3, ly + lh + 3 - cL);
+      x.stroke();
+    } else if (style === 'orbital') {
+      const cx = lx + lw / 2, cy = ly + lh / 2, r = Math.hypot(lw, lh) * 0.56;
+      x.translate(cx, cy);
+      x.rotate(t * 1.1);
+      x.strokeStyle = col;
+      x.lineWidth = 1.6;
+      x.setLineDash([6, 5]);
+      x.beginPath(); x.arc(0, 0, r, 0, Math.PI * 2); x.stroke();
+      x.setLineDash([]);
+      x.fillStyle = '#ff9d3b';
+      x.beginPath(); x.arc(r, 0, 3, 0, Math.PI * 2); x.arc(-r, 0, 3, 0, Math.PI * 2); x.fill();
+    } else if (style === 'glow') {
+      x.strokeStyle = col;
+      x.globalAlpha = 0.45 * pulse;
+      x.lineWidth = 1.2;
+      x.strokeRect(lx - 2, ly - 2, lw + 4, lh + 4);
+    }
+
+    x.restore();
+  }
+
+  function renderCanvas(x, W, H, t) {
+    const fx = el('fxMode').value;
+    const zBase = +el('zoom').value / 100;
+    const isAnim = app.playing || app.recording;
+    const zAnim = isAnim ? (1 + 0.08 * Math.sin(t * 1.6)) : 1;
+    const offX = (+el('panX').value / 100) * (W * 0.5);
+    const offY = (+el('panY').value / 100) * (H * 0.5);
+    const media = getMedia();
+
+    x.save();
+    x.fillStyle = '#03080e'; x.fillRect(0, 0, W, H);
+
+    if (fx === 'tactical_hud') {
+      x.strokeStyle = 'rgba(0,240,255,0.12)';
+      for (let i = 0; i < W; i += 24) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); }
+      for (let j = 0; j < H; j += 24) { x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); }
+      drawPromptFx(x, W, H, t);
+      drawJarvisVisor(x, W, H, t, zBase * zAnim, offX, offY);
+      x.font = `700 ${Math.round(W * 0.024)}px "JetBrains Mono", monospace`;
+      x.fillStyle = '#00f0ff'; x.textAlign = 'right';
+      x.fillText('[HUD·OK // 24/7]', W - Math.round(W * 0.04), Math.round(W * 0.055));
+    } else if (fx === 'holo') {
+      drawPromptFx(x, W, H, t);
+      drawJarvisVisor(x, W, H, t, zBase * zAnim, offX, offY);
+    } else if (fx === 'starwars') {
+      drawPromptFx(x, W, H, t);
+      drawStarWarsHolo(x, W, H, t, zBase * zAnim, offX, offY);
+    } else {
+      x.filter = el('filter').value;
+      if (media) drawCover(x, media, 0, 0, W, H, zBase * zAnim, offX, offY);
+      else {
+        x.strokeStyle = 'rgba(0,240,255,0.16)';
+        for (let i = 0; i < W; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); }
+        for (let j = 0; j < H; j += 28) { x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); }
+      }
+      x.filter = 'none';
+      drawPromptFx(x, W, H, t);
+
+      const g = x.createLinearGradient(0, H * 0.45, 0, H);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(2,5,9,0.85)');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+      if (fx === 'matrix') {
+        const F = Math.round(W / 24), cols = Math.ceil(W / F); x.font = F + 'px monospace';
+        for (let i = 0; i < cols; i++) {
+          const r = Math.sin(i * 91.7) * 0.5 + 0.5, y0 = (t * (0.25 + r * 0.5) * H + r * H * 3) % (H + 8 * F);
+          for (let j = 0; j < 8; j++) {
+            const y = y0 - j * F; if (y < 0 || y > H) continue;
+            x.globalAlpha = (1 - j / 8) * 0.55; x.fillStyle = j ? '#19e06b' : '#ffffff';
+            x.fillText('01ｱｲｳｴｵｶ'[(i * 7 + j + Math.floor(t * 6)) % 8], i * F, y);
+          }
+        }
+        x.globalAlpha = 1;
+      }
+
+      if (fx === 'shine') {
+        const sx = ((t * 0.5) % 1.6 - 0.3) * W;
+        const sg = x.createLinearGradient(sx, 0, sx + W * 0.3, H * 0.3);
+        sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,0.24)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+        x.fillStyle = sg; x.fillRect(0, 0, W, H);
+      }
+
+      if (fx === 'smartbox' || fx === 'matrix') {
+        const m = Math.round(W * 0.032), L = Math.round(W * 0.065), col = fx === 'matrix' ? '#19e06b' : '#00f0ff';
+        x.strokeStyle = col; x.lineWidth = Math.max(2, W * 0.005);
+        x.beginPath();
+        x.moveTo(m, m + L); x.lineTo(m, m); x.lineTo(m + L, m);
+        x.moveTo(W - m - L, m); x.lineTo(W - m, m); x.lineTo(W - m, m + L);
+        x.moveTo(m, H - m - L); x.lineTo(m, H - m); x.lineTo(m + L, H - m);
+        x.moveTo(W - m - L, H - m); x.lineTo(W - m, H - m); x.lineTo(W - m, H - m - L);
+        x.stroke();
+      } else if (fx === 'sniper_drone') {
+        const cx = W / 2, cy = H / 2, r = Math.min(W, H) * 0.22;
+        x.strokeStyle = 'rgba(25, 224, 107, 0.65)';
+        x.lineWidth = 1.4;
+        x.beginPath();
+        x.arc(cx, cy, r, 0, Math.PI * 2);
+        x.moveTo(cx - r * 1.4, cy); x.lineTo(cx - r * 0.4, cy);
+        x.moveTo(cx + r * 0.4, cy); x.lineTo(cx + r * 1.4, cy);
+        x.moveTo(cx, cy - r * 1.4); x.lineTo(cx, cy - r * 0.4);
+        x.moveTo(cx, cy + r * 0.4); x.lineTo(cx, cy + r * 1.4);
+        x.stroke();
+        // Réguas laterais de altitude
+        for (let k = -4; k <= 4; k++) {
+          const yy = cy + k * (H * 0.07);
+          x.fillStyle = k === 0 ? '#ff3b30' : 'rgba(25,224,107,0.6)';
+          x.fillRect(W * 0.05, yy, k % 2 === 0 ? 14 : 7, 1.5);
+          x.fillRect(W * 0.95 - (k % 2 === 0 ? 14 : 7), yy, k % 2 === 0 ? 14 : 7, 1.5);
+        }
+        x.font = `700 ${Math.round(W * 0.022)}px "JetBrains Mono", monospace`;
+        x.fillStyle = '#19e06b'; x.textAlign = 'right';
+        x.fillText(`ALT ${(120 + Math.sin(t)*4).toFixed(1)}m · LOCK`, W - Math.round(W * 0.04), Math.round(W * 0.055));
+      } else if (fx === 'vhs_pirate') {
+        x.fillStyle = 'rgba(255, 255, 255, 0.05)';
+        for (let y = 0; y < H; y += 4) x.fillRect(0, y, W, 1.5);
+        const barY = (t * 95) % H;
+        x.fillStyle = 'rgba(255, 255, 255, 0.12)';
+        x.fillRect(0, barY, W, 14);
+        x.strokeStyle = 'rgba(255, 59, 48, 0.45)';
+        x.lineWidth = 2;
+        x.strokeRect(4, 4, W - 8, H - 8);
+        x.font = `700 ${Math.round(W * 0.024)}px "JetBrains Mono", monospace`;
+        x.fillStyle = '#ff4d3b'; x.textAlign = 'right';
+        x.fillText(Math.sin(t * 5) > 0 ? '● REC VHS' : '  REC VHS', W - Math.round(W * 0.045), Math.round(W * 0.058));
+      } else if (fx === 'cyber_portal') {
+        const m = Math.round(W * 0.03), cut = Math.round(W * 0.06);
+        x.strokeStyle = '#ff2a85'; x.shadowColor = '#ff2a85'; x.shadowBlur = 8; x.lineWidth = 2.2;
+        x.beginPath();
+        x.moveTo(m + cut, m); x.lineTo(W - m - cut, m); x.lineTo(W - m, m + cut);
+        x.lineTo(W - m, H - m - cut); x.lineTo(W - m - cut, H - m); x.lineTo(m + cut, H - m);
+        x.lineTo(m, H - m - cut); x.lineTo(m, m + cut); x.closePath();
+        x.stroke();
+        x.shadowBlur = 0;
+        x.strokeStyle = '#00f0ff'; x.lineWidth = 1;
+        x.strokeRect(m + 6, m + 6, W - (m + 6) * 2, H - (m + 6) * 2);
+      }
+    }
+
+    const badge = el('txtBadge').value.trim();
+    if (badge) {
+      const m = Math.round(W * 0.04), fz = Math.round(W * 0.028);
+      x.font = `700 ${fz}px "JetBrains Mono", monospace`;
+      const bw = x.measureText(badge).width + fz * 1.3;
+      x.fillStyle = 'rgba(4, 10, 18, 0.85)'; x.strokeStyle = 'rgba(255, 157, 59, 0.7)'; x.lineWidth = 1.5;
+      x.beginPath(); if (x.roundRect) x.roundRect(m, m, bw, fz * 1.75, 6); else x.rect(m, m, bw, fz * 1.75);
+      x.fill(); x.stroke(); x.fillStyle = '#ff9d3b'; x.textAlign = 'left'; x.textBaseline = 'middle';
+      x.fillText(badge, m + fz * 0.65, m + fz * 0.9);
+    }
+
+    drawStyledLogo(x, W, H, t, fx);
+
+    let txt = el('txtMain').value.trim();
+    if (txt) {
+      const anim = el('txtAnim') ? el('txtAnim').value : 'none';
+      const font = el('txtFont').value;
+      let size = Math.round(+el('txtSize').value * (W / GD[app.fmt][0]));
+      let px = (+el('txtX').value / 100) * W, py = (+el('txtY').value / 100) * H;
+
+      x.save();
+      if (isAnim && anim === 'typewriter') {
+        const prog = Math.min(1, (t % 4.5) / 1.8);
+        const chars = Math.max(1, Math.floor(txt.length * prog));
+        txt = txt.slice(0, chars) + (prog < 1 && Math.sin(t * 16) > 0 ? '_' : '');
+      } else if (isAnim && anim === 'pulse') {
+        const sc = 1 + 0.045 * Math.sin(t * 4.2);
+        x.translate(px, py); x.scale(sc, sc); x.translate(-px, -py);
+        x.shadowColor = el('txtColor').value;
+        x.shadowBlur = 10 + 8 * Math.sin(t * 4.2);
+      } else if (isAnim && anim === 'slide') {
+        const p = Math.min(1, (t % 4.5) / 0.75);
+        const ease = 1 - Math.pow(1 - p, 3);
+        py += (1 - ease) * (H * 0.08);
+        x.globalAlpha = ease;
+      } else if (isAnim && anim === 'glitch') {
+        if (Math.sin(t * 14) > 0.78) {
+          px += Math.sin(t * 95) * 5;
+          x.shadowColor = '#ff2a85';
+          x.shadowBlur = 8;
+        }
+      }
+
+      x.font = `800 ${size}px "${font}", Impact, sans-serif`;
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = el('txtColor').value;
+      x.lineWidth = Math.max(2, size * 0.09); x.strokeStyle = 'rgba(0,0,0,0.88)';
+      const words = txt.split(' '), lines = []; let cur = '';
+      for (const w of words) {
+        const test = cur ? cur + ' ' + w : w;
+        if (x.measureText(test).width > W * 0.86 && cur) { lines.push(cur); cur = w; } else cur = test;
+      }
+      if (cur) lines.push(cur);
+      const lh = size * 1.12, sy = py - ((lines.length - 1) * lh) / 2;
+      lines.forEach((ln, i) => { x.strokeText(ln, px, sy + i * lh); x.fillText(ln, px, sy + i * lh); });
+      x.restore();
+    }
+
+    const url = el('shareUrl').value.trim();
+    if (url) {
+      const clean = '🔗 ' + url.replace(/^https?:\/\//, '');
+      let fz = Math.round(W * 0.025);
+      x.font = `700 ${fz}px "JetBrains Mono", monospace`;
+      while (x.measureText(clean).width > W * 0.92 && fz > 9) {
+        fz--;
+        x.font = `700 ${fz}px "JetBrains Mono", monospace`;
+      }
+      x.textAlign = 'center'; x.fillStyle = '#ff9d3b';
+      x.fillText(clean, W / 2, H - Math.round(W * 0.04));
+    }
+    x.restore();
+  }
+
+  function traceVisor(x, px, py, vw, vh, fy) {
+    const cx = px + vw / 2, curve = vh * 0.08;
+    x.beginPath();
+    x.moveTo(px + 14, py + fy); x.quadraticCurveTo(cx, py + fy + curve, px + vw - 14, py + fy);
+    x.lineTo(px + vw, py + fy + 14); x.lineTo(px + vw, py + vh + fy - 14); x.lineTo(px + vw - 14, py + vh + fy);
+    x.quadraticCurveTo(cx, py + vh + fy - curve, px + 14, py + vh + fy);
+    x.lineTo(px, py + vh + fy - 14); x.lineTo(px, py + fy + 14); x.closePath();
+  }
+
+  function drawJarvisVisor(x, W, H, t, zoom, ox, oy) {
+    const media = getMedia(), fy = Math.sin(t * 2.5) * (H * 0.012);
+    const px = W * 0.06, py = H * 0.16, vw = W - px * 2, vh = H * 0.62, cx = W / 2, cy = py + vh / 2 + fy, curve = vh * 0.08;
+    traceVisor(x, px, py, vw, vh, fy); x.fillStyle = 'rgba(4, 24, 48, 0.85)'; x.fill();
+    x.save(); traceVisor(x, px + 5, py + 5, vw - 10, vh - 10, fy); x.clip();
+    if (media) {
+      x.filter = el('filter').value; drawCover(x, media, px, py + fy, vw, vh, zoom, ox, oy); x.filter = 'none';
+      x.globalCompositeOperation = 'screen'; x.fillStyle = 'rgba(0, 175, 255, 0.24)'; x.fillRect(px, py + fy, vw, vh);
+      x.globalCompositeOperation = 'source-over';
+    }
+    x.fillStyle = 'rgba(0, 240, 255, 0.12)';
+    const off = (t * 26) % 6;
+    for (let y = py + fy + off; y < py + vh + fy; y += 6) x.fillRect(px, y, vw, 2);
+    x.restore();
+    const rad = Math.min(vw, vh) * 0.32;
+    x.save(); x.translate(cx, cy); x.strokeStyle = 'rgba(0, 235, 255, 0.45)'; x.lineWidth = 2;
+    x.beginPath(); x.arc(0, 0, rad, 0, Math.PI * 2); x.stroke();
+    x.rotate(t * 0.6); x.setLineDash([4, 8]); x.lineWidth = 4;
+    x.beginPath(); x.arc(0, 0, rad * 0.82, 0, Math.PI * 2); x.stroke(); x.restore();
+    x.strokeStyle = '#00eaff'; x.lineWidth = 2.5;
+    traceVisor(x, px, py, vw, vh, fy); x.stroke();
+    const by = py + vh + fy - curve * 0.45;
+    x.fillStyle = '#00f0ff'; x.beginPath(); x.arc(cx, by, 9, 0, Math.PI * 2); x.fill();
+    x.fillRect(cx - vw * 0.15, by + 5, vw * 0.3, 4);
+  }
+
+  function drawStarWarsHolo(x, W, H, t, zoom, ox, oy) {
+    const media = getMedia(), fy = Math.sin(t * 2.6) * (H * 0.012), flicker = 0.82 + 0.18 * Math.sin(t * 28) * Math.cos(t * 11);
+    const px = W * 0.06, py = H * 0.15, vw = W - px * 2, vh = H * 0.64, cx = W / 2, cy = py + vh / 2 + fy, curve = vh * 0.08;
+    const baseY = py + vh + fy - curve * 0.45;
+    traceVisor(x, px, py, vw, vh, fy); x.fillStyle = 'rgba(2, 14, 28, 0.92)'; x.fill();
+    x.save(); traceVisor(x, px + 5, py + 5, vw - 10, vh - 10, fy); x.clip();
+    const cone = x.createLinearGradient(cx, baseY, cx, py + fy);
+    cone.addColorStop(0, `rgba(0, 240, 255, ${0.44 * flicker})`);
+    cone.addColorStop(0.6, `rgba(0, 150, 255, ${0.16 * flicker})`);
+    cone.addColorStop(1, 'rgba(0, 100, 255, 0.02)');
+    x.fillStyle = cone; x.beginPath(); x.moveTo(cx - vw * 0.08, baseY); x.lineTo(cx + vw * 0.08, baseY);
+    x.lineTo(px + vw, py + fy); x.lineTo(px, py + fy); x.closePath(); x.fill();
+    if (media) {
+      const glitchX = (Math.sin(t * 47) > 0.92) ? (Math.sin(t * 130) * 6) : 0;
+      x.save(); x.globalAlpha = 0.8 * flicker;
+      x.filter = 'grayscale(100%) contrast(1.45) brightness(1.15)';
+      x.globalCompositeOperation = 'screen';
+      drawCover(x, media, px, py + fy, vw, vh, zoom, ox + glitchX, oy);
+      x.globalAlpha = 0.32 * flicker;
+      drawCover(x, media, px + 3, py + fy, vw, vh, zoom, ox - glitchX, oy);
+      x.filter = 'none'; x.globalCompositeOperation = 'multiply'; x.fillStyle = '#38d6ff'; x.fillRect(px, py + fy, vw, vh);
+      x.globalCompositeOperation = 'screen'; x.fillStyle = 'rgba(0, 195, 255, 0.35)'; x.fillRect(px, py + fy, vw, vh);
+      x.restore();
+    }
+    x.fillStyle = 'rgba(0, 10, 22, 0.38)';
+    const scanOff = (t * 22) % 4;
+    for (let y = py + fy + scanOff; y < py + vh + fy; y += 4) x.fillRect(px, y, vw, 1.5);
+    const waveY = (py + vh + fy) - ((t * 0.45) % 1) * vh;
+    const wg = x.createLinearGradient(0, waveY - 18, 0, waveY + 18);
+    wg.addColorStop(0, 'rgba(0, 240, 255, 0)'); wg.addColorStop(0.5, 'rgba(160, 250, 255, 0.38)'); wg.addColorStop(1, 'rgba(0, 240, 255, 0)');
+    x.fillStyle = wg; x.fillRect(px, waveY - 18, vw, 36); x.restore();
+    const rad = Math.min(vw, vh) * 0.34;
+    x.save(); x.translate(cx, cy); x.strokeStyle = 'rgba(0, 235, 255, 0.32)'; x.lineWidth = 1.5;
+    x.beginPath(); x.arc(0, 0, rad, 0, Math.PI * 2); x.stroke();
+    x.rotate(t * 0.55); x.setLineDash([3, 9]); x.lineWidth = 3.5;
+    x.beginPath(); x.arc(0, 0, rad * 0.85, 0, Math.PI * 2); x.stroke(); x.restore();
+    x.strokeStyle = '#00eaff'; x.lineWidth = 2.5;
+    traceVisor(x, px, py, vw, vh, fy); x.stroke();
+    x.fillStyle = '#b8fbff'; x.beginPath(); x.arc(cx, baseY, 8, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#00eaff'; x.fillRect(cx - vw * 0.16, baseY + 5, vw * 0.32, 4);
+  }
+
+  window.setMobTab = function(tab, btn) {
+    document.querySelectorAll('#mobTabs button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const c1 = el('colMidia'), c3 = el('colShare');
+    if (!c1 || !c3) return;
+    if (tab === 'all') { c1.classList.remove('mob-hide'); c3.classList.remove('mob-hide'); }
+    else if (tab === 'midia') { c1.classList.remove('mob-hide'); c3.classList.add('mob-hide'); }
+    else if (tab === 'share') { c1.classList.add('mob-hide'); c3.classList.remove('mob-hide'); }
+  };
+
+  function moveTextToPoint(clientX, clientY) {
+    const r = cv.getBoundingClientRect();
+    el('txtX').value = Math.min(90, Math.max(10, Math.round(((clientX - r.left) / r.width) * 100)));
+    el('txtY').value = Math.min(92, Math.max(10, Math.round(((clientY - r.top) / r.height) * 100)));
+    window.upd();
+  }
+
+  let drag = false;
+  cv.onmousedown = () => drag = true;
+  window.onmouseup = () => { if (drag) { drag = false; window.saveSnap(); } };
+  cv.onmousemove = e => { if (drag) moveTextToPoint(e.clientX, e.clientY); };
+
+  cv.addEventListener('touchstart', e => {
+    if (e.touches && e.touches[0]) { drag = true; moveTextToPoint(e.touches[0].clientX, e.touches[0].clientY); }
+  }, { passive: true });
+  cv.addEventListener('touchmove', e => {
+    if (!drag || !e.touches || !e.touches[0]) return;
+    e.preventDefault();
+    moveTextToPoint(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+  cv.addEventListener('touchend', () => { if (drag) { drag = false; window.saveSnap(); } });
+
+  window.togglePlay = function() {
+    if (app.recording) return;
+    app.playing = !app.playing;
+    el('btnPlay').textContent = app.playing ? '⏸ Pausar' : '▶ Animar';
+
+    if (app.playing) {
+      // 1. Retoma o AudioContext se estiver suspenso
+      const ctxAudio = (typeof getStageAudioCtx === 'function') ? getStageAudioCtx(false) : null;
+      if (ctxAudio && ctxAudio.state === 'suspended') ctxAudio.resume().catch(() => {});
+
+      // 2. Retoma o vídeo junto com a animação do canvas
+      if (app.vid) {
+        const w = getActiveTrimWindow();
+        if (!app.vid.srcObject && w.hasVideo && (app.vid.currentTime < w.start || app.vid.currentTime >= w.end - 0.05)) {
+          try { app.vid.currentTime = w.start; } catch (e) {}
+        }
+        applyStageAudioStateToElement(app.vid);
+        app.vid.play().catch(() => {});
+      }
+
+      // 3. Sincroniza a trilha de fundo (se existir na versão 3.0)
+      if (app.bgAudioEl && el('audioMixMode') && (el('audioMixMode').value === 'track' || el('audioMixMode').value === 'mix_all')) {
+        const bgStart = Math.max(0, Number(el('bgAudioStart') ? el('bgAudioStart').value : 0) || 0);
+        const offset = (app.vid && !app.vid.srcObject) ? Math.max(0, app.vid.currentTime - (app.vidStart || 0)) : 0;
+        try { app.bgAudioEl.currentTime = bgStart + offset; } catch (e) {}
+        app.bgAudioEl.play().catch(() => {});
+        if (el('btnBgAudioPlay')) el('btnBgAudioPlay').textContent = '⏸';
+      }
+
+      app.t0 = performance.now();
+      let lastDraw = 0;
+      (function loop(now) {
+        if (!app.playing) return;
+        if (!document.hidden && (now - lastDraw >= 32)) {
+          lastDraw = now;
+          renderCanvas(ctx, cv.width, cv.height, (now - app.t0) / 1000);
+        }
+        app.raf = requestAnimationFrame(loop);
+      })(app.t0);
+    } else {
+      // Pausa o loop do canvas + vídeo + trilha + voz IA juntos
+      cancelAnimationFrame(app.raf);
+      if (app.vid && !app.vid.srcObject) {
+        try { app.vid.pause(); } catch (e) {}
+      }
+      if (app.bgAudioEl) {
+        try { app.bgAudioEl.pause(); } catch (e) {}
+        if (el('btnBgAudioPlay')) el('btnBgAudioPlay').textContent = '▶';
+      }
+      if (app.ttsAudioEl) {
+        try { app.ttsAudioEl.pause(); } catch (e) {}
+      }
+      if (typeof updateTrimPlayhead === 'function') updateTrimPlayhead();
+      window.upd();
+    }
+  };
+
+  const IA_LIST = [
+    { b: '● AO VIVO • SMARTBOX', t: 'SINTONIZE AGORA NA BRUTE_MAN TV', c: '🔥 Tá rolando agora na Smartbox! Dá o play direto no canal:', fx: 'raio laser rosa corta a tela' },
+    { b: '⚡ DESTAQUE DO DIA', t: 'VOCÊ PRECISA VER ISSO HOJE', c: '🚀 Separei esse conteúdo direto da grade 24h. Clica e confere:', fx: 'pulso radar azul' },
+    { b: '🔊 ENTRETENIMENTO RAIZ', t: 'SOM PESADO & TRANSMISSÃO 24/7', c: '🎧 Abre o som e entra na sala com a gente agora:', fx: 'brasas laranja subindo' }
+  ];
+  let iaIdx = 0;
+
+  window.aiChefRun = async function() {
+    const topic = el('aiTopic').value.trim();
+    const url = el('shareUrl').value.trim() || 'https://bruto-man.github.io/brute_man_tv/';
+
+    if (!app.apiKey) {
+      const p = IA_LIST[iaIdx++ % IA_LIST.length];
+      el('txtBadge').value = p.b;
+      el('txtMain').value = topic ? topic.toUpperCase() : p.t;
+      if (!el('fxPrompt').value.trim()) el('fxPrompt').value = p.fx;
+      window.buildCopy(p.c);
+      window.saveSnap(); window.upd();
+      setMsg('✨ Gerado no modo offline grátis! (Clique em 🔑 API Gemini para conectar sua chave)');
+      return;
+    }
+
+    const btn = el('btnAi');
+    btn.disabled = true; btn.textContent = '⏳...';
+    setMsg('🧠 Chefe de Projetos Gemini elaborando chamada e efeitos...');
+    try {
+      const seedVar = Math.floor(Math.random() * 9999);
+      const sysVar = `Você é o Chefe de Projetos criativo da BRUTE_MAN TV (estilo cyber, tático, raiz, direto ao ponto, formato ${app.fmt}).
+Crie uma variação criativa inédita (semente #${seedVar}) e responda APENAS um JSON válido sem markdown com as chaves:
+{"badge":"SELO CURTO MAIÚSCULO","titulo":"TÍTULO CURTO IMPACTO","legenda":"texto envolvente de 2 linhas com emojis para redes sociais","fx":"comando visual curto","narracao":"frase curta de impacto falada em portugues de ate 12 palavras para locucao","flow_prompt":"detailed cinematic Veo video generation prompt in English, 8 seconds, ${app.fmt} aspect ratio, dark cyberpunk high-contrast lighting, with Portuguese dialogue line","anim":"typewriter|pulse|slide|glitch","cor":"#hex"}
+Pedido do usuário: ${topic || el('txtMain').value}`;
+      const raw = await callGeminiText(sysVar);
+      const cleanJson = raw.replace(/```json|```/g, '').trim();
+      const parsed = JSON.parse(cleanJson);
+      if (parsed.badge) el('txtBadge').value = parsed.badge;
+      if (parsed.titulo) el('txtMain').value = parsed.titulo.toUpperCase();
+      if (parsed.fx) el('fxPrompt').value = parsed.fx;
+      if (parsed.anim && el('txtAnim')) el('txtAnim').value = parsed.anim;
+      if (parsed.cor) {
+        app.aiFxRecipe = { fx: parsed.fx || '', cor: parsed.cor, cor2: '#ff9d3b', velocidade: 1.35, intensidade: 1.1 };
+      }
+      if (parsed.narracao && el('ttsText')) el('ttsText').value = parsed.narracao;
+      if (parsed.flow_prompt && el('flowPromptBox')) el('flowPromptBox').value = parsed.flow_prompt;
+      el('postCopy').value = `${parsed.legenda}\n\n👉 *${el('txtMain').value}*\n🔗 Acesse direto: ${url}`;
+      window.saveSnap(); window.upd();
+      if (!app.playing) window.togglePlay();
+      setMsg('✅ Chefe de Projetos Gemini gerou variação única de título, FX e legenda!');
+    } catch (err) {
+      const detail = err && err.message ? ` (${err.message.slice(0, 75)})` : '';
+      setMsg(`⚠️ Falha na chave Gemini${detail}. Usando modo local.`);
+    } finally {
+      btn.disabled = false; btn.textContent = '🧠 Chefe IA';
+    }
+  };
+
+
+  async function callGeminiText(promptText) {
+    const key = (app.apiKey || '').trim();
+    if (!key) throw new Error('NO_KEY');
+    const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+    const isNewFmt = key.startsWith('AQ.');
+    let lastErr = '';
+    for (const mdl of models) {
+      const baseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`;
+      const attempts = isNewFmt
+        ? [
+            { url: baseUrl, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key } },
+            { url: `${baseUrl}?key=${encodeURIComponent(key)}`, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key } }
+          ]
+        : [
+            { url: `${baseUrl}?key=${encodeURIComponent(key)}`, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key } }
+          ];
+      for (const att of attempts) {
+        try {
+          const res = await fetch(att.url, {
+            method: 'POST',
+            headers: att.headers,
+            body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (raw) return raw;
+          } else {
+            lastErr = (data && data.error && data.error.message) ? `${res.status}: ${data.error.message}` : `HTTP ${res.status}`;
+          }
+        } catch (netErr) {
+          lastErr = netErr && netErr.message ? netErr.message : 'Rede/CORS';
+        }
+      }
+    }
+    throw new Error(lastErr || 'Falha na API Gemini');
+  }
+
+  window.aiPromptFxRun = async function() {
+    const promptTxt = el('fxPrompt').value.trim();
+    if (!promptTxt) return setMsg('Digite uma ideia no campo acima (ex: tempestade neon com raios).');
+    if (!app.apiKey) {
+      window.upd();
+      if (!app.playing) window.togglePlay();
+      return setMsg('⚡ Efeito local aplicado! (Conecte sua 🔑 API Gemini para interpretações avançadas)');
+    }
+    const btn = el('btnAiFx');
+    btn.disabled = true; btn.textContent = '⏳';
+    setMsg('✨ Traduzindo seu prompt para receita visual leve...');
+    try {
+      const q = `Converta o pedido visual abaixo em uma receita JSON leve para Canvas 2D (sem markdown):
+{"fx":"palavras-chave entre: laser, brasas, radar, glitch, chuva, relampago, equalizador, holofote","cor":"#hex","cor2":"#hex","velocidade":1.3,"intensidade":1.1,"anim":"none|typewriter|pulse|slide|glitch"}
+Pedido: ${promptTxt}`;
+      const raw = await callGeminiText(q);
+      const rec = JSON.parse(raw.replace(/```json|```/g, '').trim());
+      app.aiFxRecipe = rec;
+      if (rec.anim && el('txtAnim')) el('txtAnim').value = rec.anim;
+      window.upd();
+      if (!app.playing) window.togglePlay();
+      setMsg('✨ Receita IA aplicada em tempo real! (Super leve)');
+    } catch (e) {
+      window.upd();
+      const detail = e && e.message ? ` (${e.message.slice(0, 65)})` : '';
+      setMsg(`⚠️ Erro na API${detail}; aplicado interpretador local.`);
+    } finally {
+      btn.disabled = false; btn.textContent = '✨ IA FX';
+    }
+  };
+
+  window.buildCopy = function(intro) {
+    const t = el('txtMain').value.trim();
+    const u = el('shareUrl').value.trim() || 'https://bruto-man.github.io/brute_man_tv/';
+    el('postCopy').value = `${intro || '📺 Sintonize na BRUTE_MAN TV — Entretenimento Raiz:'}\n\n👉 *${t}*\n🔗 Acesse direto: ${u}`;
+  };
+
+  window.copyText = function() { navigator.clipboard.writeText(el('postCopy').value); setMsg('✅ Legenda + Link copiados!'); };
+
+  window.copyImageClip = function() {
+    renderCanvas(ctx, cv.width, cv.height, 0);
+    cv.toBlob(async b => {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]);
+        setMsg('✅ Arte HD copiada! Vá no post e aperte Ctrl + V para colar a imagem.');
+      } catch (e) {
+        window.exportPNG();
+        setMsg('⚠️ Navegador bloqueou cópia direta; PNG gerado abaixo para baixar.');
+      }
+    }, 'image/png');
+  };
+
+  async function recordQuickBlob(durSec) {
+    if (!window.MediaRecorder) return null;
+    if (app.playing) window.togglePlay();
+
+    const w = getActiveTrimWindow();
+    const dur = clampNum(durSec || w.dur, 0.5, MAX_CLIP_SEC);
+    const mime = pickVidMime();
+    const stream = cv.captureStream(30);
+    const mixer = buildMixedAudioForRecord();
+    mixer.tracks.forEach(t => stream.addTrack(t));
+
+    if (app.vid && !app.vid.srcObject) {
+      app.vid.pause();
+      await seekVideoElementAsync(app.vid, w.start);
+    }
+    renderCanvas(ctx, cv.width, cv.height, 0);
+
+    return new Promise(resolve => {
+      const bitrate = getSelectedBitrate();
+      const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: bitrate } : { videoBitsPerSecond: bitrate });
+      const chunks = [];
+      app.recording = true;
+      rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        app.recording = false;
+        mixer.cleanup();
+        window.upd();
+        const realMime = rec.mimeType || mime || 'video/webm';
+        const ext = realMime.includes('mp4') ? 'mp4' : 'webm';
+        resolve({ blob: new Blob(chunks, { type: realMime }), ext, mime: realMime });
+      };
+      rec.start(500);
+      if (app.vid && !app.vid.srcObject) app.vid.play().catch(() => {});
+      mixer.startAll();
+      const t0 = performance.now();
+      (function step() {
+        const elp = (performance.now() - t0) / 1000;
+        renderCanvas(ctx, cv.width, cv.height, elp);
+        const hitEnd = app.vid && !app.vid.srcObject && w.hasVideo && (app.vid.currentTime >= w.end - 0.03 || app.vid.ended) && elp > 0.25;
+        if (elp < dur && !hitEnd) requestAnimationFrame(step);
+        else rec.stop();
+      })();
+    });
+  }
+
+  function canvasToBlobAsync(mime, quality) {
+    return new Promise(resolve => {
+      try {
+        renderCanvas(ctx, cv.width, cv.height, 0);
+        cv.toBlob(b => resolve(b), mime, quality);
+      } catch (e) {
+        resolve(null);
+      }
+    });
+  }
+
+  window.fireShareBundle = async function() {
+    const btn = el('btnFireShare');
+    const mode = el('shareMediaType').value;
+    const text = el('postCopy').value;
+    const url = el('shareUrl').value.trim() || 'https://bruto-man.github.io/brute_man_tv/';
+    const title = el('txtMain').value.trim() || 'BRUTE_MAN TV';
+
+    btn.disabled = true;
+    navigator.clipboard.writeText(text).catch(() => {});
+
+    try {
+      let file = null;
+      let blobUrl = null;
+
+      if (mode === 'vid3') {
+        setMsg('🎬 Gerando clipe rápido de 3s para embutir no compartilhamento...');
+        const vid = await recordQuickBlob(3);
+        if (vid && vid.blob) {
+          file = new File([vid.blob], makeFileName(vid.ext), { type: vid.mime });
+          blobUrl = URL.createObjectURL(vid.blob);
+        }
+      }
+
+      if (!file) {
+        const isJpg = (mode === 'jpg');
+        const mime = isJpg ? 'image/jpeg' : 'image/png';
+        const ext = isJpg ? 'jpg' : 'png';
+        const b = await canvasToBlobAsync(mime, isJpg ? 0.90 : undefined);
+        if (b) {
+          file = new File([b], makeFileName(ext), { type: mime });
+          blobUrl = URL.createObjectURL(b);
+        }
+      }
+
+      // 1. Tenta disparar mídia + texto + link juntos via API nativa do sistema
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title, text, url });
+          setMsg('✅ Disparo concluído com mídia e link embutidos!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') { setMsg('Compartilhamento cancelado.'); return; }
+        }
+      }
+
+      // 2. Fallback inteligente para Desktop: copia arte PNG no Ctrl+V + libera download imediato + copia legenda
+      const pngBlob = await canvasToBlobAsync('image/png');
+      if (pngBlob && navigator.clipboard && window.ClipboardItem) {
+        try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]); } catch (e) {}
+      }
+      if (blobUrl && file) {
+        if (app.outUrl) URL.revokeObjectURL(app.outUrl);
+        app.outUrl = blobUrl;
+        const isVid = file.type.startsWith('video/');
+        el('out').innerHTML = isVid
+          ? `<video src="${app.outUrl}" controls autoplay loop playsinline></video><a class="row" href="${app.outUrl}" download="${file.name}"><button type="button" class="p">⬇ Baixar ${file.name}</button></a>`
+          : `<img src="${app.outUrl}"><a class="row" href="${app.outUrl}" download="${file.name}"><button type="button" class="g-btn">⬇ Baixar ${file.name}</button></a>`;
+      }
+      setMsg('🚀 Pacote pronto! Legenda+Link copiados, Arte no Ctrl+V e arquivo pronto abaixo.');
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  window.socialOpen = async function(net) {
+    const txt = el('postCopy').value;
+    const url = el('shareUrl').value.trim() || 'https://bruto-man.github.io/brute_man_tv/';
+    const title = el('txtMain').value.trim() || 'BRUTE_MAN TV';
+
+    // Copia texto+link e prepara a imagem na área de transferência para colar rápido no post
+    navigator.clipboard.writeText(txt).catch(() => {});
+    const pngBlob = await canvasToBlobAsync('image/png');
+    if (pngBlob && navigator.clipboard && window.ClipboardItem) {
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]); } catch (e) {}
+    }
+
+    const encT = encodeURIComponent(txt);
+    const encU = encodeURIComponent(url);
+    const encTitle = encodeURIComponent(title);
+
+    const map = {
+      wa: `https://api.whatsapp.com/send?text=${encT}`,
+      fb: `https://www.facebook.com/sharer/sharer.php?u=${encU}&quote=${encT}`,
+      ig: `https://www.instagram.com/`,
+      tt: `https://www.tiktok.com/creator-center/upload?from=upload`,
+      sp: `https://affiliate.shopee.com.br/`,
+      tg: `https://t.me/share/url?url=${encU}&text=${encTitle}`,
+      x:  `https://twitter.com/intent/tweet?text=${encT}`,
+      li: `https://www.linkedin.com/sharing/share-offsite/?url=${encU}`,
+      pi: `https://pinterest.com/pin/create/button/?url=${encU}&description=${encT}`
+    };
+
+    if (['ig', 'tt', 'sp'].includes(net)) {
+      window.exportPNG();
+      setMsg('✅ Legenda+Link copiados e PNG baixado! Cole ou suba na janela aberta.');
+    } else {
+      setMsg('✅ Legenda+Link copiados (e arte no Ctrl+V) + rede aberta!');
+    }
+    window.open(map[net], '_blank', 'noopener');
+  };
+
+  window.exportPNG = function() {
+    renderCanvas(ctx, cv.width, cv.height, 0);
+    cv.toBlob(b => {
+      if (app.outUrl) URL.revokeObjectURL(app.outUrl);
+      app.outUrl = URL.createObjectURL(b);
+      el('out').innerHTML = `<img src="${app.outUrl}"><a class="row" href="${app.outUrl}" download="${makeFileName('png')}"><button type="button" class="g-btn">⬇ Baixar PNG HD</button></a>`;
+      setMsg('✅ PNG HD gerado na nitidez nativa!');
+    }, 'image/png');
+  };
+
+  function pickVidMime() {
+    const want = el('recFmt').value;
+    const mp4 = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4'];
+    const webm = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    const list = want === 'mp4' ? mp4.concat(webm) : webm;
+    return list.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+  }
+
+  window.exportVID = async function() {
+    if (!window.MediaRecorder) return setMsg('Navegador sem suporte a vídeo.');
+    if (app.recording) return;
+    if (app.playing) window.togglePlay();
+
+    const w = getActiveTrimWindow();
+    const dur = clampNum(w.dur, 0.5, MAX_CLIP_SEC);
+    const bitrate = getSelectedBitrate();
+    const mbpsLbl = (bitrate / 1000000).toFixed(1) + ' Mbps';
+    const mime = pickVidMime();
+    const stream = cv.captureStream(30);
+    const mixer = buildMixedAudioForRecord();
+    mixer.tracks.forEach(t => stream.addTrack(t));
+
+    if (app.vid && !app.vid.srcObject) {
+      app.vid.pause();
+      await seekVideoElementAsync(app.vid, w.start);
+    }
+    renderCanvas(ctx, cv.width, cv.height, 0);
+
+    const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: bitrate } : { videoBitsPerSecond: bitrate });
+    const chunks = [];
+
+    app.recording = true;
+    el('btnVid').disabled = true;
+    el('recTm').classList.add('live');
+
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      app.recording = false;
+      el('btnVid').disabled = false;
+      el('recTm').classList.remove('live');
+      el('recTm').textContent = fmtSecHuman(dur);
+      mixer.cleanup();
+
+      const realMime = rec.mimeType || mime || 'video/webm';
+      const ext = realMime.includes('mp4') ? 'mp4' : 'webm';
+      if (app.outUrl) URL.revokeObjectURL(app.outUrl);
+      app.outUrl = URL.createObjectURL(new Blob(chunks, { type: realMime }));
+      const fname = makeFileName(ext);
+      const durTxt = dur.toFixed(1).replace(/\.0$/, '');
+
+      el('out').innerHTML = `<video src="${app.outUrl}" controls autoplay loop playsinline></video><a class="row" href="${app.outUrl}" download="${fname}"><button type="button" class="p">⬇ Baixar Vídeo ${durTxt}s (${mbpsLbl} · .${ext})</button></a>`;
+      const warn = mixer.noCorsWarning ? ' ⚠️ Link sem CORS: vídeo salvo sem áudio original.' : '';
+      setMsg(`✅ Vídeo de ${durTxt}s (${mbpsLbl}) pronto!${warn} Arquivo: ${fname}`);
+      window.upd();
+    };
+
+    rec.start(1000);
+    if (app.vid && !app.vid.srcObject) app.vid.play().catch(() => {});
+    mixer.startAll();
+    const t0 = performance.now();
+    (function step() {
+      const elp = (performance.now() - t0) / 1000;
+      renderCanvas(ctx, cv.width, cv.height, elp);
+      el('recTm').textContent = fmtSecHuman(Math.min(dur, elp));
+      setMsg(`🔴 Gravando (${mbpsLbl})... ${Math.min(dur, Math.ceil(elp))}/${Math.ceil(dur)}s (mantenha a aba aberta)`);
+      const hitEnd = app.vid && !app.vid.srcObject && w.hasVideo && (app.vid.currentTime >= w.end - 0.03 || app.vid.ended) && elp > 0.25;
+      if (elp < dur && !hitEnd) requestAnimationFrame(step);
+      else rec.stop();
+    })();
+  };
+
+  window.exportGIF = async function() {
+    const rawDur = getActiveTrimWindow().dur;
+    const dur = Math.min(MAX_GIF_SEC, Math.max(1, Math.round(rawDur)));
+    if (rawDur > MAX_GIF_SEC) {
+      setMsg(`ℹ️ GIF limitado aos primeiros ${MAX_GIF_SEC}s para não travar o navegador...`);
+    }
+    const [W, H] = GD[app.fmt], fps = 10, N = Math.min(80, dur * fps);
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d', { willReadFrequently: true }), fr = [];
+    for (let i = 0; i < N; i++) {
+      renderCanvas(x, W, H, i / fps); fr.push(x.getImageData(0, 0, W, H).data);
+      if (i % 5 === 0) { setMsg(`Gerando quadros GIF ${i}/${N}...`); await new Promise(r => setTimeout(r)); }
+    }
+    setMsg('Compactando GIF...'); await new Promise(r => setTimeout(r));
+    if (app.outUrl) URL.revokeObjectURL(app.outUrl);
+    app.outUrl = URL.createObjectURL(new Blob([encodeGIF(fr, W, H, fps)], { type: 'image/gif' }));
+    el('out').innerHTML = `<img src="${app.outUrl}"><a class="row" href="${app.outUrl}" download="${makeFileName('gif')}"><button type="button" class="p">⬇ Baixar GIF (${dur}s)</button></a>`;
+    setMsg(`✅ GIF de ${dur}s pronto!`);
+  };
+
+  function encodeGIF(fr, W, H, fps) {
+    const sm = []; fr.forEach((d, k) => { if (k % 4 === 0) for (let i = 0; i < d.length; i += 160) sm.push([d[i], d[i+1], d[i+2]]); });
+    let bx = [sm];
+    while (bx.length < 256) {
+      let bi = -1, br = -1;
+      bx.forEach((b, i) => {
+        if (b.length < 2) return;
+        const mn = [255,255,255], mx = [0,0,0];
+        for (const p of b) for (let c = 0; c < 3; c++) { if (p[c] < mn[c]) mn[c] = p[c]; if (p[c] > mx[c]) mx[c] = p[c]; }
+        const rg = [mx[0]-mn[0], mx[1]-mn[1], mx[2]-mn[2]], s = Math.max(...rg) * b.length;
+        if (s > br) { br = s; bi = i; b.ax = rg.indexOf(Math.max(...rg)); }
+      });
+      if (bi < 0) break;
+      const b = bx[bi], ax = b.ax; b.sort((p, q) => p[ax] - q[ax]);
+      const m = b.length >> 1; bx.splice(bi, 1, b.slice(0, m), b.slice(m));
+    }
+    const pal = bx.map(b => { const s = [0,0,0]; for (const p of b) { s[0]+=p[0]; s[1]+=p[1]; s[2]+=p[2]; } return s.map(v => Math.round(v / b.length)); });
+    const ca = new Int16Array(32768).fill(-1);
+    const near = (r, g, b) => {
+      const k = (r >> 3) << 10 | (g >> 3) << 5 | (b >> 3); let v = ca[k];
+      if (v < 0) { let bd = 1e9; for (let i = 0; i < pal.length; i++) { const q = pal[i], e = (q[0]-r)**2 + (q[1]-g)**2 + (q[2]-b)**2; if (e < bd) { bd = e; v = i; } } ca[k] = v; }
+      return v;
+    };
+    const o = [], w = v => o.push(v & 255, v >> 8 & 255), asc = s => [...s].map(c => c.charCodeAt(0));
+    o.push(...asc('GIF89a')); w(W); w(H); o.push(0xF7, 0, 0);
+    for (let i = 0; i < 256; i++) { const q = pal[i] || [0,0,0]; o.push(q[0], q[1], q[2]); }
+    o.push(0x21, 0xFF, 0x0B, ...asc('NETSCAPE2.0'), 3, 1, 0, 0, 0);
+    const dl = Math.round(100 / fps);
+    for (const d of fr) {
+      o.push(0x21, 0xF9, 4, 0, dl & 255, dl >> 8, 0, 0, 0x2C, 0, 0, 0, 0); w(W); w(H); o.push(0, 8);
+      const ix = new Uint8Array(W * H);
+      for (let i = 0, j = 0; j < ix.length; i += 4, j++) ix[j] = near(d[i], d[i+1], d[i+2]);
+      let sz = 9, nx = 258, mp = new Map(), z = [], cur = 0, bt = 0;
+      const put = c => { cur |= c << bt; bt += sz; while (bt >= 8) { z.push(cur & 255); cur >>>= 8; bt -= 8; } };
+      put(256); let pre = ix[0];
+      for (let i = 1; i < ix.length; i++) {
+        const k = ix[i], key = pre * 256 + k, v = mp.get(key);
+        if (v !== undefined) { pre = v; continue; }
+        put(pre);
+        if (nx === 4096) { put(256); mp.clear(); nx = 258; sz = 9; } else { if (nx >= (1 << sz)) sz++; mp.set(key, nx++); }
+        pre = k;
+      }
+      put(pre); if (nx < 4096 && nx >= (1 << sz)) sz++; put(257); if (bt > 0) z.push(cur & 255);
+      for (let p = 0; p < z.length; p += 255) { const ch = z.slice(p, p + 255); o.push(ch.length, ...ch); }
+      o.push(0);
+    }
+    o.push(0x3B); return new Uint8Array(o);
+  }
+
+  function readTvParams() {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const t = p.get('titulo'), c = p.get('canal'), l = p.get('link');
+      if (t) el('txtMain').value = t.toUpperCase();
+      if (c) el('txtBadge').value = '● ' + c.toUpperCase();
+      if (l) el('shareUrl').value = l;
+    } catch (e) {}
+  }
+
+  (function initBannerDrag() {
+    const tb = el('topBanner'), bi = el('bannerImg');
+    let dragB = false, sx = 0, sy = 0, px = 50, py = 25;
+
+    function parsePos() {
+      const cur = (bi.style.objectPosition || '50% 25%').trim().split(/\s+/);
+      px = parseFloat(cur[0]); if (isNaN(px)) px = 50;
+      py = parseFloat(cur[1]); if (isNaN(py)) py = 25;
+    }
+
+    tb.addEventListener('pointerdown', e => {
+      if (bi.style.display === 'none') return;
+      if (e.target && e.target.closest && (e.target.closest('.top-ctrl') || e.target.closest('.brand-plate'))) return;
+      e.preventDefault();
+      parsePos();
+      dragB = true;
+      sx = e.clientX;
+      sy = e.clientY;
+      tb.classList.add('dragging');
+      try { tb.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    tb.addEventListener('pointermove', e => {
+      if (!dragB) return;
+      const r = tb.getBoundingClientRect();
+      const dx = ((e.clientX - sx) / Math.max(1, r.width)) * 100;
+      const dy = ((e.clientY - sy) / Math.max(1, r.height)) * 100;
+      const nx = Math.min(100, Math.max(0, +(px - dx).toFixed(1)));
+      const ny = Math.min(100, Math.max(0, +(py - dy).toFixed(1)));
+      bi.style.objectPosition = `${nx}% ${ny}%`;
+    });
+
+    function endBannerDrag() {
+      if (!dragB) return;
+      dragB = false;
+      tb.classList.remove('dragging');
+      const finalPos = bi.style.objectPosition || '50% 25%';
+      DB.set('banner_pos', finalPos);
+      setMsg(`✅ Posição do banner salva (${finalPos})`);
+    }
+
+    tb.addEventListener('pointerup', endBannerDrag);
+    tb.addEventListener('pointercancel', endBannerDrag);
+  })();
+
+  async function loadStoredAssets() {
+    const br = app.defaultBrand || {};
+    const savedSkin = await DB.get('skin');
+    if (savedSkin !== null && savedSkin !== undefined) window.setSkin(savedSkin);
+    else if (br.skin !== undefined) window.setSkin(br.skin);
+
+    const savedKey = await DB.get('gemini_key'); if (savedKey) { app.apiKey = savedKey; el('geminiKey').value = savedKey; }
+
+    const bData = await DB.get('banner');
+    const bPos = await DB.get('banner_pos');
+    if (bData) {
+      el('bannerImg').src = bData;
+      el('bannerImg').style.display = 'block';
+      el('bannerImg').style.objectPosition = bPos || br.bannerPos || '44% 25.8%';
+      el('topBanner').classList.add('has-banner');
+    } else if (br.bannerSrc) {
+      applyRemoteBanner(br.bannerSrc, bPos || br.bannerPos || '44% 25.8%');
+    }
+
+    const lData = await DB.get('logo');
+    if (lData) {
+      el('topLogoImg').src = lData; el('bannerLogoWrap').style.display = 'block';
+      const im = new Image(); im.onload = () => { app.logo = im; window.upd(); }; im.src = lData;
+    } else if (br.logoSrc) {
+      applyRemoteLogo(br.logoSrc);
+    }
+
+    if (br.defaultPresetId && el('presetSel')) {
+      const exists = app.presets.some(x => x.id === br.defaultPresetId);
+      if (exists) {
+        el('presetSel').value = br.defaultPresetId;
+        window.applyPresetById(br.defaultPresetId);
+      }
+    }
+  }
+
+
+  // ===== CONTADOR DIÁRIO DE IMAGENS IA (PARA CONTROLE DA COTA GRATUITA) =====
+  function getTodayKey() {
+    return 'hb_img_quota_' + new Date().toISOString().slice(0, 10);
+  }
+  function updateImgQuotaBadge(inc) {
+    const k = getTodayKey();
+    let count = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    if (inc) {
+      count += 1;
+      try { localStorage.setItem(k, String(count)); } catch (e) {}
+    }
+    const b = el('imgQuotaBadge');
+    if (b) {
+      b.textContent = `🎨 ${count}/50 hoje`;
+      b.style.color = count >= 50 ? '#ff9d3b' : 'var(--g)';
+    }
+    return count;
+  }
+  updateImgQuotaBadge(0);
+
+  // ===== GERADOR DE IMAGEM IA DIRETO NO PALCO (CHAVE GRATUITA GEMINI / IMAGEN) =====
+  window.aiGenImageRun = async function() {
+    const promptTxt = (el('aiImgPrompt').value || '').trim();
+    if (!promptTxt) return setMsg('Digite a cena que deseja criar (ex: estúdio cyberpunk escuro com chuva neon).');
+    const key = (app.apiKey || '').trim();
+    if (!key) {
+      el('apiBox').classList.add('open');
+      return setMsg('🔑 Cole sua Chave API Gemini primeiro para gerar imagens direto no palco.');
+    }
+    const btn = el('btnAiImg');
+    btn.disabled = true; btn.textContent = '⏳ Gerando...';
+    setMsg('🎨 Gerando imagem IA no palco...');
+
+    const fullPrompt = `${promptTxt}, dark moody cyberpunk tactical aesthetic, dramatic rim lighting, ultra detailed, cinematic composition, aspect ratio ${app.fmt}`;
+    const hdrs = { 'Content-Type': 'application/json', 'x-goog-api-key': key };
+    const isNewFmt = key.startsWith('AQ.');
+    const mkUrl = (path) => isNewFmt
+      ? `https://generativelanguage.googleapis.com/v1beta/${path}`
+      : `https://generativelanguage.googleapis.com/v1beta/${path}?key=${encodeURIComponent(key)}`;
+
+    try {
+      let b64Data = null, mimeType = 'image/png', lastErr = '';
+
+      for (const imgMdl of ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation']) {
+        if (b64Data) break;
+        try {
+          const res = await fetch(mkUrl(`models/${imgMdl}:generateContent`), {
+            method: 'POST',
+            headers: hdrs,
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: fullPrompt }] }],
+              generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
+            })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            const parts = data?.candidates?.[0]?.content?.parts || [];
+            const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+            if (imgPart) {
+              b64Data = imgPart.inlineData.data;
+              mimeType = imgPart.inlineData.mimeType || 'image/png';
+            }
+          } else {
+            lastErr = data?.error?.message || `HTTP ${res.status}`;
+          }
+        } catch (e1) { lastErr = e1.message || 'Erro rede'; }
+      }
+
+      if (!b64Data) {
+        try {
+          const res2 = await fetch(mkUrl('models/imagen-3.0-generate-002:predict'), {
+            method: 'POST',
+            headers: hdrs,
+            body: JSON.stringify({
+              instances: [{ prompt: fullPrompt }],
+              parameters: { sampleCount: 1, aspectRatio: app.fmt }
+            })
+          });
+          const data2 = await res2.json();
+          if (res2.ok && data2?.predictions?.[0]?.bytesBase64Encoded) {
+            b64Data = data2.predictions[0].bytesBase64Encoded;
+            mimeType = data2.predictions[0].mimeType || 'image/png';
+          } else if (!res2.ok) {
+            lastErr = data2?.error?.message || lastErr;
+          }
+        } catch (e2) {}
+      }
+
+      if (!b64Data) throw new Error(lastErr || 'Cota de imagem indisponível nesta chave');
+
+      const dataUrl = `data:${mimeType};base64,${b64Data}`;
+      app.rawAiImgUrl = dataUrl;
+      if (el('btnDlRawImg')) el('btnDlRawImg').style.display = 'inline-block';
+
+      const im = new Image();
+      im.onload = () => {
+        app.vid = null;
+        app.img = im;
+        window.saveSnap();
+        window.upd();
+        if (!app.playing) window.togglePlay();
+        const used = updateImgQuotaBadge(1);
+        setMsg(`✅ Imagem IA aplicada no palco! (${used}/50 hoje). Use "⬇" ao lado para baixar limpa.`);
+      };
+      im.src = dataUrl;
+    } catch (err) {
+      setMsg(`⚠️ Imagem IA: ${err.message.slice(0, 85)}. Dica: use a Ponte Google Flow abaixo!`);
+    } finally {
+      btn.disabled = false; btn.textContent = '🎨 Gerar IA';
+    }
+  };
+
+  window.downloadRawAiImg = function() {
+    if (!app.rawAiImgUrl) return;
+    const a = document.createElement('a');
+    a.href = app.rawAiImgUrl;
+    a.download = makeFileName('png');
+    a.click();
+    setMsg('📥 Imagem limpa gerada pela IA baixada!');
+  };
+
+  // ===== GERADOR DE NARRAÇÃO / VOZ IA (TTS GEMINI GRATUITO) =====
+  function pcm16ToWavBlob(b64Pcm, sampleRate) {
+    const bin = atob(b64Pcm);
+    const len = bin.length;
+    const buf = new ArrayBuffer(44 + len);
+    const view = new DataView(buf);
+    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + len, true);
+    view.setUint32(8, 'WAVE');
+    view.setUint32(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, len, true);
+    const bytes = new Uint8Array(buf, 44);
+    for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+
+  window.aiGenVoiceRun = async function() {
+    const txt = (el('ttsText').value || '').trim();
+    if (!txt) return setMsg('Digite a frase de narração no campo de Voz IA.');
+    const key = (app.apiKey || '').trim();
+    if (!key) {
+      el('apiBox').classList.add('open');
+      return setMsg('🔑 Cole sua Chave API Gemini primeiro para gerar narração.');
+    }
+    const voiceName = el('ttsVoice') ? el('ttsVoice').value : 'Charon';
+    const btn = el('btnTts');
+    btn.disabled = true; btn.textContent = '⏳...';
+    setMsg('🎙️ Sintetizando narração IA...');
+
+    const hdrs = { 'Content-Type': 'application/json', 'x-goog-api-key': key };
+    const isNewFmt = key.startsWith('AQ.');
+    const url = isNewFmt
+      ? 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent'
+      : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(key)}`;
+
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: hdrs,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `Narre em português do Brasil com tom firme, grave e cinematográfico: ${txt}` }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+          }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+      const part = (data?.candidates?.[0]?.content?.parts || []).find(p => p.inlineData && p.inlineData.data);
+      if (!part) throw new Error('Áudio não retornado');
+
+      const mime = part.inlineData.mimeType || '';
+      let audioBlob;
+      if (mime.includes('wav') || mime.includes('mp3') || mime.includes('ogg')) {
+        const bin = atob(part.inlineData.data);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        audioBlob = new Blob([arr], { type: mime });
+      } else {
+        audioBlob = pcm16ToWavBlob(part.inlineData.data, 24000);
+      }
+
+      if (app.ttsAudioUrl) URL.revokeObjectURL(app.ttsAudioUrl);
+      app.ttsAudioUrl = URL.createObjectURL(audioBlob);
+      app.ttsAudioEl = new Audio(app.ttsAudioUrl);
+      el('btnTtsPlay').style.display = 'inline-block';
+      el('btnTtsClear').style.display = 'inline-block';
+      el('ttsStatus').innerHTML = `<span style="color:var(--g)">✅ Narração pronta (${voiceName})! Será gravada junto ao clicar em 🎬 Vídeo.</span>`;
+      window.playTtsPreview();
+      setMsg('✅ Narração IA gerada! Clique em 🎬 Vídeo para exportar com voz.');
+    } catch (err) {
+      setMsg(`⚠️ Voz API: ${err.message.slice(0, 75)}.`);
+    } finally {
+      btn.disabled = false; btn.textContent = '🔊 Voz';
+    }
+  };
+
+  window.playTtsPreview = function() {
+    if (!app.ttsAudioEl) return;
+    app.ttsAudioEl.currentTime = 0;
+    app.ttsAudioEl.play().catch(() => {});
+  };
+
+  window.clearTtsAudio = function() {
+    if (app.ttsAudioEl) { try { app.ttsAudioEl.pause(); } catch (e) {} }
+    if (app.ttsAudioUrl) URL.revokeObjectURL(app.ttsAudioUrl);
+    app.ttsAudioUrl = ''; app.ttsAudioEl = null;
+    el('btnTtsPlay').style.display = 'none';
+    el('btnTtsClear').style.display = 'none';
+    el('ttsStatus').textContent = 'Sem narração acoplada (vídeo mudo ou som original).';
+    setMsg('Narração removida.');
+  };
+
+  // ===== PONTE GOOGLE FLOW (PARA VÍDEO CINEMA PESADO COM SEUS 1.050 CRÉDITOS PRO) =====
+  window.buildFlowPromptRun = async function() {
+    const topic = (el('aiTopic').value || el('aiImgPrompt').value || el('txtMain').value || '').trim();
+    const speech = (el('ttsText').value || '').trim();
+    const btn = el('btnFlowGen');
+    btn.disabled = true; btn.textContent = '⏳...';
+
+    const ratioTxt = app.fmt === '9:16' ? 'vertical 9:16 portrait' : (app.fmt === '1:1' ? '1:1 square' : 'cinematic 16:9 widescreen');
+    const localTemplate = `Cinematic ${ratioTxt} shot, dark cyberpunk tactical atmosphere with subtle neon cyan and warm amber rim lighting, high contrast 35mm film grain, smooth slow dolly camera movement: ${topic}.${speech ? ` Character speaks firmly in Brazilian Portuguese: "${speech}"` : ''}`;
+
+    if (!app.apiKey) {
+      el('flowPromptBox').value = localTemplate;
+      btn.disabled = false; btn.textContent = '✨ Gerar Prompt';
+      return setMsg('🎬 Prompt técnico para Google Flow montado! Clique em "🚀 Abrir Flow".');
+    }
+
+    try {
+      const q = `Atue como Diretor de Fotografia para Google Flow (Veo 3). Transforme esta ideia em UM prompt técnico perfeito em inglês para gerar vídeo cinematográfico (${ratioTxt}, 8 segundos, iluminação dramática, movimento de câmera fluido), mantendo qualquer fala/diálogo em português do Brasil entre aspas. Responda APENAS o texto final do prompt, sem explicações.
+Ideia: ${topic}
+Fala desejada: ${speech || 'nenhuma'}`;
+      const raw = await callGeminiText(q);
+      el('flowPromptBox').value = raw.replace(/```/g, '').trim();
+      setMsg('🎬 Prompt Cinema Veo gerado! Clique em "🚀 Abrir Flow" e cole lá.');
+    } catch (e) {
+      el('flowPromptBox').value = localTemplate;
+      setMsg('🎬 Prompt base gerado para o Google Flow!');
+    } finally {
+      btn.disabled = false; btn.textContent = '✨ Gerar Prompt';
+    }
+  };
+
+  window.copyAndOpenFlow = async function() {
+    let txt = (el('flowPromptBox').value || '').trim();
+    if (!txt) {
+      await window.buildFlowPromptRun();
+      txt = (el('flowPromptBox').value || '').trim();
+    }
+    try { await navigator.clipboard.writeText(txt); } catch (e) {}
+    window.open('https://labs.google/fx/tools/flow', '_blank', 'noopener');
+    setMsg('🚀 Prompt copiado! Cole no Google Flow (1.050 créditos), baixe o .mp4 e arraste aqui para o palco.');
+  };
+
+    
+  // ===== HELPERS DE LINK & GAVETA DO BANNER (MANTIDOS PARA O ESTÚDIO) =====
+  function extractYoutubeId(u) {
+    const s = String(u || '').trim();
+    const m = s.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+    return m ? m[1] : '';
+  }
+
+  function extractDriveId(u) {
+    u = String(u || '').trim();
+    if (!/drive\.google\.com|docs\.google\.com/i.test(u)) return '';
+    let m = u.match(/\/(?:file|videos|images|document|presentation|spreadsheets)\/d\/([a-zA-Z0-9_-]{15,})/i);
+    if (m) return m[1];
+    m = u.match(/[?&]id=([a-zA-Z0-9_-]{15,})/i);
+    if (m) return m[1];
+    return '';
+  }
+
+  window.toggleTopHudDrawer = function(forceOpen) {
+    const drw = el('hudDrawer');
+    const bolt = el('btnHudBolt');
+    if (!drw) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : drw.classList.contains('closed');
+    drw.classList.toggle('closed', !willOpen);
+    if (bolt) {
+      bolt.title = willOpen ? 'Fechar Configs do Banner' : 'Abrir Configs do Banner, Estúdio e Skins';
+    }
+  };
+
+  readTvParams();
+  window.buildCopy();
+  window.saveSnap();
+  window.upd();
+  initPresetsFromGithub().then(() => loadStoredAssets());
+})();
+</script>
+</body>
+</html>
