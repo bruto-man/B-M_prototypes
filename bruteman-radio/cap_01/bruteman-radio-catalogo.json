@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-22T07:46:52.371Z",
+  "station": {
+    "brandPrimary": "BRUTE_MAN podcast \\> - -",
+    "brandHighlight": "PAPO DEV -  T.I",
+    "brandSubtitle": "MODERADOR - rod_oz",
+    "pageTitle": "BRUTE_MAN Rádio — HB Studio",
+    "accentHex": "#f59e0b",
+    "accentSoftHex": "#fde68a",
+    "bannerImageSrc": "./media/banner.jpg",
+    "bannerHeight": "compact",
+    "bannerFocusY": 49,
+    "bannerScrimOpacity": 69,
+    "heroEyebrow": "UM PAPO DIFERENTE.",
+    "heroTitleLead": "A.I EM FOCO",
+    "heroTitleHighlight": "- Todo dia, novidades.",
+    "heroSubtitlePublic": "Revista digital em áudio do Estúdio HB — debates diretos sobre tecnologia, games, ferramentas de IA e bastidores de criação.",
+    "publicTagline": "Revista Digital & Rádio Online · Estúdio HB",
+    "publicFooterNote": "BRUTE_MAN Rádio — Edições geradas e curadas no HB Studio."
+  },
+  "episodes": [
+    {
+      "id": "bm-mxwu1e60-bmgnq",
+      "title": "O fascínio do absurdo na rede",
+      "summary": "Discutimos como boatos bizarros e fake news se espalham rapidamente nas redes sociais ao explorarem nossas vulnerabilidades psicológicas, misturando medo, curiosidade e falta de checagem. Acompanhe a nossa mesa redonda na BRUTE_MAN Rádio.",
+      "date": "2026-12-21",
+      "duration": 123,
+      "durationLabel": "2:03",
+      "category": "Tech & IA",
+      "host": "BRUTO",
+      "language": "Português (BR)",
+      "speakers": [
+        {
+          "name": "BRUTO",
+          "voice": "Orus",
+          "role": "host"
+        },
+        {
+          "name": "CEO",
+          "voice": "Aoede",
+          "role": "cohost"
+        },
+        {
+          "name": "AKIRA",
+          "voice": "Kore",
+          "role": "guest"
+        }
+      ],
+      "audioSrc": "./media/bm-mxwu1e60-bmgnq.mp3",
+      "coverSrc": "./media/bm-mxwu1e60-bmgnq_cover.png",
+      "sources": [],
+      "transcript": [
+        {
+          "start": 0,
+          "speaker": "BRUTO",
+          "text": "Sejam bem-vindos à BRUTE_MAN Rádio. Aqui o papo é direto e sem filtro. Hoje vamos falar sobre o efeito internet e o fascínio pelo bizarro: por que aquela corrente de WhatsApp mais absurda do mundo ganha tração instantânea enquanto a verdade a passos lentos fica para trás? Comigo na mesa estão a CEO e o nosso especialista Akira. CEO, abre o jogo aí."
+        },
+        {
+          "start": 22,
+          "speaker": "CEO",
+          "text": "Fala, Bruto! Pois é, a gente olha para o feed e parece que o cérebro humano tem um ímã natural para o absurdo, né? (risos leves) Quanto mais inacreditável é a história, mais rápido a galera clica e repassa."
+        },
+        {
+          "start": 35,
+          "speaker": "BRUTO",
+          "text": "Exato. Parece que o bom senso tirou férias permanentes. Akira, entra nessa. O que a ciência explica sobre essa pressa em espalhar mentiras?"
+        },
+        {
+          "start": 44,
+          "speaker": "AKIRA",
+          "text": "Olha, Bruto, estudos de comportamento mostram que a desinformação é desenhada cirurgicamente para mexer com emoções primárias, como o medo e a ansiedade. Dados clássicos do MIT já apontavam que notícias falsas chegam a se espalhar bem mais rápido que fatos reais, justamente porque ativam o nosso instinto de alerta."
+        },
+        {
+          "start": 64,
+          "speaker": "CEO",
+          "text": "Total, Akira! E tem aquela velha mania de 'vai que é verdade, melhor avisar todo mundo'. O apelo emocional é tão forte que bloqueia o filtro crítico da pessoa na hora."
+        },
+        {
+          "start": 75,
+          "speaker": "BRUTO",
+          "text": "O famoso 'na dúvida, repasse'. O problema é que o estrago na vida real é gigante, seja gerando pânico coletivo ou destruindo reputações com base em pura fantasia."
+        },
+        {
+          "start": 86,
+          "speaker": "AKIRA",
+          "text": "Exatamente, Bruto. Sem contar que muitas dessas correntes bizarros funcionam como iscas de cliques ou estratégias para desvalidar dados científicos e instituições. O algoritmo adora engajamento, e o bizarro engaja como nada no mundo."
+        },
+        {
+          "start": 101,
+          "speaker": "CEO",
+          "text": "Pois é, falta aquela pausa básica para respirar e checar a fonte antes de apertar o botão de enviar. A curiosidade mórbida acaba vencendo a razão."
+        },
+        {
+          "start": 111,
+          "speaker": "BRUTO",
+          "text": "Pois é, a régua da realidade despencou. Na próxima curva a gente continua destrinchando esse universo digital maluco. Fiquem ligados aqui na BRUTE_MAN Rádio!"
+        }
+      ]
+    }
+  ]
+}
