@@ -1,0 +1,18 @@
+============================================================
+BRUTE_MAN Rádio — Portal Público (Revista Digital em HTML)
+============================================================
+
+Modo do pacote: Pacote Completo com ./media/ local (padrão-ouro)
+Episódios incluídos: 1
+
+COMO PUBLICAR NO GITHUB PAGES (PASSO A PASSO):
+1. Extraia todos os arquivos deste .zip na pasta do seu repositório (ex.: brute-man-portal).
+   - index.html
+   - bruteman-radio-catalogo.json
+   - pasta media/ (contendo áudios e capas)
+2. Faça commit/upload para a branch main do GitHub.
+3. Em Settings -> Pages, selecione Deploy from branch (main / root).
+
+DICA PARA ATUALIZAÇÕES RÁPIDAS:
+- Sempre que editar apenas textos, links ou episódios no modo Drive, você pode atualizar só o arquivo bruteman-radio-catalogo.json sem precisar trocar o index.html.
+- No modo ./media/, o áudio funciona instantaneamente em PC, Android e iPhone/Safari com barra de avançar/voltar (HTTP Range).

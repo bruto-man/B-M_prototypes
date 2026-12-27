@@ -1,0 +1,161 @@
+{
+  "generatedAt": "2026-12-27T21:09:59.774Z",
+  "station": {
+    "brandPrimary": "BRUTE_MAN podcast \\> - -",
+    "brandHighlight": "PAPO DEV -  T.I",
+    "brandSubtitle": "MODERADOR - rod_oz",
+    "pageTitle": "BRUTE_MAN Rádio — HB Studio",
+    "accentHex": "#f59e0b",
+    "accentSoftHex": "#fde68a",
+    "bannerImageSrc": "./media/banner.jpg",
+    "bannerHeight": "compact",
+    "bannerFocusY": 49,
+    "bannerScrimOpacity": 69,
+    "heroEyebrow": "UM PAPO DIFERENTE.",
+    "heroTitleLead": "A.I EM FOCO",
+    "heroTitleHighlight": "- Todo dia, novidades.",
+    "heroSubtitlePublic": "Revista digital em áudio do Estúdio HB — debates diretos sobre tecnologia, games, ferramentas de IA e bastidores de criação.",
+    "publicTagline": "Revista Digital & Rádio Online · Estúdio HB",
+    "publicFooterNote": "BRUTE_MAN Rádio — Edições geradas e curadas no HB Studio."
+  },
+  "episodes": [
+    {
+      "id": "bm-my6c4pa3-98dhn",
+      "title": "Raio-X BRUTE_MAN: Sem Maquiagem",
+      "summary": "Rodrigo Oz, Bruto, Akira Flor e Valéria CEO fazem um raio-x técnico e sem maquiagem do ecossistema BRUTE_MAN, passando pela SmartBox TV, os apps do Google AI Studio e a Carapaça 3D. Entre pontos fortes de arquitetura leve e bloqueios reais como o cookie check do Cloud Run, a mesa define o veredito final da marca.",
+      "date": "2026-12-27",
+      "duration": 289,
+      "durationLabel": "4:49",
+      "category": "Bate-Papo Livre",
+      "host": "RODRIGO_OZ & BRU",
+      "language": "Português (BR)",
+      "speakers": [
+        {
+          "name": "RODRIGO_OZ & BRU",
+          "voice": "Bruto_Canonico",
+          "role": "host"
+        },
+        {
+          "name": "AKIRA FLOR",
+          "voice": "Leda",
+          "role": "cohost"
+        },
+        {
+          "name": "VALÉRIA CEO",
+          "voice": "Gacrux",
+          "role": "guest"
+        }
+      ],
+      "audioSrc": "./media/bm-my6c4pa3-98dhn.mp3",
+      "coverSrc": "./media/bm-my6c4pa3-98dhn_cover.png",
+      "sources": [],
+      "transcript": [
+        {
+          "start": 0,
+          "speaker": "RODRIGO_OZ & BRU",
+          "text": "Fala, galera! Rodrigo Oz e Bruto na área, direto do Bunker pro terceiro episódio da BRUTE_MAN Rádio! Hoje o raio-x é sem maquiagem no nosso ecossistema: SmartBox TV, BRUTE_MAN_lite, os apps no AI Studio e o link do Cloud Run. Comigo estão Akira Flor, chefe de segurança, e Valéria CEO."
+        },
+        {
+          "start": 24,
+          "speaker": "AKIRA FLOR",
+          "text": "Salve, chefia! Já aviso que hoje não tem passada de pano. Vasculhei os links e as telas: tem engenharia bem esperta ali, mas já barrei um bloqueio chato logo na porta."
+        },
+        {
+          "start": 35,
+          "speaker": "VALÉRIA CEO",
+          "text": "Exato, é verdade técnica na veia. Rodrigo, antes de elogiar que o app novo é lindo demais, vamos separar o que é fato das fontes do que é opinião nossa."
+        },
+        {
+          "start": 45,
+          "speaker": "RODRIGO_OZ & BRU",
+          "text": "Fechado! Pra situar quem ouve, no print do Google AI Studio, aba My Apps, temos nove projetos da marca: BRUTE_MAN Rádio, BRUTE_MAN Browser, VoiceLab Pro, VozLab do Trio, BRUTE_MAN_lite e a loja BRUTE_MAN."
+        },
+        {
+          "start": 65,
+          "speaker": "VALÉRIA CEO",
+          "text": "Sem contar o BRUTE_MAN Studio Screem — escrito com M no final, já fica a correção — com o Aurora 1.0.2 e o AulaRec Estúdio em nove por dezesseis. É uma fábrica ágil de áudio, vídeo e catálogo web."
+        },
+        {
+          "start": 78,
+          "speaker": "AKIRA FLOR",
+          "text": "E o carro-chefe público tá no GitHub Pages: a BRUTE_MAN SmartBox TV, versão 3.29 de 26 de dezembro de 2026. Na prática, é uma central multimídia em React com tela 3D inclinada."
+        },
+        {
+          "start": 93,
+          "speaker": "RODRIGO_OZ & BRU",
+          "text": "Entretenimento raiz vinte e quatro horas! Ali no print, o canal um de quinze, o Criminals, mistura Ennio Morricone ao vivo no YouTube com vídeos da galera da Vara Criminal direto do Google Drive."
+        },
+        {
+          "start": 112,
+          "speaker": "AKIRA FLOR",
+          "text": "Por baixo do capô, o motor parseOmniLink reconhece na hora YouTube, Shorts, Drive, Docs, Planilhas, PDFs e os cartões do Espaço Claudinha. Tudo roda direto no navegador, sem servidor pesado."
+        },
+        {
+          "start": 127,
+          "speaker": "VALÉRIA CEO",
+          "text": "Esse é um baita ponto forte. Ela usa embed sem cookies do YouTube, limita a prévia de sites a dois quadros ativos pra não pesar e ainda gira ofertas como duas-bikes-rosas e fone-ouvido no letreiro laranja."
+        },
+        {
+          "start": 140,
+          "speaker": "RODRIGO_OZ & BRU",
+          "text": "E a Carapaça 3D da terceira imagem? Chassi em fibra de carbono, quatro lentes, relógio marcando dezessete e cinquenta e quatro e o botão vermelho de Abrir Bunker... ficou bruta demais, né?"
+        },
+        {
+          "start": 157,
+          "speaker": "AKIRA FLOR",
+          "text": "Visualmente impõe respeito, com a barra listando o operador Rodrigo Oz e nós três online no topo. Mas... (risos leves) é no link do Cloud Run que entra o meu alerta."
+        },
+        {
+          "start": 168,
+          "speaker": "RODRIGO_OZ & BRU",
+          "text": "Lá vem a Akira com o cadeado! O que pegou naquela URL do us-west2?"
+        },
+        {
+          "start": 176,
+          "speaker": "AKIRA FLOR",
+          "text": "Um muro de entrada. Quem acessa fora da sua sessão logada bate numa tela de cookie check, exigindo permissão de cookie de segurança em nova janela — algo que complica ainda mais no iOS e Safari antigos."
+        },
+        {
+          "start": 189,
+          "speaker": "VALÉRIA CEO",
+          "text": "E pra negócio isso é crítico. Você manda o link pro cliente ver seu catálogo dinâmico e ele dá de cara com um bloqueio de cookie antes mesmo da Carapaça carregar."
+        },
+        {
+          "start": 198,
+          "speaker": "RODRIGO_OZ & BRU",
+          "text": "Verdade dura! E na imagem da Carapaça 3D, como ela abre com o HUD recolhido, quase setenta por cento da direita fica no breu até clicar em Expandir ou Abrir Bunker."
+        },
+        {
+          "start": 212,
+          "speaker": "VALÉRIA CEO",
+          "text": "Pois é. Além disso, no AI Studio tem dois apps Shop competindo — BRUTE_MAN e BRUTE_MAN_lite — e na SmartBox TV o letreiro inferior corta a ponta do texto na esquerda. Falta consolidar essa vitrine."
+        },
+        {
+          "start": 226,
+          "speaker": "AKIRA FLOR",
+          "text": "Concordo. A SmartBox TV já tá bem madura, com ponte pra comunidade dos Dez Privilegiados e leitor de Markdown no telão. Só precisa tirar os novos apps desse proxy de dev."
+        },
+        {
+          "start": 236,
+          "speaker": "RODRIGO_OZ & BRU",
+          "text": "Aí eu vi valor! A gente elogia o código que voa, mas aponta o dedo onde precisa de ajuste."
+        },
+        {
+          "start": 245,
+          "speaker": "VALÉRIA CEO",
+          "text": "No veredito final, a marca BRUTE_MAN entrega velocidade e identidade visual única em catálogo web e dev dinâmico, mas precisa enxugar protótipos repetidos e focar em acesso limpo."
+        },
+        {
+          "start": 258,
+          "speaker": "AKIRA FLOR",
+          "text": "Assino embaixo: nota alta pra versatilidade da SmartBox TV e dos estúdios de voz, e sinal amarelo pro Cloud Run enquanto não derrubar a trava de cookie."
+        },
+        {
+          "start": 268,
+          "speaker": "RODRIGO_OZ & BRU",
+          "text": "Anotado no Pilar Mestre! Vamos corrigir o Studio Screen, abrir o HUD, derrubar esse cookie check e unificar o catálogo. Valeu, Akira Flor e Valéria CEO — e pra quem ouve a BRUTE_MAN Rádio, o Bunker segue online!"
+        }
+      ]
+    }
+  ]
+}
