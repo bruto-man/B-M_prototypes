@@ -824,6 +824,9 @@
       if ($("tv3ModalDock")) $("tv3ModalDock").classList.remove("show");
       if ($("tv3ModalBody")) $("tv3ModalBody").innerHTML = "";
       this.resumeStageFromBackground();
+      if (window.HB_DEEPLINK) {
+        window.HB_DEEPLINK.clearDeepLink(true);
+      }
     },
 
     toggleMobileSearch() {
@@ -1010,6 +1013,10 @@
       const ch = getActiveChannel();
       const it = getActiveItem();
       const rawLink = it ? (it.sourceUrl || it.url || "") : "";
+      if (window.HB_DEEPLINK) {
+        const _hbView = moduleKey === "redeSocial" ? "social" : (moduleKey === "novoEstudio" ? "estudio" : (moduleKey === "novoPalco" ? "palco" : ""));
+        if (_hbView) window.HB_DEEPLINK.syncDeepLink({ view: _hbView }, true);
+      }
       const url = HUB.buildModuleUrl(moduleKey, {
         titulo: it ? it.label : ch.title,
         canal: ch.title,

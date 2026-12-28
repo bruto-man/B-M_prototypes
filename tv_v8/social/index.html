@@ -4993,6 +4993,9 @@ body.eco-hud .soc-card {
       renderModalGalleryStrip();
       previewModalUrl("");
       $("postModalBg").classList.add("open");
+      if (window.HB_DEEPLINK) {
+        window.HB_DEEPLINK.syncDeepLink({ view: "social", post: id }, true);
+      }
     };
 
     window.openPostModal = function (id) {
@@ -5035,6 +5038,9 @@ body.eco-hud .soc-card {
     window.closePostModal = function () {
       $("postModalBg").classList.remove("open");
       $("pmMediaPreview").innerHTML = "";
+      if (window.HB_DEEPLINK) {
+        window.HB_DEEPLINK.syncDeepLink({ view: "social" }, true);
+      }
     };
 
     window.downloadModalDoc = function () {
