@@ -1552,6 +1552,10 @@ body.eco-hud .soc-card {
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         </button>
 
+        <button type="button" id="btnShareTop" class="tv3-ib cy" onclick="window.HB_DEEPLINK && window.HB_DEEPLINK.shareCurrentDeepLink()" data-tip="Compartilhar|Copiar ou enviar o link direto desta tela" aria-label="Compartilhar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+
         <button type="button" id="btnSidebar" class="tv3-ib or" onclick="TV3.toggleSidebar()" data-tip="Canais|Mostrar ou ocultar painel lateral de canais" aria-label="Canais">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
         </button>
@@ -1689,6 +1693,7 @@ body.eco-hud .soc-card {
           <span id="tv3ModalTitleText">HB STUDIO</span>
         </span>
         <div style="display:flex;gap:5px;flex:none">
+          <button type="button" class="tv3-pill-btn" onclick="window.HB_DEEPLINK && window.HB_DEEPLINK.shareCurrentDeepLink()" title="Compartilhar link desta janela" style="display:inline-flex;align-items:center;gap:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Compartilhar</button>
           <a id="tv3ModalPopout" href="#" target="_blank" rel="noopener" class="tv3-pill-btn">↗ Nova Aba</a>
           <button type="button" class="tv3-pill-btn" onclick="TV3.minimizeModal()" title="Minimizar">—</button>
           <button type="button" class="tv3-pill-btn" onclick="TV3.maximizeModal()" title="Maximizar / Restaurar">▢</button>
@@ -6534,6 +6539,11 @@ window.HB_TV_DATA = {
       if (openItemsView) state.sidebarView = "items";
       renderSidebar();
       renderStage();
+      if (window.HB_DEEPLINK) {
+        const _ch = state.channels[state.chIdx];
+        const _chId = (_ch && (_ch.id || _ch.slug || _ch.name)) ? (_ch.id || _ch.slug || _ch.name) : (state.chIdx + 1);
+        window.HB_DEEPLINK.syncDeepLink({ tv: _chId, item: state.itemIdx + 1 }, true);
+      }
       if (window.innerWidth <= 860) this.setMobileTab("palco");
     },
 
@@ -6544,6 +6554,11 @@ window.HB_TV_DATA = {
       state.chDropOpen = false;
       renderSidebar();
       renderStage();
+      if (window.HB_DEEPLINK) {
+        const _ch = state.channels[state.chIdx];
+        const _chId = (_ch && (_ch.id || _ch.slug || _ch.name)) ? (_ch.id || _ch.slug || _ch.name) : (state.chIdx + 1);
+        window.HB_DEEPLINK.syncDeepLink({ tv: _chId, item: state.itemIdx + 1 }, true);
+      }
       if (window.innerWidth <= 860) this.setMobileTab("palco");
     },
 
@@ -7002,6 +7017,7 @@ window.HB_TV_DATA = {
     },
 
     openPalcoVer11() {
+      if (window.HB_DEEPLINK) window.HB_DEEPLINK.syncDeepLink({ view: "palco" }, true);
       if (String(window.location.protocol || "") === "content:") {
         this.togglePalcoFocus();
         return;

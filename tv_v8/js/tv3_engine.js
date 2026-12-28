@@ -509,6 +509,11 @@
       if (openItemsView) state.sidebarView = "items";
       renderSidebar();
       renderStage();
+      if (window.HB_DEEPLINK) {
+        const _ch = state.channels[state.chIdx];
+        const _chId = (_ch && (_ch.id || _ch.slug || _ch.name)) ? (_ch.id || _ch.slug || _ch.name) : (state.chIdx + 1);
+        window.HB_DEEPLINK.syncDeepLink({ tv: _chId, item: state.itemIdx + 1 }, true);
+      }
       if (window.innerWidth <= 860) this.setMobileTab("palco");
     },
 
@@ -519,6 +524,11 @@
       state.chDropOpen = false;
       renderSidebar();
       renderStage();
+      if (window.HB_DEEPLINK) {
+        const _ch = state.channels[state.chIdx];
+        const _chId = (_ch && (_ch.id || _ch.slug || _ch.name)) ? (_ch.id || _ch.slug || _ch.name) : (state.chIdx + 1);
+        window.HB_DEEPLINK.syncDeepLink({ tv: _chId, item: state.itemIdx + 1 }, true);
+      }
       if (window.innerWidth <= 860) this.setMobileTab("palco");
     },
 
@@ -977,6 +987,7 @@
     },
 
     openPalcoVer11() {
+      if (window.HB_DEEPLINK) window.HB_DEEPLINK.syncDeepLink({ view: "palco" }, true);
       if (String(window.location.protocol || "") === "content:") {
         this.togglePalcoFocus();
         return;

@@ -363,6 +363,51 @@
     }, delayMs);
   }
 
+
+  /**
+   * Compartilha a URL atual usando a folha nativa do sistema (Windows/Android/iOS: WhatsApp, Gmail, Facebook, Copiar link, etc.)
+   * com fallback automático para copiar o link na área de transferência.
+   */
+  async function shareCurrentDeepLink(opts = {}) {
+    try {
+      if (window.parent && window.parent !== window && !opts.localOnly) {
+        window.parent.postMessage({
+          type: 'HB_REQUEST_SHARE',
+          title: opts.title || document.title || 'BRUTE_MAN tv>.',
+          text: opts.text || 'Confira este conteúdo na BRUTE_MAN TV:'
+        }, '*');
+        return '';
+      }
+    } catch (e) {}
+
+    const url = (opts.url && /^https?:|^file:/i.test(opts.url)) ? opts.url : window.location.href;
+    const title = opts.title || document.title || 'BRUTE_MAN tv>.';
+    const text = opts.text || 'Confira este conteúdo na BRUTE_MAN TV:';
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+        return url;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return url;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;left:-9999px;';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+    }
+    showLinkToast('🔗 Link copiado para compartilhar!');
+    return url;
+  }
+
   // Listener global na janela principal para sincronizar URL vinda de iframes/modais
   window.addEventListener('message', (ev) => {
     const d = ev && ev.data;
@@ -383,6 +428,7 @@
     syncDeepLink,
     clearDeepLink,
     copyDeepLink,
+    shareCurrentDeepLink,
     parseCurrentRoute,
     bootRouter,
     runAutoRouter,
@@ -395,6 +441,7 @@
   window.HB_HUB.syncDeepLink = syncDeepLink;
   window.HB_HUB.clearDeepLink = clearDeepLink;
   window.HB_HUB.copyDeepLink = copyDeepLink;
+  window.HB_HUB.shareCurrentDeepLink = shareCurrentDeepLink;
   window.HB_HUB.resolveStableId = resolveStableId;
   window.HB_HUB.bootRouter = bootRouter;
 

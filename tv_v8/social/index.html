@@ -1953,6 +1953,7 @@ body.eco-hud .soc-card {
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
         <strong id="pmTitleHead" class="font-hud" style="font-size:13px;color:var(--cyan);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🎬 POST</strong>
         <div style="display:flex;gap:6px;flex:none">
+          <button type="button" class="tv3-pill-btn" onclick="window.HB_DEEPLINK && window.HB_DEEPLINK.shareCurrentDeepLink({title:($('pmTitleHead')&&$('pmTitleHead').textContent)||'BruteMan_Tv SOCIAL'})" title="Compartilhar link deste post" style="display:inline-flex;align-items:center;gap:4px;border-color:#00f2fe;color:#67e8f9"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Compartilhar</button>
           <a id="pmFlowQuickLink" href="#" target="_blank" rel="noopener noreferrer" class="tv3-pill-btn" style="display:none;border-color:#a78bfa;color:#ddd6fe">Flow ↗</a>
           <button type="button" class="tv3-pill-btn amber" onclick="closePostModal()">✕ Fechar</button>
         </div>
