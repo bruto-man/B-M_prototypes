@@ -1,0 +1,17 @@
+{
+  "schema": "hb_indice_10_contas_v1",
+  "maxSlots": 10,
+  "updatedAt": "2026-12-19T19:45:00-03:00",
+  "accounts": [
+    {
+      "slot": 1,
+      "uid": "usr_bruto_master",
+      "handle": "@Brute_Man",
+      "folder": "",
+      "file": "04_social_usuario.json",
+      "avatarUrl": "",
+      "bio": "Comandante BRUTE_MAN TV · Arsenal IA, Flow & Cinema Cyberpunk.",
+      "status": "active"
+    }
+  ]
+}

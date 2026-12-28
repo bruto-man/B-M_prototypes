@@ -1,0 +1,26 @@
+BRUTE_MAN TV 3.0 (tv_v6) — MAPA DA PASTA dados/
+===================================================
+
+Todos os arquivos JSON da TV, do Palco, da Rede Social e do Estúdio
+agora ficam reunidos em UM único lugar: tv_v6/dados/
+
+  01_canais_tv.json         -> Canais, vídeos, Nossa Sala e Claudinha (ex-tv.json)
+  02_apps_links.json        -> Catálogo de Apps & Links (ex-catalogo_apps_tv3.json)
+  03_produtos_anuncios.json -> Produtos, ofertas e patrocinadores (2 links: vitrine + compra direta)
+  04_social_usuario.json    -> Posts públicos do @Brute_Man (ex-brute_man_user.json)
+  05_social_contas.json     -> Índice local dos 10 Privilegiados (aponta para 04_social_usuario.json)
+  06_estudio_presets.json   -> Presets do Novo Estúdio (ex-estudio_presets.json)
+
+COMO ATUALIZAR NO DIA A DIA:
+1. Abra o arquivo separado `admin_local_tv_v6.html` no seu computador (fora do GitHub público).
+2. Importe os JSONs da pasta tv_v6/dados/ (pode selecionar todos de uma vez).
+3. Edite produtos, canais, apps ou posts da rede social e clique em Baixar JSON.
+4. Substitua os arquivos baixados dentro de tv_v6/dados/ no GitHub.
+   (Dica: se alterar canais e quiser abrir offline via file://, baixe também o `tv3_canais.js`
+    pelo Admin e coloque dentro de tv_v6/js/.)
+
+NOTA IMPORTANTE SOBRE O 03_produtos_anuncios.json:
+- `linkProduto`: página própria (ex: brute-man-shop) -> abre em modal com iframe sem sair da TV.
+- `linkCompra`: link externo de compra (ex: Shopee) -> abre direto em nova aba (target=_blank).
+- Campos opcionais (preco, precoDe, parcelamento, subtitulo, categoria, origem, caracteristicas,
+  galeria) só aparecem quando preenchidos.
