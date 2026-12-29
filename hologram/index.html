@@ -1,0 +1,399 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRUTE_MAN // CENTRAL MASTER 3D - SHOPEE TV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    @keyframes pulseSurge {
+      0%, 82% {
+        box-shadow: 0 0 10px rgba(6, 182, 212, 0.2), inset 0 0 8px rgba(6, 182, 212, 0.1);
+        border-color: rgba(6, 182, 212, 0.3);
+      }
+      87% {
+        box-shadow: 0 0 35px #06b6d4, 0 0 60px #ec4899, inset 0 0 25px #06b6d4;
+        border-color: #38bdf8;
+      }
+      93% {
+        box-shadow: 0 0 45px #ec4899, 0 0 80px #10b981, inset 0 0 30px #ec4899;
+        border-color: #f43f5e;
+      }
+      100% {
+        box-shadow: 0 0 10px rgba(6, 182, 212, 0.2), inset 0 0 8px rgba(6, 182, 212, 0.1);
+        border-color: rgba(6, 182, 212, 0.3);
+      }
+    }
+    @keyframes floatWave {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(0.3deg); }
+    }
+    .neon-circuit-surge { animation: pulseSurge 10s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+    .hud-float { animation: floatWave 5s ease-in-out infinite; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(10, 15, 30, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(6, 182, 212, 0.4); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(236, 72, 153, 0.7); }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden font-mono select-none">
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const DEFAULT_CATALOG = [
+      {
+        id: "shopee_cacto_01",
+        title: "Brinquedo Cacto Dançante e Falante Toca Música e Repete a Voz",
+        price: "35,99",
+        originalPrice: "45,99",
+        discount: "-22%",
+        rating: "4.7",
+        reviews: "5.5k",
+        soldCount: "10mil+",
+        freeShipping: true,
+        affiliateLink: "https://s.shopee.com.br/1qcjQjdoFt",
+        affiliateId: "an_18304070017",
+        mediaUrl: "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lx2t54e58uhh15",
+        mediaType: "image",
+        tag: "🔥 MAIS VENDIDO SHOPEE"
+      }
+    ];
+
+    function App() {
+      const [products, setProducts] = useState(() => {
+        const saved = localStorage.getItem("BRUTE_SHOPEE_CATALOG");
+        return saved ? JSON.parse(saved) : DEFAULT_CATALOG;
+      });
+      const [activeProductId, setActiveProductId] = useState(() => products.length > 0 ? products[0].id : null);
+      const [mainFeed, setMainFeed] = useState({
+        type: "youtube",
+        src: "https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&mute=1&controls=1&loop=1",
+        title: "CANAL 01 // LO-FI TECH & NERD BROADCAST"
+      });
+      const [isStoreOpen, setIsStoreOpen] = useState(true);
+      const [isCrudOpen, setIsCrudOpen] = useState(false);
+      const [editingProduct, setEditingProduct] = useState(null);
+      const [isHoveringMain, setIsHoveringMain] = useState(false);
+
+      useEffect(() => {
+        localStorage.setItem("BRUTE_SHOPEE_CATALOG", JSON.stringify(products));
+      }, [products]);
+
+      const activeProduct = products.find(p => p.id === activeProductId) || products[0] || null;
+
+      const handleFileUpload = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const fileUrl = URL.createObjectURL(file);
+        const isVideo = file.type.startsWith("video");
+        setMainFeed({
+          type: isVideo ? "video" : "image",
+          src: fileUrl,
+          title: `ARQUIVO LOCAL // ${file.name.toUpperCase()}`
+        });
+      };
+
+      const handleSaveProduct = (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const newProd = {
+          id: editingProduct ? editingProduct.id : `prod_${Date.now()}`,
+          title: form.title.value,
+          price: form.price.value,
+          originalPrice: form.originalPrice.value || "",
+          discount: form.discount.value || "",
+          rating: form.rating.value || "5.0",
+          reviews: form.reviews.value || "1.2k",
+          soldCount: form.soldCount.value || "500+",
+          freeShipping: form.freeShipping.checked,
+          affiliateLink: form.affiliateLink.value,
+          affiliateId: "an_18304070017",
+          mediaUrl: form.mediaUrl.value || "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+          mediaType: "image",
+          tag: form.tag.value || "⚡ DESTAQUE SHOPEE"
+        };
+        if (editingProduct) {
+          setProducts(products.map(p => p.id === editingProduct.id ? newProd : p));
+        } else {
+          setProducts([...products, newProd]);
+          setActiveProductId(newProd.id);
+        }
+        setEditingProduct(null);
+        setIsCrudOpen(false);
+      };
+
+      const handleDeleteProduct = (id) => {
+        if (!confirm("Remover este produto?")) return;
+        const filtered = products.filter(p => p.id !== id);
+        setProducts(filtered);
+        if (activeProductId === id && filtered.length > 0) setActiveProductId(filtered[0].id);
+      };
+
+      return (
+        <div className="flex flex-col h-screen max-h-[768px] w-screen max-w-[1360px] mx-auto p-3 bg-gradient-to-b from-slate-950 via-slate-900 to-black overflow-hidden relative">
+          <header className="flex items-center justify-between border-b border-cyan-500/30 pb-2 mb-2 px-2 shrink-0">
+            <div className="flex items-center space-x-3">
+              <div className="w-3 h-3 rounded-full bg-cyan-400 animate-ping"></div>
+              <span className="text-cyan-400 font-bold tracking-widest text-sm flex items-center gap-2">
+                BRUTE_MAN // HOLOGRAPHIC STATION
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950 border border-cyan-500/50 text-cyan-300">
+                  AFFILIATE ID: an_18304070017
+                </span>
+              </span>
+            </div>
+            <div className="flex items-center space-x-2 text-xs">
+              <button 
+                onClick={() => { setEditingProduct(null); setIsCrudOpen(true); }}
+                className="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 border border-amber-500/50 rounded flex items-center gap-1 transition"
+              >
+                ⚙️ GERENCIAR CATÁLOGO ({products.length})
+              </button>
+              <label className="cursor-pointer px-2.5 py-1 bg-cyan-900/40 hover:bg-cyan-800/60 text-cyan-200 border border-cyan-500/40 rounded transition">
+                📁 CARREGAR MP4/PNG
+                <input type="file" accept="video/*,image/*" onChange={handleFileUpload} className="hidden" />
+              </label>
+              <button 
+                onClick={() => setIsStoreOpen(!isStoreOpen)}
+                className={`px-2.5 py-1 rounded border transition font-semibold ${
+                  isStoreOpen ? "bg-pink-900/30 border-pink-500/60 text-pink-300" : "bg-emerald-900/40 border-emerald-500/60 text-emerald-300"
+                }`}
+              >
+                {isStoreOpen ? "◧ RECOLHER LOJA" : "✦ ABRIR VITRINE"}
+              </button>
+            </div>
+          </header>
+
+          <main className="flex-1 flex gap-4 min-h-0 items-center justify-center relative">
+            <div 
+              className="flex-1 h-full max-h-[475px] pl-4 transition-all duration-700 ease-out flex items-center justify-center"
+              style={{ perspective: "1150px" }}
+              onMouseEnter={() => setIsHoveringMain(true)}
+              onMouseLeave={() => setIsHoveringMain(false)}
+            >
+              <div 
+                className="w-full h-full rounded-xl overflow-hidden neon-circuit-surge bg-black/90 border border-cyan-500/40 relative flex flex-col transition-all duration-700"
+                style={{
+                  transformOrigin: "18% center",
+                  transform: (!isStoreOpen && isHoveringMain) ? "rotateY(2.2deg) scale(1.01)" : "rotateY(14deg) scale(0.985)"
+                }}
+              >
+                <div className="h-7 bg-slate-900/90 border-b border-cyan-500/30 flex items-center justify-between px-3 text-[11px] text-cyan-300/80 shrink-0">
+                  <div className="flex items-center space-x-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span className="font-semibold">{mainFeed.title}</span>
+                  </div>
+                  <span className="text-[10px] text-slate-400">1360x768 @ 60HZ</span>
+                </div>
+                <div className="flex-1 bg-black relative flex items-center justify-center overflow-hidden">
+                  {mainFeed.type === "youtube" ? (
+                    <iframe src={mainFeed.src} title="Feed" className="w-full h-full border-0" allow="autoplay" allowFullScreen></iframe>
+                  ) : mainFeed.type === "video" ? (
+                    <video src={mainFeed.src} controls autoPlay loop muted className="w-full h-full object-contain" />
+                  ) : (
+                    <img src={mainFeed.src} alt="" className="w-full h-full object-contain" />
+                  )}
+                  <div className="absolute bottom-2 left-2 bg-slate-950/80 border border-cyan-500/40 px-2 py-1 rounded text-[10px] text-cyan-300">
+                    SISTEMA ATIVO // PERSPECTIVA 3D
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {isStoreOpen && activeProduct && (
+              <aside className="w-[370px] h-full max-h-[475px] shrink-0 flex flex-col gap-2 pr-1 hud-float">
+                <div className="flex-1 bg-slate-900/75 backdrop-blur-md border border-cyan-500/50 rounded-xl p-3.5 flex flex-col justify-between shadow-[0_0_20px_rgba(6,182,212,0.15)] relative overflow-hidden">
+                  <div>
+                    <div className="flex justify-between items-start mb-1.5">
+                      <span className="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-pink-950/80 text-pink-300 border border-pink-500/40">
+                        {activeProduct.tag}
+                      </span>
+                      <span className="text-[11px] text-emerald-400 font-semibold">
+                        ★ {activeProduct.rating} <span className="text-slate-400 font-normal">({activeProduct.reviews})</span>
+                      </span>
+                    </div>
+                    <h2 className="text-sm font-bold text-slate-100 leading-snug line-clamp-2 mt-1">
+                      {activeProduct.title}
+                    </h2>
+                  </div>
+
+                  <div className="w-full h-[180px] my-2 bg-slate-950/80 rounded-lg border border-cyan-500/30 overflow-hidden relative group">
+                    <img src={activeProduct.mediaUrl} alt={activeProduct.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    {activeProduct.freeShipping && (
+                      <span className="absolute bottom-2 left-2 bg-emerald-950/90 border border-emerald-500/60 text-emerald-300 text-[10px] px-2 py-0.5 rounded font-bold">
+                        ⚡ FRETE GRÁTIS
+                      </span>
+                    )}
+                    <span className="absolute top-2 right-2 bg-black/70 text-cyan-300 text-[10px] px-1.5 py-0.5 rounded border border-cyan-500/40">
+                      VENDIDOS: {activeProduct.soldCount}
+                    </span>
+                  </div>
+
+                  <div className="mt-auto pt-1">
+                    <div className="flex items-baseline justify-between mb-2">
+                      <div>
+                        {activeProduct.originalPrice && <span className="text-xs text-slate-400 line-through block">R$ {activeProduct.originalPrice}</span>}
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-xs text-cyan-400 font-semibold">R$</span>
+                          <span className="text-2xl font-black text-cyan-300">{activeProduct.price}</span>
+                        </div>
+                      </div>
+                      {activeProduct.discount && <span className="px-2 py-0.5 rounded bg-rose-950 border border-rose-500/60 text-rose-300 text-xs font-bold">{activeProduct.discount} OFF</span>}
+                    </div>
+                    <a
+                      href={activeProduct.affiliateLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-2.5 px-4 bg-gradient-to-r from-orange-600 via-pink-600 to-cyan-600 hover:from-orange-500 hover:to-cyan-500 text-white font-extrabold text-xs uppercase tracking-wider rounded-lg shadow-lg flex items-center justify-center gap-2 transition active:scale-95"
+                    >
+                      🛒 COMPRAR NA SHOPEE AGORA ➔
+                    </a>
+                  </div>
+                </div>
+              </aside>
+            )}
+          </main>
+
+          <footer className="h-[95px] shrink-0 grid grid-cols-3 gap-3 pt-2 border-t border-cyan-500/20 text-xs">
+            <div className="bg-slate-900/75 border border-cyan-500/30 rounded-lg p-2.5 flex flex-col justify-between">
+              <div className="flex justify-between items-center text-[11px] text-cyan-300">
+                <span className="font-bold">STATUS DO LINK AFILIADO</span>
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              </div>
+              <div className="text-[11px] text-slate-300 font-mono truncate">
+                ID: <span className="text-amber-400">an_18304070017</span> (CANÔNICO)
+              </div>
+              <div className="text-[10px] text-slate-400 truncate">REDIRECT: HTTPS://S.SHOPEE.COM.BR/...</div>
+            </div>
+
+            <div className="bg-slate-900/75 border border-pink-500/30 rounded-lg p-2.5 flex flex-col justify-between">
+              <div className="flex justify-between items-center text-[11px] text-pink-300">
+                <span className="font-bold">PRODUTO NO AR</span>
+                <span className="text-[10px] bg-pink-950 px-1 rounded border border-pink-500/40">1 / {products.length}</span>
+              </div>
+              <div className="text-[11px] text-slate-200 truncate font-semibold">
+                {activeProduct ? activeProduct.title : "Nenhum Produto"}
+              </div>
+              <div className="flex gap-1 overflow-x-auto text-[10px]">
+                {products.map(p => (
+                  <button 
+                    key={p.id}
+                    onClick={() => setActiveProductId(p.id)}
+                    className={`px-1.5 py-0.5 rounded border truncate max-w-[90px] ${
+                      p.id === activeProductId ? "bg-cyan-500/30 border-cyan-400 text-cyan-200" : "bg-slate-950 border-slate-700 text-slate-400"
+                    }`}
+                  >
+                    {p.price ? `R$${p.price}` : p.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-slate-900/75 border border-emerald-500/30 rounded-lg p-2.5 flex flex-col justify-between">
+              <div className="flex justify-between items-center text-[11px] text-emerald-300">
+                <span className="font-bold">TELEMETRIA BRUTE_MAN</span>
+                <span className="text-[10px] text-slate-400">v2.5.0</span>
+              </div>
+              <div className="text-[11px] text-slate-300 flex justify-between">
+                <span>FPS: <strong className="text-cyan-400">60</strong></span>
+                <span>LATÊNCIA: <strong className="text-emerald-400">12ms</strong></span>
+                <span>CACHE: <strong className="text-amber-400">LOCAL</strong></span>
+              </div>
+              <div className="text-[10px] text-slate-400 flex items-center justify-between">
+                <span>NETLIFY READY</span>
+                <span className="text-cyan-400 font-semibold cursor-pointer" onClick={() => setIsCrudOpen(true)}>+ ADICIONAR</span>
+              </div>
+            </div>
+          </footer>
+
+          {isCrudOpen && (
+            <div className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+              <div className="bg-slate-900 border border-cyan-500/60 rounded-xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-[0_0_30px_rgba(6,182,212,0.3)] overflow-hidden">
+                <div className="p-3 bg-slate-950 border-b border-cyan-500/30 flex justify-between items-center">
+                  <h3 className="text-sm font-bold text-cyan-300">⚙️ GERENCIADOR DE PRODUTOS SHOPEE</h3>
+                  <button onClick={() => { setIsCrudOpen(false); setEditingProduct(null); }} className="text-slate-400 hover:text-white">✕</button>
+                </div>
+                <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                  <form onSubmit={handleSaveProduct} className="bg-slate-950/70 p-3 rounded-lg border border-cyan-500/20 space-y-3">
+                    <div className="text-xs font-bold text-cyan-400 uppercase">
+                      {editingProduct ? "✏️ EDITAR PRODUTO SELECIONADO" : "➕ ADICIONAR NOVO PRODUTO"}
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      <div className="col-span-2">
+                        <label className="text-slate-400 block mb-1">Título do Produto:</label>
+                        <input name="title" required defaultValue={editingProduct ? editingProduct.title : ""} placeholder="Ex: Fone Bluetooth TWS" className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-100 outline-none" />
+                      </div>
+                      <div>
+                        <label className="text-slate-400 block mb-1">Preço Atual (R$):</label>
+                        <input name="price" required defaultValue={editingProduct ? editingProduct.price : ""} placeholder="35,99" className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-100 outline-none" />
+                      </div>
+                      <div>
+                        <label className="text-slate-400 block mb-1">Preço Anterior (R$):</label>
+                        <input name="originalPrice" defaultValue={editingProduct ? editingProduct.originalPrice : ""} placeholder="45,99" className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-100 outline-none" />
+                      </div>
+                      <div>
+                        <label className="text-slate-400 block mb-1">Desconto (%):</label>
+                        <input name="discount" defaultValue={editingProduct ? editingProduct.discount : ""} placeholder="-22%" className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-100 outline-none" />
+                      </div>
+                      <div>
+                        <label className="text-slate-400 block mb-1">Etiqueta HUD:</label>
+                        <input name="tag" defaultValue={editingProduct ? editingProduct.tag : "🔥 MAIS VENDIDO"} className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-100 outline-none" />
+                      </div>
+                      <div className="col-span-2">
+                        <label className="text-slate-400 block mb-1">Link de Afiliado Shopee:</label>
+                        <input name="affiliateLink" required defaultValue={editingProduct ? editingProduct.affiliateLink : "https://s.shopee.com.br/"} placeholder="https://s.shopee.com.br/1qcjQjdoFt" className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-cyan-300 outline-none" />
+                      </div>
+                      <div className="col-span-2">
+                        <label className="text-slate-400 block mb-1">URL da Imagem:</label>
+                        <input name="mediaUrl" defaultValue={editingProduct ? editingProduct.mediaUrl : ""} placeholder="https://..." className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-100 outline-none" />
+                      </div>
+                      <div className="flex items-center gap-2 col-span-2 mt-1">
+                        <input type="checkbox" id="freeShipping" name="freeShipping" defaultChecked={editingProduct ? editingProduct.freeShipping : true} className="accent-cyan-400" />
+                        <label htmlFor="freeShipping" className="text-slate-300 cursor-pointer">Selo de Frete Grátis Ativo</label>
+                      </div>
+                    </div>
+                    <div className="flex justify-end gap-2 pt-2">
+                      {editingProduct && (
+                        <button type="button" onClick={() => setEditingProduct(null)} className="px-3 py-1 bg-slate-800 text-slate-300 rounded text-xs">Cancelar</button>
+                      )}
+                      <button type="submit" className="px-4 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded text-xs">
+                        {editingProduct ? "Salvar Alterações" : "Adicionar ao Catálogo"}
+                      </button>
+                    </div>
+                  </form>
+
+                  <div className="space-y-2">
+                    <div className="text-xs font-bold text-slate-400 uppercase">PRODUTOS NO CATÁLOGO ({products.length})</div>
+                    {products.map(p => (
+                      <div key={p.id} className={`p-2.5 rounded-lg border flex items-center justify-between text-xs ${p.id === activeProductId ? "bg-cyan-950/40 border-cyan-400" : "bg-slate-950 border-slate-800"}`}>
+                        <div className="flex items-center gap-3 overflow-hidden">
+                          <img src={p.mediaUrl} alt="" className="w-10 h-10 object-cover rounded border border-slate-700 shrink-0" />
+                          <div className="truncate">
+                            <div className="font-bold text-slate-200 truncate">{p.title}</div>
+                            <div className="text-[11px] text-cyan-400 font-mono">R$ {p.price} {p.discount && <span className="text-rose-400">({p.discount})</span>}</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                          <button onClick={() => { setActiveProductId(p.id); setIsCrudOpen(false); }} className={`px-2 py-1 rounded text-[11px] font-semibold ${p.id === activeProductId ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300"}`}>
+                            {p.id === activeProductId ? "✓ No Ar" : "Transmitir"}
+                          </button>
+                          <button onClick={() => setEditingProduct(p)} className="px-2 py-1 bg-amber-600/30 text-amber-300 border border-amber-500/40 rounded text-[11px]">Editar</button>
+                          <button onClick={() => handleDeleteProduct(p.id)} className="px-2 py-1 bg-rose-900/40 text-rose-300 border border-rose-500/40 rounded text-[11px]">Apagar</button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
